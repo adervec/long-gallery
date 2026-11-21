@@ -9,6 +9,7 @@
 <!-- house font: Atkinson Hyperlegible by default, reader-changeable on the Progress page -->
 <meta name="app-whatsnew" content="whatsnew.json">
 <meta name="app-locales" content="locales/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://adervec.github.io https://accounts.google.com; style-src 'self' 'unsafe-inline' https://adervec.github.io; img-src 'self' data: blob: https://*.googleusercontent.com https://tile.openstreetmap.org; connect-src 'self' https://adervec.github.io https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; font-src 'self' https://adervec.github.io; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <script src="https://adervec.github.io/font.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://adervec.github.io/fonts/fraunces.css">
@@ -21,16 +22,18 @@
   --ok:#4c7a45; --star:#b08a24;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+  :root:not([data-house-theme]){
     --bg:#171412; --panel:#201c17; --panel2:#2a251d; --ink:#ece4d4; --mut:#a1957f;
     --acc:#c5a45c; --blue:#8fb3d1; --line:#352e25; --ground:#100e0c; --shadow:rgba(0,0,0,.5);
     --ok:#8fae72; --star:#d4af4e;
   }
 }
-:root[data-theme="dark"]{
-  --bg:#171412; --panel:#201c17; --panel2:#2a251d; --ink:#ece4d4; --mut:#a1957f;
-  --acc:#c5a45c; --blue:#8fb3d1; --line:#352e25; --ground:#100e0c; --shadow:rgba(0,0,0,.5);
-  --ok:#8fae72; --star:#d4af4e;
+/* house themes (font.js): the chosen palette, mapped onto this app's own names */
+:root[data-house-theme]{
+  --bg:var(--t-bg); --panel:var(--t-surface); --panel2:var(--t-surface2); --ink:var(--t-text); --mut:var(--t-dim);
+  --acc:var(--t-accent); --blue:color-mix(in srgb,var(--t-accent) 40%,#3b82f6); --line:var(--t-line);
+  --ground:color-mix(in srgb,var(--t-bg) 90%,var(--t-text)); --shadow:color-mix(in srgb,var(--t-text) 14%,transparent);
+  --ok:var(--t-good); --star:var(--t-warn); color-scheme:var(--t-scheme);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--app-font,"Source Serif 4",Georgia,serif);-webkit-text-size-adjust:100%}
@@ -325,6 +328,12 @@ table.grid td.nw{white-space:nowrap;color:var(--mut)}
 // (titles, stories, movement and region names) stays English; the cowork files stay English for the agent.
 const t = window.t || Object.assign((s,p)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>p&&k in p?p[k]:m), {n:(one,other,n,p)=>t(n===1?one:other, Object.assign({n},p))});
 const tt = s => s ? t(s) : "";   // a label held in a constant (keys listed in the i18n-keys lines below)
+// the gallery's own warm dark palette, offered beside the shared base themes
+if(window.appFont && appFont.addThemes) appFont.addThemes([{id:"gallery-night", label:t("Gallery night"), dark:true, colors:{bg:"#171412",surface:"#201c17",surface2:"#2a251d",line:"#352e25",text:"#ece4d4",dim:"#a1957f",accent:"#c5a45c","on-accent":"#171412",good:"#8fae72",warn:"#d4af4e",bad:"#e07a6a"}}]);
+// its name, once the translations have loaded (the picker draws after that)
+if(window.appFont && appFont.ready) appFont.ready.then(()=>{ const g=appFont.themes.find(x=>x.id==="gallery-night"); if(g) g.label=t("Gallery night"); });
+// the Constellation paints its colours once per render: repaint it when the theme changes
+document.addEventListener("app-theme-change", ()=>{ if(location.hash==="#/tree") route(); });
 const num = (n,max) => window.appFont ? appFont.fmt.number(n,{max}) : String(n);
 const DB = JSON.parse(document.getElementById("db").textContent);
 const ERAS = [
@@ -369,17 +378,14 @@ function setRec(id, patch){
   if(r.s===0 && r.r===0 && !r.n) delete ST.works[id]; else ST.works[id]=r;
   ST.updated = Date.now();
   try{ localStorage.setItem("lg-state", JSON.stringify(ST)); }catch(e){}
-  if(r.s>0 || r.r>0 || r.n) portalActivity();
+  if(r.s>0 || r.r>0 || r.n) portalActivity(id);
   queueSync(); cwQueue();
 }
-// The maker's app portal keeps a character sheet from what its apps report. Looking
-// properly at one work is a couple of minutes, and its amount is minutes/10.
-function portalActivity(){
-  try{
-    const k="portal-activity", a=JSON.parse(localStorage.getItem(k)||"[]");
-    a.push([Math.round(Date.now()/1000), "long-gallery", "art", 0.25]);
-    localStorage.setItem(k, JSON.stringify(a.slice(-2000)));
-  }catch(e){}
+// The hub's session ledger (font.js): looking properly at one work is a session of a couple of
+// minutes. One row per work per local day, so re-marking or a sync bringing it back never counts twice.
+function portalActivity(id){
+  const n=new Date(), day=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();
+  if(window.appFont && appFont.logSession) appFont.logSession({app:"long-gallery", kind:"art", amount:0.25, id:id+"@"+day});
 }
 const SITE = !window.claude; // true on the static-site build (GitHub Pages), false inside the claude.ai artifact
 let syncTimer=null, template=null, artifactNS=undefined, syncState="idle", lastSync=0;
@@ -1094,6 +1100,7 @@ function progressView(){
   <div class="legend"><i style="background:var(--star)"></i>${t("appreciated")} <i style="background:var(--acc);opacity:.55"></i>${t("seen or studied")}</div>
   <div class="pblock ui" style="margin-top:1.5rem"><h3>${t("Font")}</h3>
     <app-font-picker></app-font-picker>
+    <app-theme-picker></app-theme-picker>
     <p class="sub" style="margin:.4rem 0 0">${t("Applies to every app by this maker on this device.")}</p>
   </div>
   <div class="pblock ui" style="margin-top:1.5rem"><h3>${t("A second opinion")}</h3>

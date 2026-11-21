@@ -1,0 +1,8 @@
+{
+ "schema": 1,
+ "localStorage": ["lg-*"],
+ "indexedDB": ["lg"],
+ "drive": ["long-gallery-state.json"],
+ "caches": [],
+ "export": "Progress > the sync chip in the top bar > Sync & backup > Export file"
+}
