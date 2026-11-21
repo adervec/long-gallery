@@ -8,6 +8,7 @@
 <title>The Long Gallery</title>
 <!-- house font: Atkinson Hyperlegible by default, reader-changeable on the Progress page -->
 <meta name="app-whatsnew" content="whatsnew.json">
+<meta name="app-locales" content="locales/">
 <script src="https://adervec.github.io/font.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://adervec.github.io/fonts/fraunces.css">
@@ -43,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .brand{font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-weight:560;color:var(--ink);letter-spacing:.01em}
 .brand:hover{text-decoration:none;color:var(--acc)}
-nav.main{display:flex;gap:.9rem;margin-left:auto;align-items:center;max-width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.main{display:flex;gap:.9rem;margin-inline-start:auto;align-items:center;max-width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav.main::-webkit-scrollbar{display:none}
 nav.main a{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.85rem;font-weight:500;color:var(--mut)}
 nav.main a.on{color:var(--ink);border-bottom:2px solid var(--acc)}
@@ -77,7 +78,7 @@ select.chip{appearance:auto;cursor:pointer}
 .era-head{column-span:all;margin:1.6rem 0 .7rem;display:flex;align-items:baseline;gap:.8rem;border-bottom:1px solid var(--line);padding-bottom:.35rem}
 .era-head h2{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:1.35rem;margin:0}
 .era-head .range{color:var(--mut);font-size:.85rem;font-style:italic}
-.era-head .cnt{margin-left:auto;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.era-head .cnt{margin-inline-start:auto;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);font-variant-numeric:tabular-nums}
 
 .card{display:block;break-inside:avoid;margin:0 0 .8rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 1px 3px var(--shadow);color:var(--ink)}
 .card:hover{text-decoration:none;border-color:var(--acc)}
@@ -85,7 +86,7 @@ select.chip{appearance:auto;cursor:pointer}
 .card .cap{padding:.5rem .6rem .6rem}
 .card .t{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:.95rem;line-height:1.25}
 .card .a{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.72rem;color:var(--mut);margin-top:.2rem;display:flex;gap:.4rem;align-items:center}
-.badge{margin-left:auto;font-size:.72rem;color:var(--acc);white-space:nowrap}
+.badge{margin-inline-start:auto;font-size:.72rem;color:var(--acc);white-space:nowrap}
 .badge .st{color:var(--star)}
 
 /* work detail */
@@ -106,17 +107,17 @@ body.appmode footer{display:none}
 @media(min-width:900px){
   .wmain{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem}
   .wmain .stage{max-height:none;padding-bottom:1rem}
-  .wmain .text .wall,.wmain .text .section,.wmain .text .xlinks,.wmain .text .pn{margin-left:0}
+  .wmain .text .wall,.wmain .text .section,.wmain .text .xlinks,.wmain .text .pn{margin-inline-start:0}
 }
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;flex:none}
-.ph{display:flex;align-items:center;gap:.45rem;width:100%;padding:.45rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:left}
+.ph{display:flex;align-items:center;gap:.45rem;width:100%;padding:.45rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:start}
 .ph .car{display:inline-block;transition:transform .15s}
 .pane.shut .car{transform:rotate(-90deg)}
 .pane.shut .pb{display:none}
-.psum{margin-left:auto;letter-spacing:.02em;text-transform:none;font-weight:500;color:var(--acc)}
-#cnum{letter-spacing:.02em;font-weight:500;margin-left:.2rem}
+.psum{margin-inline-start:auto;letter-spacing:.02em;text-transform:none;font-weight:500;color:var(--acc)}
+#cnum{letter-spacing:.02em;font-weight:500;margin-inline-start:.2rem}
 .pb{position:relative;padding:0 .7rem .7rem}
-.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--ground);border-radius:4px}
+.carousel{direction:ltr;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--ground);border-radius:4px}
 .carousel::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;align-items:center;justify-content:center;padding:.7rem;min-height:10rem}
 .slide img{max-width:100%;max-height:48vh;max-height:48dvh;height:auto;width:auto;cursor:zoom-in;box-shadow:0 4px 18px var(--shadow)}
@@ -131,7 +132,7 @@ body.appmode footer{display:none}
 .pb.tracker{margin:0;border:none;background:none;padding-top:.1rem}
 .tts{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.6rem 0 0}
 .tts select{max-width:12rem}
-.voice p{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.08rem;line-height:1.5;margin:0;padding:.1rem 0 .1rem .9rem;border-left:3px solid var(--acc)}
+.voice p{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.08rem;line-height:1.5;margin:0;padding:.1rem 0 .1rem .9rem;border-inline-start:3px solid var(--acc)}
 .section.reading{background:var(--panel);box-shadow:-.6rem 0 0 var(--panel),.6rem 0 0 var(--panel);border-radius:4px}
 .gav{width:1.25rem;height:1.25rem;border-radius:99px;vertical-align:middle;margin:-.2rem .35rem -.1rem -.35rem;object-fit:cover}
 .wall .meta span+span::before{content:" · "}
@@ -159,7 +160,7 @@ body.appmode footer{display:none}
 .pn{display:flex;justify-content:space-between;gap:1rem;max-width:72ch;margin:2rem auto 1rem;border-top:1px solid var(--line);padding-top:.8rem}
 .pn a{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;color:var(--mut);max-width:45%}
 .pn a b{display:block;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:.95rem;color:var(--ink)}
-.pn a.next{text-align:right}
+.pn a.next{text-align:end}
 
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.93);display:flex;align-items:center;justify-content:center;overflow:auto;cursor:zoom-out;touch-action:pinch-zoom}
@@ -199,7 +200,7 @@ body.appmode footer{display:none}
 .play-set{display:flex;flex-direction:column;gap:.8rem;max-width:56rem}
 .play-set fieldset{border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;background:var(--panel);display:flex;flex-direction:column;gap:.45rem}
 .play-set legend{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:0 .3rem}
-.pk{display:inline-flex;align-items:center;gap:.3rem;margin-right:.9rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.82rem;white-space:nowrap}
+.pk{display:inline-flex;align-items:center;gap:.3rem;margin-inline-end:.9rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.82rem;white-space:nowrap}
 .pmulti{display:flex;gap:.8rem;flex-wrap:wrap}
 .pl{display:flex;flex-direction:column;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);gap:.2rem;flex:1 1 12rem}
 .pl select{font:inherit;font-size:.8rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
@@ -209,7 +210,7 @@ body.appmode footer{display:none}
 #player.pl-split{grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr)}
 .pstage{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
 .pimg{max-width:100%;max-height:100%;object-fit:contain;cursor:pointer}
-.pcap{position:absolute;left:1rem;top:.8rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;text-shadow:0 1px 4px #000;display:flex;flex-direction:column;opacity:.85}
+.pcap{position:absolute;inset-inline-start:1rem;top:.8rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;text-shadow:0 1px 4px #000;display:flex;flex-direction:column;opacity:.85}
 .pcap b{font-family:Fraunces,Georgia,serif;font-size:1.05rem;font-weight:600}
 .psub{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);max-width:min(52rem,92%);background:rgba(0,0,0,.72);padding:.5rem .9rem;border-radius:6px;font-size:clamp(1rem,2.2vw,1.45rem);line-height:1.4;text-align:center}
 .pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
@@ -226,7 +227,7 @@ body.appmode footer{display:none}
 .pctl button{background:#2a241d;color:#eee6d6;border:0;border-radius:99px;padding:.4rem .9rem;font:inherit;font-size:.85rem;cursor:pointer}
 .pctl .pn{font-size:.75rem;opacity:.7;margin:0 .6rem}
 @media(max-width:760px){#player.pl-split{grid-template-columns:1fr;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr) auto}.pl-split .pctl{grid-column:1}}
-.atl{position:relative;height:2.6rem;margin:.4rem 0 1.2rem;max-width:48rem;border-bottom:1px solid var(--line)}
+.atl{direction:ltr;position:relative;height:2.6rem;margin:.4rem 0 1.2rem;max-width:48rem;border-bottom:1px solid var(--line)}
 .atl-life{position:absolute;bottom:-1px;height:3px;background:var(--acc);opacity:.5;border-radius:2px}
 .atl-w{position:absolute;bottom:4px;width:8px;height:8px;margin-left:-4px;border-radius:99px;background:var(--ink);opacity:.75}
 .atl-w.s2{width:11px;height:11px;margin-left:-5.5px}.atl-w.s3{width:14px;height:14px;margin-left:-7px;background:var(--star);opacity:1}
@@ -235,9 +236,9 @@ body.appmode footer{display:none}
 #amap{height:15rem;border-radius:8px;margin:.5rem 0 1.2rem;background:var(--panel2);z-index:0;max-width:48rem}
 #wmap{height:16rem;border-radius:6px;margin:.2rem 0 .5rem;background:var(--panel2);z-index:0}
 .plist{list-style:none;margin:0;padding:0 0 .2rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.78rem;color:var(--mut);line-height:1.6}
-.plist i{display:inline-block;width:.6rem;height:.6rem;border-radius:99px;margin-right:.4rem;vertical-align:baseline}
-.plist b{color:var(--ink);font-weight:600;margin-right:.25rem}
-.apor{width:1.9rem;height:1.9rem;border-radius:99px;object-fit:cover;object-position:50% 25%;vertical-align:middle;margin-right:.5rem;background:var(--ground);border:1px solid var(--line)}
+.plist i{display:inline-block;width:.6rem;height:.6rem;border-radius:99px;margin-inline-end:.4rem;vertical-align:baseline}
+.plist b{color:var(--ink);font-weight:600;margin-inline-end:.25rem}
+.apor{width:1.9rem;height:1.9rem;border-radius:99px;object-fit:cover;object-position:50% 25%;vertical-align:middle;margin-inline-end:.5rem;background:var(--ground);border:1px solid var(--line)}
 .aline{display:inline-flex;align-items:center}
 .acard .an .apor{width:2.2rem;height:2.2rem}
 .ahead{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
@@ -258,7 +259,7 @@ body.appmode footer{display:none}
 .bignums div b{display:block;font-family:Fraunces,Georgia,serif;font-size:2rem;font-weight:560;font-variant-numeric:tabular-nums}
 .bignums div span{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 .legend{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.72rem;color:var(--mut);margin-top:.8rem}
-.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;vertical-align:-1px;margin-right:.3rem}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;vertical-align:-1px;margin-inline-end:.3rem}
 .sigdots{color:var(--star);font-size:.62em;letter-spacing:.1em;vertical-align:.12em}
 .sigline{margin:.7rem 0 .1rem;font-size:.85rem;color:var(--mut)}
 .sigline b{color:var(--acc);font-weight:700;letter-spacing:.04em}
@@ -272,7 +273,7 @@ footer{color:var(--mut);font-size:.8rem;text-align:center;padding:2rem 1rem;font
 .prose{max-width:38rem}
 .prose h3{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:1.05rem;margin:1.6rem 0 .4rem}
 .prose p{margin:.5rem 0}
-.prose ul{margin:.5rem 0;padding-left:1.1rem}
+.prose ul{margin:.5rem 0;padding-inline-start:1.1rem}
 .prose li{margin:.25rem 0}
 .licgrid{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:.8rem 0;max-width:32rem}
 .licgrid div{display:flex;justify-content:space-between;padding:.4rem .7rem;border-bottom:1px solid var(--line)}
@@ -285,7 +286,7 @@ footer a{color:var(--mut);text-decoration:underline}
 .tbar input[type=search]{flex:1;min-width:12rem;font:inherit;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.85rem;padding:.4rem .7rem;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink)}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 table.grid{border-collapse:collapse;width:100%;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.82rem}
-table.grid th{position:sticky;top:0;z-index:2;background:var(--panel2);text-align:left;padding:.5rem .6rem;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap;cursor:pointer;border-bottom:1px solid var(--line)}
+table.grid th{position:sticky;top:0;z-index:2;background:var(--panel2);text-align:start;padding:.5rem .6rem;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap;cursor:pointer;border-bottom:1px solid var(--line)}
 table.grid th:hover{color:var(--ink)}
 table.grid th .ar{opacity:.5;font-size:.7em}
 table.grid td{padding:.42rem .6rem;border-bottom:1px solid var(--line);vertical-align:top;max-width:15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -307,9 +308,9 @@ table.grid td.nw{white-space:nowrap;color:var(--mut)}
 .tctl input[type=search]{font:inherit;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);width:12rem;box-shadow:0 2px 8px var(--shadow)}
 .tctl .chip{background:var(--panel);box-shadow:0 2px 8px var(--shadow)}
 .tctl .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tkey{position:absolute;bottom:.7rem;left:.7rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.7rem;color:var(--mut);line-height:1.7;box-shadow:0 2px 8px var(--shadow);z-index:3;max-width:min(20rem,60vw)}
+.tkey{position:absolute;bottom:.7rem;inset-inline-start:.7rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.7rem;color:var(--mut);line-height:1.7;box-shadow:0 2px 8px var(--shadow);z-index:3;max-width:min(20rem,60vw)}
 .tkey b{color:var(--ink);font-weight:700}
-.tkey i{display:inline-block;width:.6rem;height:.6rem;border-radius:99px;margin-right:.3rem;vertical-align:middle}
+.tkey i{display:inline-block;width:.6rem;height:.6rem;border-radius:99px;margin-inline-end:.3rem;vertical-align:middle}
 #ttip{position:absolute;z-index:4;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.45rem .65rem;box-shadow:0 4px 16px var(--shadow);max-width:17rem;display:none}
 #ttip .tt{font-family:"Source Serif 4",Georgia,serif;font-size:.9rem;line-height:1.3}
 #ttip .ts{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.7rem;color:var(--mut);margin-top:.15rem}
@@ -319,6 +320,12 @@ table.grid td.nw{white-space:nowrap;color:var(--mut)}
 <script id="st" type="application/json">{"v":1,"updated":0,"works":{}}</script>
 <script>
 "use strict";
+// Interface text is English in the code and translated by font.js's t() / t.n() from locales/<lang>.json
+// (machine translated). Without font.js (the claude.ai artifact) the English shows. Catalogue text
+// (titles, stories, movement and region names) stays English; the cowork files stay English for the agent.
+const t = window.t || Object.assign((s,p)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>p&&k in p?p[k]:m), {n:(one,other,n,p)=>t(n===1?one:other, Object.assign({n},p))});
+const tt = s => s ? t(s) : "";   // a label held in a constant (keys listed in the i18n-keys lines below)
+const num = (n,max) => window.appFont ? appFont.fmt.number(n,{max}) : String(n);
 const DB = JSON.parse(document.getElementById("db").textContent);
 const ERAS = [
   ["ancient","Antiquity","1000 BCE – 300 CE"],
@@ -333,6 +340,12 @@ const SIGL = {3:"Landmark",2:"Major work",1:"Notable"};
 const SIGA = {3:"Landmark artist",2:"Major artist",1:"Notable artist"};
 const dots = n => "◆".repeat(n||0);
 const STATUS = ["Not seen","Seen","Studied","Appreciated"];
+const SIGLS = {3:"Landmarks",2:"Major works",1:"Notables"};
+// i18n-keys: Antiquity | The Medieval World | Renaissance | Baroque & Rococo | The Long Nineteenth Century | Modern & After | 1000 BCE – 300 CE | 1900 – today
+// i18n-keys: Painting | Sculpture | Printmaking | Ceramics | Mosaic & Glass | Manuscript & Textile | Architecture | Photography | Installation
+// i18n-keys: Landmark | Major work | Notable | Landmarks | Major works | Notables | Landmark artist | Major artist | Notable artist
+// i18n-keys: Not seen | Seen | Studied | Appreciated | Held | Stands | Made | Depicts
+// i18n-keys: Work | Artist | Year | Medium | Region | Movement | Sig | Rating | Life | Origin | Works
 const byId = {}; DB.works.forEach(w=>byId[w.id]=w);
 const artists = {}; DB.artists.forEach(a=>artists[a.id]=a);
 const chrono = DB.works.slice().sort((a,b)=>a.sortYear-b.sortYear || a.title.localeCompare(b.title));
@@ -400,7 +413,7 @@ function loadGis(){
     if(window.google&&window.google.accounts&&window.google.accounts.oauth2) return res();
     const sc=document.createElement("script");
     sc.src="https://accounts.google.com/gsi/client"; sc.async=true;
-    sc.onload=()=>res(); sc.onerror=()=>rej(new Error("Could not load Google sign-in."));
+    sc.onload=()=>res(); sc.onerror=()=>rej(new Error(t("Could not load Google sign-in.")));
     document.head.appendChild(sc);
   });
   return gisLoaded;
@@ -412,50 +425,50 @@ function requestDriveToken(prompt){
       client_id: DRIVE_CLIENT_ID, scope: DRIVE_SCOPE,
       callback: r => {
         if(r && r.access_token){ dToken={value:r.access_token, exp:Date.now()+((r.expires_in||3600)*1000)}; resolve(r.access_token); }
-        else reject(new Error((r&&r.error)||"Sign-in failed."));
+        else reject(new Error((r&&r.error)||t("Sign-in failed.")));
       },
       // without this the promise hangs when the popup is dismissed or blocked
-      error_callback: e => reject(new Error((e&&(e.message||e.type))||"Sign-in was dismissed.")),
+      error_callback: e => reject(new Error((e&&(e.message||e.type))||t("Sign-in was dismissed."))),
     });
     client.requestAccessToken({prompt});
   });
 }
-async function driveProfileFetch(t){
+async function driveProfileFetch(tk){
   try{
-    const r=await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+t}});
-    if(r.ok){ const j=await r.json(); dProfile={name:j.name||j.email||"Google account", email:j.email||"", pic:j.picture||""};
+    const r=await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+tk}});
+    if(r.ok){ const j=await r.json(); dProfile={name:j.name||j.email||t("Google account"), email:j.email||"", pic:j.picture||""};
       try{ j.picture?localStorage.setItem("lg-gpic",j.picture):localStorage.removeItem("lg-gpic"); }catch(e){} }
   }catch(e){}
 }
 async function driveConnect(opts){
   const silent = !!(opts&&opts.silent);
-  if(!driveOriginAllowed()) throw new Error("Drive sync isn't enabled on this deployment.");
+  if(!driveOriginAllowed()) throw new Error(t("Drive sync isn't enabled on this deployment."));
   if(dTokenValid()) return dToken.value;
   await loadGis();
-  let t;
-  try{ t = await requestDriveToken(""); }        // silent when a prior grant exists
-  catch(e){ if(silent) throw e; t = await requestDriveToken("consent"); }
-  await driveProfileFetch(t);
-  return t;
+  let tk;
+  try{ tk = await requestDriveToken(""); }        // silent when a prior grant exists
+  catch(e){ if(silent) throw e; tk = await requestDriveToken("consent"); }
+  await driveProfileFetch(tk);
+  return tk;
 }
-async function driveFindId(t){
+async function driveFindId(tk){
   const q=encodeURIComponent("name='"+DRIVE_FILE+"' and trashed=false");
   const r=await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+q+"&fields=files(id)",
-    {headers:{Authorization:"Bearer "+t}});
-  if(!r.ok) throw new Error("Drive list failed ("+r.status+").");
+    {headers:{Authorization:"Bearer "+tk}});
+  if(!r.ok) throw new Error(t("Drive list failed ({status}).",{status:r.status}));
   const j=await r.json();
   return (j.files&&j.files[0]&&j.files[0].id)||null;
 }
-async function driveDownload(t){
-  const id=await driveFindId(t); if(!id) return null;
-  const r=await fetch("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media",{headers:{Authorization:"Bearer "+t}});
+async function driveDownload(tk){
+  const id=await driveFindId(tk); if(!id) return null;
+  const r=await fetch("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media",{headers:{Authorization:"Bearer "+tk}});
   if(!r.ok) return null;
   const text=await r.text();
   try{ const j=JSON.parse(text); return (j&&typeof j.works==="object")?j:null; }
-  catch(e){ throw new Error("The state in Drive is unreadable — sync from a device that has your history."); }
+  catch(e){ throw new Error(t("The state in Drive is unreadable — sync from a device that has your history.")); }
 }
-async function driveUpload(t, state){
-  const existing=await driveFindId(t);
+async function driveUpload(tk, state){
+  const existing=await driveFindId(tk);
   const meta = existing ? {} : {name:DRIVE_FILE, parents:["appDataFolder"]};
   const form=new FormData();
   form.append("metadata", new Blob([JSON.stringify(meta)],{type:"application/json"}));
@@ -463,8 +476,8 @@ async function driveUpload(t, state){
   const url = existing
     ? "https://www.googleapis.com/upload/drive/v3/files/"+existing+"?uploadType=multipart"
     : "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
-  const r=await fetch(url,{method:existing?"PATCH":"POST",headers:{Authorization:"Bearer "+t},body:form});
-  if(!r.ok) throw new Error("Drive upload failed ("+r.status+").");
+  const r=await fetch(url,{method:existing?"PATCH":"POST",headers:{Authorization:"Bearer "+tk},body:form});
+  if(!r.ok) throw new Error(t("Drive upload failed ({status}).",{status:r.status}));
 }
 // Record-by-record merge on each work's own stamp, so marking different works on
 // two devices converges instead of one device's file winning wholesale.
@@ -483,12 +496,12 @@ function mergeState(a, b){
   return out;
 }
 async function driveSync(opts){
-  const t=await driveConnect(opts);
-  const remote=await driveDownload(t);
+  const tk=await driveConnect(opts);
+  const remote=await driveDownload(tk);
   const merged=remote?mergeState(ST,remote):ST;
   ST=merged;
   try{ localStorage.setItem("lg-state",JSON.stringify(ST)); }catch(e){}
-  await driveUpload(t,ST);
+  await driveUpload(tk,ST);
   setDriveEnabled(true);
   return ST;
 }
@@ -503,23 +516,23 @@ function setSyncChip(){
   el.onclick = SITE ? syncDialog : null;
   el.style.cursor = SITE ? "pointer" : "";
   if(SITE){
-    if(!driveEnabled()){ el.textContent="this device only · set up sync"; return; }
-    let t;
-    if(syncState==="busy"){ t="syncing…"; el.className="busy"; }
-    else if(syncState==="err"){ t="sync failed — tap to fix"; el.className="err"; }
-    else if(syncState==="dirty"){ t="unsaved"; }
-    else t="synced ✓";
+    if(!driveEnabled()){ el.textContent=t("this device only · set up sync"); return; }
+    let tk;
+    if(syncState==="busy"){ tk=t("syncing…"); el.className="busy"; }
+    else if(syncState==="err"){ tk=t("sync failed — tap to fix"); el.className="err"; }
+    else if(syncState==="dirty"){ tk=t("unsaved"); }
+    else tk=t("synced ✓");
     // the account picture, remembered so it shows before the silent reconnect finishes
     let pic=(dProfile&&dProfile.pic)||""; if(!pic){ try{ pic=localStorage.getItem("lg-gpic")||""; }catch(e){} }
-    el.innerHTML=(pic?`<img class="gav" src="${esc(pic)}" alt="" referrerpolicy="no-referrer">`:"")+esc(t);
-    el.title=dProfile&&dProfile.email?("Synced to "+dProfile.email):"";
+    el.innerHTML=(pic?`<img class="gav" src="${esc(pic)}" alt="" referrerpolicy="no-referrer">`:"")+esc(tk);
+    el.title=dProfile&&dProfile.email?t("Synced to {email}",{email:dProfile.email}):"";
     return;
   }
-  if(artifactNS===null){ el.textContent="local only"; return; }
-  if(syncState==="busy"){ el.textContent="saving…"; el.className="busy"; }
-  else if(syncState==="err"){ el.textContent="sync failed — will retry"; el.className="err"; }
-  else if(syncState==="dirty"){ el.textContent="unsaved"; }
-  else el.textContent= lastSync? "synced ✓" : "synced";
+  if(artifactNS===null){ el.textContent=t("local only"); return; }
+  if(syncState==="busy"){ el.textContent=t("saving…"); el.className="busy"; }
+  else if(syncState==="err"){ el.textContent=t("sync failed — will retry"); el.className="err"; }
+  else if(syncState==="dirty"){ el.textContent=t("unsaved"); }
+  else el.textContent= lastSync? t("synced ✓") : t("synced");
 }
 function queueSync(){
   syncState="dirty"; setSyncChip();
@@ -574,43 +587,41 @@ function syncDialog(){
   const d=document.createElement("div"); d.id="syncdlg"; d.className="ui";
   const who = dProfile ? esc(dProfile.email||dProfile.name) : "";
   d.innerHTML=`<div class="sd-card">
-    <h3>Sync &amp; backup</h3>
-    <p class="sd-p">Progress is always saved on this device. To sync between devices, connect Google Drive.
-    What you have seen, your ratings and your notes are kept in a private application folder that only this
-    app can read — not in your Drive files, and never on a server of mine. Signing in on another device
-    picks up the same record.</p>
-    <p class="sd-p">${driveEnabled()? (who?("Connected as "+who+"."):"Connected.") : "Not connected."}</p>
+    <h3>${t("Sync & backup")}</h3>
+    <p class="sd-p">${t("Progress is always saved on this device. To sync between devices, connect Google Drive. What you have seen, your ratings and your notes are kept in a private application folder that only this app can read — not in your Drive files, and never on a server of mine. Signing in on another device picks up the same record.")}</p>
+    <p class="sd-p">${driveEnabled()? (who?t("Connected as {who}.",{who}):t("Connected.")) : t("Not connected.")}</p>
     <div class="sd-row">
-      <button class="chip" id="sd-conn">${driveEnabled()?"Sync now":"Connect Google Drive"}</button>
-      <button class="chip" id="sd-off">Disconnect</button>
-      <button class="chip" id="sd-exp">Export file</button>
-      <button class="chip" id="sd-imp">Import file</button>
-      <button class="chip" id="sd-reset">Erase everything</button>
+      <button class="chip" id="sd-conn">${driveEnabled()?t("Sync now"):t("Connect Google Drive")}</button>
+      <button class="chip" id="sd-off">${t("Disconnect")}</button>
+      <button class="chip" id="sd-exp">${t("Export file")}</button>
+      <button class="chip" id="sd-imp">${t("Import file")}</button>
+      <button class="chip" id="sd-reset">${t("Erase everything")}</button>
       <input type="file" id="sd-file" accept="application/json" hidden>
     </div>
     <p class="sd-p" id="sd-msg"></p>
-    <button class="chip" id="sd-close">Close</button>
+    <button class="chip" id="sd-close">${t("Close")}</button>
   </div>`;
   document.body.appendChild(d);
-  const msg=t=>{d.querySelector("#sd-msg").textContent=t;};
+  const msg=tk=>{d.querySelector("#sd-msg").textContent=tk;};
   d.querySelector("#sd-close").onclick=()=>d.remove();
   d.onclick=e=>{ if(e.target===d) d.remove(); };
   d.querySelector("#sd-conn").onclick=async()=>{
-    if(!driveOriginAllowed()){ msg("Drive sync only runs on the published site."); return; }
-    msg("Connecting…");
+    if(!driveOriginAllowed()){ msg(t("Drive sync only runs on the published site.")); return; }
+    msg(t("Connecting…"));
     try{
       const before=Object.keys(ST.works||{}).length;
       await driveSync({});
       const after=Object.keys(ST.works||{}).length;
       lastSync=Date.now(); syncState="idle"; setSyncChip(); route();
-      msg("Synced"+(dProfile&&dProfile.email?(" as "+dProfile.email):"")+
-          (after>before?(" — picked up "+(after-before)+" works from your other device."):"."));
-    }catch(e){ msg("Failed: "+e.message); }
+      const as=dProfile&&dProfile.email;
+      msg((as?t("Synced as {email}.",{email:as}):t("Synced."))+
+          (after>before?" "+t.n("Picked up {n} work from your other device.","Picked up {n} works from your other device.",after-before):""));
+    }catch(e){ msg(t("Failed: {error}",{error:e.message})); }
   };
-  d.querySelector("#sd-off").onclick=()=>{ driveDisconnect(); setSyncChip(); msg("Disconnected — this device only."); };
+  d.querySelector("#sd-off").onclick=()=>{ driveDisconnect(); setSyncChip(); msg(t("Disconnected — this device only.")); };
   // Only this app's own keys: every app by this maker shares one origin, so never localStorage.clear().
   d.querySelector("#sd-reset").onclick=()=>{
-    if(!confirm("Erase everything you have seen, rated and noted on this device?\n\nA copy in Google Drive is not touched; this device is disconnected from it. Export a file first if you are not sure.")) return;
+    if(!confirm(t("Erase everything you have seen, rated and noted on this device?")+"\n\n"+t("A copy in Google Drive is not touched; this device is disconnected from it. Export a file first if you are not sure."))) return;
     driveDisconnect();
     try{ Object.keys(localStorage).filter(k=>k.startsWith("lg-")).forEach(k=>localStorage.removeItem(k)); }catch(e){}
     location.reload();
@@ -624,11 +635,11 @@ function syncDialog(){
   d.querySelector("#sd-file").onchange=async e=>{
     try{
       const st=JSON.parse(await e.target.files[0].text());
-      if(!st || typeof st.works!=="object") throw new Error("not a state file");
+      if(!st || typeof st.works!=="object") throw new Error(t("not a state file"));
       ST=st; ST.updated=Date.now();
       localStorage.setItem("lg-state",JSON.stringify(ST));
-      queueSync(); route(); msg("Imported.");
-    }catch(err){ msg("Import failed: "+err.message); }
+      queueSync(); route(); msg(t("Imported."));
+    }catch(err){ msg(t("Import failed: {error}",{error:err.message})); }
   };
 }
 if(SITE && "serviceWorker" in navigator && location.protocol==="https:"){
@@ -656,9 +667,9 @@ function drawMap(el, P){
     if(!el.isConnected||el._m) return;
     const m=el._m=L.map(el,{scrollWheelZoom:false});
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
-    const ms=P.map(p=>L.circleMarker([p.lat,p.lng],{radius:8,weight:2,color:"#fff",fillColor:PROLE[p.r][1],fillOpacity:.95}).bindTooltip(`<b>${PROLE[p.r][0]}</b> ${esc(p.l)}`).addTo(m));
+    const ms=P.map(p=>L.circleMarker([p.lat,p.lng],{radius:8,weight:2,color:"#fff",fillColor:PROLE[p.r][1],fillOpacity:.95}).bindTooltip(`<b>${t(PROLE[p.r][0])}</b> ${esc(p.l)}`).addTo(m));
     if(P.length>1) m.fitBounds(L.featureGroup(ms).getBounds().pad(.35),{maxZoom:12}); else m.setView([P[0].lat,P[0].lng],12);
-  }).catch(()=>{ el.textContent="The map could not load (offline?)."; });
+  }).catch(()=>{ el.textContent=t("The map could not load (offline?)."); });
 }
 function portraitImg(id, cls){ const P=(DB.portraits||{})[id]; return P?`<img class="${cls}" src="${P.src}" alt="" loading="lazy">`:""; }
 function badge(id){
@@ -681,24 +692,24 @@ function shellHTML(view, inner){
   return `<header class="top">
     <a class="brand" href="#/">The Long Gallery</a>
     <nav class="main ui">
-      <a href="#/" class="${tab("home")}">Works</a>
-      <a href="#/tree" class="${tab("tree")}">Constellation</a>
-      <a href="#/table" class="${tab("table")}">Table</a>
-      <a href="#/artists" class="${tab("artists")}">Artists</a>
-      <a href="#/movements" class="${tab("movements")}">Movements</a>
-      <a href="#/progress" class="${tab("progress")}">Progress</a>
-      <a href="#/play" class="${tab("play")}">Autoplay</a>
+      <a href="#/" class="${tab("home")}">${t("Works")}</a>
+      <a href="#/tree" class="${tab("tree")}">${t("Constellation")}</a>
+      <a href="#/table" class="${tab("table")}">${t("Table")}</a>
+      <a href="#/artists" class="${tab("artists")}">${t("Artists")}</a>
+      <a href="#/movements" class="${tab("movements")}">${t("Movements")}</a>
+      <a href="#/progress" class="${tab("progress")}">${t("Progress")}</a>
+      <a href="#/play" class="${tab("play")}">${t("Autoplay")}</a>
       <span id="sync"></span>
     </nav>
   </header><main class="fade${view==="work"?" wmain":""}">${inner}</main>
-  <footer>Three thousand years, one long wall. · <a href="#/about">About &amp; credits</a><br>
-  <span style="font-size:.85em">Reproductions from Wikimedia Commons under their own licences; see credits.</span></footer>`;
+  <footer>${t("Three thousand years, one long wall.")} · <a href="#/about">${t("About & credits")}</a><br>
+  <span style="font-size:.85em">${t("Reproductions from Wikimedia Commons under their own licences; see credits.")}</span></footer>`;
 }
 
 function cardHTML(w, sub){
   return `<a class="card" href="#/w/${w.id}">${img(w)}
     <div class="cap"><div class="t">${esc(w.title)}</div>
-    <div class="a"><span><span class="sigdots" title="${SIGL[w.sig]||""}">${dots(w.sig)}</span> ${esc(sub!==undefined?sub:artistName(w)+", "+w.year)}</span>${badge(w.id)}</div></div></a>`;
+    <div class="a"><span><span class="sigdots" title="${tt(SIGL[w.sig])}">${dots(w.sig)}</span> ${esc(sub!==undefined?sub:artistName(w)+", "+w.year)}</span>${badge(w.id)}</div></div></a>`;
 }
 // the Works page filter, shared with Autoplay ("also apply my Works-page filters")
 function worksMatch(w){
@@ -712,28 +723,28 @@ function worksMatch(w){
 function homeView(){
   const seen = Object.values(ST.works).filter(r=>r.s>0).length;
   const match = worksMatch;
-  const sel=(id,label,opts,cur)=>`<select class="chip" id="${id}"><option value="">${label}</option>${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${cur===v?" selected":""}>${esc(t)}</option>`;}).join("")}</select>`;
+  const sel=(id,label,opts,cur)=>`<select class="chip" id="${id}"><option value="">${label}</option>${opts.map(o=>{const [v,tk]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${cur===v?" selected":""}>${esc(tk)}</option>`;}).join("")}</select>`;
   let inner = `<div class="hero"><h1>The Long Gallery</h1>
-    <span class="sub">${chrono.length} works · ${seen} seen</span></div>
+    <span class="sub">${t("{n} works · {seen} seen",{n:num(chrono.length),seen:num(seen)})}</span></div>
   <div class="tools ui">
-    <input type="search" placeholder="Search works, artists…" value="${esc(F.q)}" id="fq">
-    ${sel("fera","All eras",ERAS.map(e=>[e[0],e[1]]),F.era)}
-    ${sel("fmed","All media",Object.entries(MEDIA),F.med)}
-    ${sel("fsig","Any significance",[["3","◆◆◆ Landmarks"],["2","◆◆ Major +"]],F.sig)}
-    ${sel("fmov","All movements",MOVEMENTS,F.mov)}
-    ${sel("freg","All regions",REGIONS,F.reg)}
-    ${sel("fth","All themes",THEMES,F.th)}
-    ${sel("fst","Any status",[["unseen","Not seen"],["1","Seen +"],["2","Studied +"],["3","Appreciated"]],F.st)}
-    ${sel("fsort","Chronological",[["sig","By significance"],["rating","By my rating"]],F.sort==="chrono"?"":F.sort)}
+    <input type="search" placeholder="${t("Search works, artists…")}" value="${esc(F.q)}" id="fq">
+    ${sel("fera",t("All eras"),ERAS.map(e=>[e[0],t(e[1])]),F.era)}
+    ${sel("fmed",t("All media"),Object.entries(MEDIA).map(([k,v])=>[k,t(v)]),F.med)}
+    ${sel("fsig",t("Any significance"),[["3","◆◆◆ "+t("Landmarks")],["2","◆◆ "+t("Major and up")]],F.sig)}
+    ${sel("fmov",t("All movements"),MOVEMENTS,F.mov)}
+    ${sel("freg",t("All regions"),REGIONS,F.reg)}
+    ${sel("fth",t("All themes"),THEMES,F.th)}
+    ${sel("fst",t("Any status"),[["unseen",t("Not seen")],["1",t("Seen or more")],["2",t("Studied or more")],["3",t("Appreciated")]],F.st)}
+    ${sel("fsort",t("Chronological"),[["sig",t("By significance")],["rating",t("By my rating")]],F.sort==="chrono"?"":F.sort)}
   </div><div class="gallery">`;
   const matched = chrono.filter(match);
-  if(!matched.length) inner += `<p class="empty">Nothing matches — clear a filter.</p>`;
+  if(!matched.length) inner += `<p class="empty">${t("Nothing matches — clear a filter.")}</p>`;
   else if(F.sort==="sig"){
     const sorted = matched.slice().sort((a,b)=>(b.sig||0)-(a.sig||0) || a.sortYear-b.sortYear);
     for(const tier of [3,2,1]){
       const ws = sorted.filter(w=>(w.sig||0)===tier);
       if(!ws.length) continue;
-      inner += `<div class="era-head"><h2>${SIGL[tier]}s</h2><span class="range">${dots(tier)}</span><span class="cnt">${ws.length}</span></div>`;
+      inner += `<div class="era-head"><h2>${t(SIGLS[tier])}</h2><span class="range">${dots(tier)}</span><span class="cnt">${ws.length}</span></div>`;
       inner += ws.map(w=>cardHTML(w)).join("");
     }
   } else if(F.sort==="rating"){
@@ -745,7 +756,7 @@ function homeView(){
       if(!ws.length) continue;
       const eseen = chrono.filter(w=>w.era===eid && rec(w.id).s>0).length;
       const etot = chrono.filter(w=>w.era===eid).length;
-      inner += `<div class="era-head"><h2>${elabel}</h2><span class="range">${erange}</span><span class="cnt">${eseen}/${etot} seen</span></div>`;
+      inner += `<div class="era-head"><h2>${t(elabel)}</h2><span class="range">${t(erange)}</span><span class="cnt">${t("{seen}/{total} seen",{seen:num(eseen),total:num(etot)})}</span></div>`;
       inner += ws.map(w=>cardHTML(w)).join("");
     }
   }
@@ -755,7 +766,7 @@ function homeView(){
   wire("fera","era"); wire("fmed","med"); wire("fsig","sig"); wire("fmov","mov");
   wire("freg","reg"); wire("fth","th"); wire("fst","st"); wire("fsort","sort");
   const fq=document.getElementById("fq");
-  let t; fq.oninput=e=>{F.q=e.target.value;clearTimeout(t);t=setTimeout(()=>{try{sessionStorage.setItem("lg-filter",JSON.stringify(F));}catch(err){} homeView(); document.getElementById("fq").focus(); const el=document.getElementById("fq"); el.setSelectionRange(el.value.length,el.value.length);},350);};
+  let tk; fq.oninput=e=>{F.q=e.target.value;clearTimeout(tk);tk=setTimeout(()=>{try{sessionStorage.setItem("lg-filter",JSON.stringify(F));}catch(err){} homeView(); document.getElementById("fq").focus(); const el=document.getElementById("fq"); el.setSelectionRange(el.value.length,el.value.length);},350);};
   setSyncChip();
 }
 
@@ -772,38 +783,38 @@ function workView(id){
   const r=rec(id);
   const i=chrono.indexOf(w), prev=chrono[i-1], next=chrono[i+1];
   const era=ERAS.find(e=>e[0]===w.era);
-  const SECS=[["About this work",w.about],["The world it comes from",w.context],["Look closer",w.hidden],["Reception & debate",w.crit],["How to enjoy it",w.enjoy]].filter(s=>s[1]);
+  const SECS=[[t("About this work"),w.about],[t("The world it comes from"),w.context],[t("Look closer"),w.hidden],[t("Reception & debate"),w.crit],[t("How to enjoy it"),w.enjoy]].filter(s=>s[1]);
   // slides: the main plate first, then any extra views (keys <id>~2 ...)
   const keys = DB.imgs[w.id] ? [w.id].concat((DB.more&&DB.more[w.id])||[]) : [];
   const open = k => { try{ return localStorage.getItem(k)!=="0"; }catch(e){ return true; } };
   const imgOpen=open("lg-open-img"), trkOpen=open("lg-open-trk");
   const P=w.places||[]; let mapOpen=false; try{ mapOpen=localStorage.getItem("lg-open-map")==="1"; }catch(e){}
-  const summary = () => `${STATUS[rec(id).s]}${rec(id).r?" · "+"★".repeat(rec(id).r):""}`;
-  const slides = keys.length ? keys.map((k,ix)=>`<figure class="slide" data-k="${k}"><img src="${DB.imgs[k]}" data-hd="${(DB.hd&&DB.hd[k])||DB.imgs[k]}" alt="${esc(w.title)}${ix?" — view "+(ix+1):""}" loading="${ix?"lazy":"eager"}"></figure>`).join("")
-    : `<div class="noimg"><p class="lbl">No free reproduction available — see it at ${esc(w.location||"its museum")}</p>
-       <button class="chip" id="gimg">Look it up on Google Images ↗</button></div>`;
+  const summary = () => `${t(STATUS[rec(id).s])}${rec(id).r?" · "+"★".repeat(rec(id).r):""}`;
+  const slides = keys.length ? keys.map((k,ix)=>`<figure class="slide" data-k="${k}"><img src="${DB.imgs[k]}" data-hd="${(DB.hd&&DB.hd[k])||DB.imgs[k]}" alt="${esc(w.title)}${ix?" — "+t("view {n}",{n:ix+1}):""}" loading="${ix?"lazy":"eager"}"></figure>`).join("")
+    : `<div class="noimg"><p class="lbl">${t("No free reproduction available — see it at {place}",{place:esc(w.location||t("its museum"))})}</p>
+       <button class="chip" id="gimg">${t("Look it up on Google Images")} ↗</button></div>`;
   const inner = `<div class="stage ui">
     <section class="pane${imgOpen?"":" shut"}" id="pimg">
-      <button class="ph" data-k="lg-open-img" aria-expanded="${imgOpen}"><span class="car">▾</span> Picture${keys.length>1?`s <span id="cnum">1 / ${keys.length}</span>`:""}</button>
+      <button class="ph" data-k="lg-open-img" aria-expanded="${imgOpen}"><span class="car">▾</span> ${keys.length>1?t("Pictures")+` <span id="cnum">1 / ${keys.length}</span>`:t("Picture")}</button>
       <div class="pb">
         <div class="carousel" id="car">${slides}</div>
-        ${keys.length>1?`<button class="cnav cprev" aria-label="Previous picture">‹</button><button class="cnav cnext" aria-label="Next picture">›</button>
+        ${keys.length>1?`<button class="cnav cprev" aria-label="${t("Previous picture")}">‹</button><button class="cnav cnext" aria-label="${t("Next picture")}">›</button>
         <div class="dots">${keys.map((k,ix)=>`<i class="${ix?"":"on"}"></i>`).join("")}</div>`:""}
         <div id="ccred">${keys.length?creditHTML(keys[0]):""}</div>
       </div>
     </section>
     <section class="pane${trkOpen?"":" shut"}" id="ptrk">
-      <button class="ph" data-k="lg-open-trk" aria-expanded="${trkOpen}"><span class="car">▾</span> My appreciation <span class="psum" id="psum">${summary()}</span></button>
+      <button class="ph" data-k="lg-open-trk" aria-expanded="${trkOpen}"><span class="car">▾</span> ${t("My appreciation")} <span class="psum" id="psum">${summary()}</span></button>
       <div class="pb tracker">
-        <div class="seg" id="seg">${STATUS.map((s,ix)=>`<button data-s="${ix}" class="${r.s===ix?"on":""}">${s}</button>`).join("")}</div>
-        <div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-r="${n}" class="${r.r>=n?"on":""}" aria-label="${n} star">★</button>`).join("")}</div>
-        <textarea id="notes" placeholder="Your notes — what you saw, what stayed with you…">${esc(r.n)}</textarea>
+        <div class="seg" id="seg">${STATUS.map((s,ix)=>`<button data-s="${ix}" class="${r.s===ix?"on":""}">${t(s)}</button>`).join("")}</div>
+        <div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-r="${n}" class="${r.r>=n?"on":""}" aria-label="${t.n("{n} star","{n} stars",n)}">★</button>`).join("")}</div>
+        <textarea id="notes" placeholder="${t("Your notes — what you saw, what stayed with you…")}">${esc(r.n)}</textarea>
       </div>
     </section>
     ${P.length?`<section class="pane${mapOpen?"":" shut"}" id="pmap">
-      <button class="ph" data-k="lg-open-map" aria-expanded="${mapOpen}"><span class="car">▾</span> Map <span class="psum">${[...new Set(P.map(p=>PROLE[p.r][0]))].join(" · ")}</span></button>
+      <button class="ph" data-k="lg-open-map" aria-expanded="${mapOpen}"><span class="car">▾</span> ${t("Map")} <span class="psum">${[...new Set(P.map(p=>t(PROLE[p.r][0])))].join(" · ")}</span></button>
       <div class="pb"><div id="wmap"></div>
-        <ul class="plist">${P.map(p=>`<li><i style="background:${PROLE[p.r][1]}"></i><b>${PROLE[p.r][0]}</b> ${esc(p.l)}</li>`).join("")}</ul></div>
+        <ul class="plist">${P.map(p=>`<li><i style="background:${PROLE[p.r][1]}"></i><b>${t(PROLE[p.r][0])}</b> ${esc(p.l)}</li>`).join("")}</ul></div>
     </section>`:""}
   </div>
   <div class="text" id="wtext">
@@ -811,26 +822,26 @@ function workView(id){
       <div class="artist-line">${w.artist&&artists[w.artist]?`<a class="aline" href="#/a/${w.artist}">${portraitImg(w.artist,"apor")}${esc(artists[w.artist].name)}</a>`:esc(w.culture||"")}</div>
       <h1>${esc(w.title)}</h1>
       <div class="meta"><span>${esc(w.year)}</span><span>${esc(w.dims||"")}</span><span>${esc(w.location||"")}</span><br>
-      <span>${era?era[1]:""}</span><span>${MEDIA[w.medium]||w.medium}</span></div>
-      ${"speechSynthesis" in window?`<div class="tts ui"><button class="chip" id="tplay">▶ Listen</button><button class="chip" id="tstop" hidden>■ Stop</button><select class="chip" id="tvoice" aria-label="Voice"></select></div>`:""}
-      ${w.sig?`<div class="sigline ui"><span class="sigdots">${dots(w.sig)}</span> <b>${SIGL[w.sig]}</b> — ${esc(w.sigWhy||"")}</div>`:""}
+      <span>${era?t(era[1]):""}</span><span>${tt(MEDIA[w.medium])||w.medium}</span></div>
+      ${"speechSynthesis" in window?`<div class="tts ui"><button class="chip" id="tplay">▶ ${t("Listen")}</button><button class="chip" id="tstop" hidden>■ ${t("Stop")}</button><select class="chip" id="tvoice" aria-label="${t("Voice")}"></select></div>`:""}
+      ${w.sig?`<div class="sigline ui"><span class="sigdots">${dots(w.sig)}</span> <b>${t(SIGL[w.sig])}</b> — ${esc(w.sigWhy||"")}</div>`:""}
       <div class="taxo ui">
         ${w.movement?(w.mv&&MOVS[w.mv]?`<a class="chip" href="#/m/${w.mv}">${esc(w.movement)} ›</a>`:`<button class="chip" data-f="mov" data-v="${esc(w.movement)}">${esc(w.movement)}</button>`):""}
         ${w.region?`<button class="chip" data-f="reg" data-v="${esc(w.region)}">${esc(w.region)}</button>`:""}
-        ${(w.themes||[]).map(t=>`<button class="chip" data-f="th" data-v="${esc(t)}">${esc(t)}</button>`).join("")}
+        ${(w.themes||[]).map(tk=>`<button class="chip" data-f="th" data-v="${esc(tk)}">${esc(tk)}</button>`).join("")}
       </div>
     </div>
     ${w.voice?`<div class="voice section" data-sec="v"><p>${esc(w.voice)}</p></div>`:""}
     ${SECS.map((s,ix)=>`<div class="section" data-sec="${ix}"><h3>${s[0]}</h3><p>${esc(s[1])}</p></div>`).join("")}
     <div class="xlinks">
-      ${xgroupHTML("Preceded by", w.links.pre)}
-      ${xgroupHTML("Feeds into", w.links.succ)}
-      ${xgroupHTML("Kindred works", w.links.sim)}
-      ${xgroupHTML("In argument with", w.links.con)}
+      ${xgroupHTML(t("Preceded by"), w.links.pre)}
+      ${xgroupHTML(t("Feeds into"), w.links.succ)}
+      ${xgroupHTML(t("Kindred works"), w.links.sim)}
+      ${xgroupHTML(t("In argument with"), w.links.con)}
     </div>
     <div class="pn ui">
-      ${prev?`<a href="#/w/${prev.id}">← earlier<b>${esc(prev.title)}</b></a>`:"<span></span>"}
-      ${next?`<a class="next" href="#/w/${next.id}">later →<b>${esc(next.title)}</b></a>`:"<span></span>"}
+      ${prev?`<a href="#/w/${prev.id}">← ${t("earlier")}<b>${esc(prev.title)}</b></a>`:"<span></span>"}
+      ${next?`<a class="next" href="#/w/${next.id}">${t("later")} →<b>${esc(next.title)}</b></a>`:"<span></span>"}
     </div>
   </div>`;
   app.innerHTML = shellHTML("work", inner);
@@ -911,10 +922,10 @@ function initTTS(w, SECS){
   vs.onchange=()=>{ try{ localStorage.setItem("lg-voice",vs.value); }catch(e){} };
   const parts=[[null, w.title+". "+artistName(w)+", "+w.year+"."]].concat(w.voice?[["v", w.voice]]:[], SECS.map((s,ix)=>[ix, s[0]+". "+s[1]]));
   const mark=ix=>document.querySelectorAll(".section").forEach(el=>el.classList.toggle("reading", el.dataset.sec===String(ix)));
-  const reset=()=>{ play.textContent="▶ Listen"; stop.hidden=true; mark(-1); };
+  const reset=()=>{ play.textContent="▶ "+t("Listen"); stop.hidden=true; mark(-1); };
   play.onclick=()=>{
-    if(ss.speaking && !ss.paused){ ss.pause(); play.textContent="▶ Resume"; return; }
-    if(ss.paused){ ss.resume(); play.textContent="❚❚ Pause"; return; }
+    if(ss.speaking && !ss.paused){ ss.pause(); play.textContent="▶ "+t("Resume"); return; }
+    if(ss.paused){ ss.resume(); play.textContent="❚❚ "+t("Pause"); return; }
     const voice=ss.getVoices().find(v=>v.name===vs.value);
     parts.forEach(([ix,txt],n)=>{
       const u=new SpeechSynthesisUtterance(txt); if(voice){ u.voice=voice; u.lang=voice.lang; }
@@ -922,7 +933,7 @@ function initTTS(w, SECS){
       if(n===parts.length-1) u.onend=reset;
       ss.speak(u);
     });
-    play.textContent="❚❚ Pause"; stop.hidden=false;
+    play.textContent="❚❚ "+t("Pause"); stop.hidden=false;
   };
   stop.onclick=()=>{ ss.cancel(); reset(); };
 }
@@ -935,18 +946,18 @@ function artistsView(){
   list.sort(AF.sort==="name" ? (a,b)=>a.name.localeCompare(b.name)
     : (a,b)=>(b.sig||0)-(a.sig||0) || a.name.localeCompare(b.name));
   const chipb=(v,l)=>`<button class="chip ${AF.sig===v?"on":""}" data-sig="${v}">${l}</button>`;
-  const inner = `<div class="hero"><h1>Artists</h1><span class="sub">${list.length} named hands</span></div>
+  const inner = `<div class="hero"><h1>${t("Artists")}</h1><span class="sub">${t.n("{n} named hand","{n} named hands",list.length)}</span></div>
   <div class="tools ui">
-    ${chipb("","All")}${chipb("3","◆◆◆ Landmark")}${chipb("2","◆◆ Major +")}
-    <button class="chip" id="asort">${AF.sort==="name"?"A–Z":"By significance"}</button>
+    ${chipb("",t("All"))}${chipb("3","◆◆◆ "+t("Landmark"))}${chipb("2","◆◆ "+t("Major and up"))}
+    <button class="chip" id="asort">${AF.sort==="name"?t("A–Z"):t("By significance")}</button>
   </div>
   <div class="alist">${list.map(a=>{
     const ws = chrono.filter(w=>w.artist===a.id);
     const seen = ws.filter(w=>rec(w.id).s>0).length;
-    return `<a class="acard" href="#/a/${a.id}"><div class="an">${portraitImg(a.id,"apor")}<span class="sigdots" title="${SIGA[a.sig]||""}">${dots(a.sig)}</span> ${esc(a.name)}</div>
+    return `<a class="acard" href="#/a/${a.id}"><div class="an">${portraitImg(a.id,"apor")}<span class="sigdots" title="${tt(SIGA[a.sig])}">${dots(a.sig)}</span> ${esc(a.name)}</div>
       <div class="al">${esc(a.life)} · ${esc(a.origin)}</div>
       ${a.sigWhy?`<div class="al" style="margin-top:.25rem;font-style:italic">${esc(a.sigWhy)}</div>`:""}
-      <div class="aw">${seen}/${ws.length} works seen</div></a>`;
+      <div class="aw">${t("{seen}/{total} works seen",{seen:num(seen),total:num(ws.length)})}</div></a>`;
   }).join("")}</div>`;
   app.innerHTML = shellHTML("artists", inner);
   document.querySelectorAll(".tools .chip[data-sig]").forEach(b=>b.onclick=()=>{AF.sig=b.dataset.sig;artistsView();});
@@ -964,8 +975,8 @@ function artistTimeline(a, ws){
   if(life && life[1]>life[0] && life[1]-life[0]<120){ y0=Math.min(y0,life[0]); y1=Math.max(y1,life[1]); }
   if(y1-y0<10){ y0-=5; y1+=5; }
   const x=y=>((y-y0)/(y1-y0)*100).toFixed(2)+"%";
-  const lbl=y=>y<0?(-y)+" BCE":y;
-  return `<span class="lbl">Timeline</span><div class="atl">
+  const lbl=y=>y<0?t("{y} BCE",{y:-y}):y;
+  return `<span class="lbl">${t("Timeline")}</span><div class="atl">
     ${life?`<div class="atl-life" style="left:${x(Math.max(y0,life[0]))};right:calc(100% - ${x(Math.min(y1,life[1]))})"></div>`:""}
     ${dated.map(w=>`<a class="atl-w s${w.sig||1}" href="#/w/${w.id}" style="left:${x(w.sortYear)}" title="${esc(w.title)} · ${esc(w.year)}"></a>`).join("")}
     <span class="atl-y" style="left:0">${lbl(y0)}</span><span class="atl-y" style="right:0">${lbl(y1)}</span></div>`;
@@ -977,14 +988,14 @@ function artistView(id){
   // where they worked: the made/stands pins of their works, one per place, with a count
   const pm=new Map(); for(const w of ws) for(const q of (w.places||[])) if(q.r==="made"||q.r==="exists"){
     const k=q.lat.toFixed(2)+","+q.lng.toFixed(2), e=pm.get(k); if(e) e.n++; else pm.set(k,{...q,n:1}); }
-  const AP=[...pm.values()].sort((x,y)=>y.n-x.n).slice(0,40).map(q=>({...q, l:q.l+(q.n>1?` (${q.n} works)`:"")}));
-  const inner = `<div class="ahead">${P?`<figure class="aport"><img src="${P.src}" alt="Portrait of ${esc(a.name)}"><figcaption class="cred">Portrait: <a href="${esc(P.u)}" target="_blank" rel="noopener">${esc(P.f)}</a>${P.a?" — "+esc(P.a):""}${P.l?" · "+esc(P.l):""}</figcaption></figure>`:""}
+  const AP=[...pm.values()].sort((x,y)=>y.n-x.n).slice(0,40).map(q=>({...q, l:q.l+(q.n>1?" "+t("({n} works)",{n:num(q.n)}):"")}));
+  const inner = `<div class="ahead">${P?`<figure class="aport"><img src="${P.src}" alt="${t("Portrait of {name}",{name:esc(a.name)})}"><figcaption class="cred">${t("Portrait:")} <a href="${esc(P.u)}" target="_blank" rel="noopener">${esc(P.f)}</a>${P.a?" — "+esc(P.a):""}${P.l?" · "+esc(P.l):""}</figcaption></figure>`:""}
   <div class="hero"><h1>${esc(a.name)}</h1><span class="sub">${esc(a.life)} · ${esc(a.origin)}</span></div></div>
-  ${a.sig?`<div class="sigline ui"><span class="sigdots">${dots(a.sig)}</span> <b>${SIGA[a.sig]}</b> — ${esc(a.sigWhy||"")}</div>`:""}
+  ${a.sig?`<div class="sigline ui"><span class="sigdots">${dots(a.sig)}</span> <b>${t(SIGA[a.sig])}</b> — ${esc(a.sigWhy||"")}</div>`:""}
   <p class="abio">${esc(a.bio)}</p>
   ${artistTimeline(a, ws)}
-  ${AP.length?`<span class="lbl">Where the work was made</span><div id="amap"></div>`:""}
-  <span class="lbl">In the gallery</span>
+  ${AP.length?`<span class="lbl">${t("Where the work was made")}</span><div id="amap"></div>`:""}
+  <span class="lbl">${t("In the gallery")}</span>
   <div class="gallery" style="margin-top:.6rem">${ws.map(w=>cardHTML(w, w.year)).join("")}</div>`;
   app.innerHTML = shellHTML("artists", inner); setSyncChip();
   if(AP.length) drawMap(document.getElementById("amap"), AP);
@@ -996,7 +1007,7 @@ const MKIDS = {}; for(const m of (DB.movements||[])) if(m.parent) (MKIDS[m.paren
 // a movement's works include those of its sub-movements, so umbrella pages are never empty
 function mvFamily(id){ const out=[id]; for(let i=0;i<out.length;i++) out.push(...(MKIDS[out[i]]||[])); return out; }
 function mvWorks(id){ const fam=new Set(mvFamily(id)); return chrono.filter(w=>fam.has(w.mv)); }
-const yr = y => y==null? "" : (y<0? (-y)+" BCE" : String(y));
+const yr = y => y==null? "" : (y<0? t("{y} BCE",{y:-y}) : String(y));
 const mvSpan = m => (m.start!=null||m.end!=null)? `${yr(m.start)}${m.end!=null&&m.end!==m.start?" – "+yr(m.end):""}` : "";
 function mvLead(ws){ return ws.slice().sort((a,b)=>(b.sig||0)-(a.sig||0)).find(w=>DB.imgs[w.id]); }
 
@@ -1010,23 +1021,23 @@ function movementsView(){
   list.sort(MF.sort==="size"? (a,b)=>size(b)-size(a) : MF.sort==="name"? (a,b)=>a.name.localeCompare(b.name)
     : (a,b)=>(a.start??9999)-(b.start??9999) || a.name.localeCompare(b.name));
   const regs=[...new Set((DB.movements||[]).map(m=>m.region).filter(Boolean))].sort();
-  const inner=`<div class="hero"><h1>Movements &amp; schools</h1><span class="sub">${list.length} ${MF.q||MF.reg?"matching":"families — open one for its branches"}</span></div>
+  const inner=`<div class="hero"><h1>${t("Movements & schools")}</h1><span class="sub">${MF.q||MF.reg?t("{n} matching",{n:num(list.length)}):t("{n} families — open one for its branches",{n:num(list.length)})}</span></div>
   <div class="tools ui">
-    <input type="search" id="mq" placeholder="Search movements…" value="${esc(MF.q)}">
-    <select class="chip" id="mreg"><option value="">All regions</option>${regs.map(r=>`<option${MF.reg===r?" selected":""}>${esc(r)}</option>`).join("")}</select>
-    <select class="chip" id="msort">${[["date","By date"],["size","By size"],["name","A–Z"]].map(([v,l])=>`<option value="${v}"${MF.sort===v?" selected":""}>${l}</option>`).join("")}</select>
+    <input type="search" id="mq" placeholder="${t("Search movements…")}" value="${esc(MF.q)}">
+    <select class="chip" id="mreg"><option value="">${t("All regions")}</option>${regs.map(r=>`<option${MF.reg===r?" selected":""}>${esc(r)}</option>`).join("")}</select>
+    <select class="chip" id="msort">${[["date",t("By date")],["size",t("By size")],["name",t("A–Z")]].map(([v,l])=>`<option value="${v}"${MF.sort===v?" selected":""}>${l}</option>`).join("")}</select>
   </div>
   <div class="mlist">${list.map(m=>{
     const ws=mvWorks(m.id), lead=mvLead(ws), seen=ws.filter(w=>rec(w.id).s>0).length, kids=(MKIDS[m.id]||[]).length;
     return `<a class="mcard" href="#/m/${m.id}">${lead?`<img src="${DB.imgs[lead.id]}" alt="" loading="lazy">`:`<span class="mph"></span>`}
       <span class="mc"><span class="an">${esc(m.name)}</span><span class="al">${esc(mvSpan(m))}${m.region?" · "+esc(m.region):""}</span>
-      <span class="aw">${seen}/${ws.length} works seen${kids?` · ${kids} branch${kids>1?"es":""}`:""}</span></span></a>`;
-  }).join("")||'<p class="empty">Nothing matches.</p>'}</div>`;
+      <span class="aw">${t("{seen}/{total} works seen",{seen:num(seen),total:num(ws.length)})}${kids?" · "+t.n("{n} branch","{n} branches",kids):""}</span></span></a>`;
+  }).join("")||`<p class="empty">${t("Nothing matches.")}</p>`}</div>`;
   app.innerHTML=shellHTML("movements", inner);
   const re=()=>movementsView();
   document.getElementById("mreg").onchange=e=>{MF.reg=e.target.value;re();};
   document.getElementById("msort").onchange=e=>{MF.sort=e.target.value;re();};
-  let t; document.getElementById("mq").oninput=e=>{MF.q=e.target.value;clearTimeout(t);t=setTimeout(()=>{re();const el=document.getElementById("mq");el.focus();el.setSelectionRange(el.value.length,el.value.length);},300);};
+  let tk; document.getElementById("mq").oninput=e=>{MF.q=e.target.value;clearTimeout(tk);tk=setTimeout(()=>{re();const el=document.getElementById("mq");el.focus();el.setSelectionRange(el.value.length,el.value.length);},300);};
   setSyncChip();
 }
 
@@ -1038,20 +1049,20 @@ function movementView(id){
   const byA={}; for(const w of ws) if(w.artist&&artists[w.artist]) byA[w.artist]=(byA[w.artist]||0)+1;
   const keyA=Object.keys(byA).sort((a,b)=>byA[b]-byA[a]||(artists[b].sig||0)-(artists[a].sig||0)).slice(0,12);
   const crumbs=[]; for(let p=m.parent;p&&MOVS[p];p=MOVS[p].parent) crumbs.unshift(p);
-  const inner=`${crumbs.length?`<div class="crumbs ui"><a href="#/movements">Movements</a>${crumbs.map(c=>` › <a href="#/m/${c}">${esc(MOVS[c].name)}</a>`).join("")}</div>`:`<div class="crumbs ui"><a href="#/movements">Movements</a></div>`}
-  <div class="hero"><h1>${esc(m.name)}</h1><span class="sub">${esc(mvSpan(m))}${m.region?" · "+esc(m.region):""} · ${ws.length} works</span></div>
+  const inner=`${crumbs.length?`<div class="crumbs ui"><a href="#/movements">${t("Movements")}</a>${crumbs.map(c=>` › <a href="#/m/${c}">${esc(MOVS[c].name)}</a>`).join("")}</div>`:`<div class="crumbs ui"><a href="#/movements">${t("Movements")}</a></div>`}
+  <div class="hero"><h1>${esc(m.name)}</h1><span class="sub">${esc(mvSpan(m))}${m.region?" · "+esc(m.region):""} · ${t.n("{n} work","{n} works",ws.length)}</span></div>
   <div class="mhead">${lead?`<a href="#/w/${lead.id}" class="mlead"><img src="${DB.imgs[lead.id]}" alt="${esc(lead.title)}"></a>`:""}
     <div class="mtext">
       ${m.voice?`<div class="voice"><p>${esc(m.voice)}</p></div>`:""}
-      ${m.summary?`<p class="abio">${esc(m.summary)}</p>`:`<p class="abio" style="color:var(--mut);font-style:italic">An introduction to this movement is being written.</p>`}
-      ${m.traits&&m.traits.length?`<div class="xgroup"><span class="lbl">What to look for</span><div class="taxo ui">${m.traits.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div></div>`:""}
-      ${m.centres&&m.centres.length?`<div class="xgroup"><span class="lbl">Centres</span><div class="ui al">${m.centres.map(esc).join(" · ")}</div></div>`:""}
-      ${m.from&&m.from.length?`<div class="xgroup"><span class="lbl">Grew out of</span><div class="taxo ui">${m.from.map(link).join("")}</div></div>`:""}
-      ${m.to&&m.to.length?`<div class="xgroup"><span class="lbl">Led to</span><div class="taxo ui">${m.to.map(link).join("")}</div></div>`:""}
-      ${(MKIDS[id]||[]).length?`<div class="xgroup"><span class="lbl">Branches</span><div class="taxo ui">${MKIDS[id].map(link).join("")}</div></div>`:""}
-      ${keyA.length?`<div class="xgroup"><span class="lbl">Key artists here</span><div class="taxo ui">${keyA.map(a=>`<a class="chip" href="#/a/${a}">${esc(artists[a].name)} <small>${byA[a]}</small></a>`).join("")}</div></div>`:""}
+      ${m.summary?`<p class="abio">${esc(m.summary)}</p>`:`<p class="abio" style="color:var(--mut);font-style:italic">${t("An introduction to this movement is being written.")}</p>`}
+      ${m.traits&&m.traits.length?`<div class="xgroup"><span class="lbl">${t("What to look for")}</span><div class="taxo ui">${m.traits.map(tk=>`<span class="chip">${esc(tk)}</span>`).join("")}</div></div>`:""}
+      ${m.centres&&m.centres.length?`<div class="xgroup"><span class="lbl">${t("Centres")}</span><div class="ui al">${m.centres.map(esc).join(" · ")}</div></div>`:""}
+      ${m.from&&m.from.length?`<div class="xgroup"><span class="lbl">${t("Grew out of")}</span><div class="taxo ui">${m.from.map(link).join("")}</div></div>`:""}
+      ${m.to&&m.to.length?`<div class="xgroup"><span class="lbl">${t("Led to")}</span><div class="taxo ui">${m.to.map(link).join("")}</div></div>`:""}
+      ${(MKIDS[id]||[]).length?`<div class="xgroup"><span class="lbl">${t("Branches")}</span><div class="taxo ui">${MKIDS[id].map(link).join("")}</div></div>`:""}
+      ${keyA.length?`<div class="xgroup"><span class="lbl">${t("Key artists here")}</span><div class="taxo ui">${keyA.map(a=>`<a class="chip" href="#/a/${a}">${esc(artists[a].name)} <small>${byA[a]}</small></a>`).join("")}</div></div>`:""}
     </div></div>
-  <span class="lbl">In the gallery</span>
+  <span class="lbl">${t("In the gallery")}</span>
   <div class="gallery" style="margin-top:.6rem">${ws.map(w=>cardHTML(w)).join("")}</div>`;
   app.innerHTML=shellHTML("movements", inner); setSyncChip();
 }
@@ -1060,40 +1071,38 @@ function progressView(){
   const all=chrono;
   const seen=all.filter(w=>rec(w.id).s>0), studied=all.filter(w=>rec(w.id).s>1), loved=all.filter(w=>rec(w.id).s>2);
   const rated=Object.values(ST.works).filter(r=>r.r>0);
-  const avg=rated.length? (rated.reduce((s,r)=>s+r.r,0)/rated.length).toFixed(1) : "—";
+  const avg=rated.length? num(rated.reduce((s,r)=>s+r.r,0)/rated.length, 1) : "—";
   const bar=(ws)=>{
-    const t=ws.length||1;
+    const tk=ws.length||1;
     const lv=ws.filter(w=>rec(w.id).s>2).length, st=ws.filter(w=>rec(w.id).s===2).length, sn=ws.filter(w=>rec(w.id).s===1).length;
-    return `<div class="bar"><i class="deep" style="width:${lv/t*100}%"></i><i style="width:${(st+sn)/t*100}%;opacity:.55"></i></div>`;
+    return `<div class="bar"><i class="deep" style="width:${lv/tk*100}%"></i><i style="width:${(st+sn)/tk*100}%;opacity:.55"></i></div>`;
   };
   const row=(label,ws)=>`<div class="prow"><div class="pt"><span>${label}</span><span class="n">${ws.filter(w=>rec(w.id).s>0).length}/${ws.length} · ♥ ${ws.filter(w=>rec(w.id).s>2).length}</span></div>${bar(ws)}</div>`;
-  const inner = `<div class="hero"><h1>Progress</h1><span class="sub">your way through the gallery</span></div>
+  const inner = `<div class="hero"><h1>${t("Progress")}</h1><span class="sub">${t("your way through the gallery")}</span></div>
   <div class="bignums ui">
-    <div><b>${seen.length}<small style="font-size:1rem;color:var(--mut)">/${all.length}</small></b><span>seen</span></div>
-    <div><b>${studied.length}</b><span>studied</span></div>
-    <div><b>${loved.length}</b><span>appreciated</span></div>
-    <div><b>${avg}</b><span>avg rating</span></div>
+    <div><b>${num(seen.length)}<small style="font-size:1rem;color:var(--mut)">/${num(all.length)}</small></b><span>${t("seen")}</span></div>
+    <div><b>${num(studied.length)}</b><span>${t("studied")}</span></div>
+    <div><b>${num(loved.length)}</b><span>${t("appreciated")}</span></div>
+    <div><b>${avg}</b><span>${t("avg rating")}</span></div>
   </div>
   <div class="prog-grid ui">
-    <div class="pblock"><h3>By era</h3>${ERAS.map(e=>row(e[1], all.filter(w=>w.era===e[0]))).join("")}</div>
-    <div class="pblock"><h3>By medium</h3>${Object.entries(MEDIA).map(([k,v])=>{const ws=all.filter(w=>w.medium===k);return ws.length?row(v,ws):"";}).join("")}</div>
-    <div class="pblock"><h3>By significance</h3>${[3,2,1].map(t=>row(`${dots(t)} ${SIGL[t]}s`, all.filter(w=>(w.sig||0)===t))).join("")}</div>
-    <div class="pblock"><h3>By region</h3>${REGIONS.map(r=>{const ws=all.filter(w=>w.region===r);return ws.length?row(r,ws):"";}).join("")}</div>
+    <div class="pblock"><h3>${t("By era")}</h3>${ERAS.map(e=>row(t(e[1]), all.filter(w=>w.era===e[0]))).join("")}</div>
+    <div class="pblock"><h3>${t("By medium")}</h3>${Object.entries(MEDIA).map(([k,v])=>{const ws=all.filter(w=>w.medium===k);return ws.length?row(t(v),ws):"";}).join("")}</div>
+    <div class="pblock"><h3>${t("By significance")}</h3>${[3,2,1].map(tk=>row(`${dots(tk)} ${t(SIGLS[tk])}`, all.filter(w=>(w.sig||0)===tk))).join("")}</div>
+    <div class="pblock"><h3>${t("By region")}</h3>${REGIONS.map(r=>{const ws=all.filter(w=>w.region===r);return ws.length?row(r,ws):"";}).join("")}</div>
   </div>
-  <div class="legend"><i style="background:var(--star)"></i>appreciated <i style="background:var(--acc);opacity:.55"></i>seen or studied</div>
-  <div class="pblock ui" style="margin-top:1.5rem"><h3>Font</h3>
+  <div class="legend"><i style="background:var(--star)"></i>${t("appreciated")} <i style="background:var(--acc);opacity:.55"></i>${t("seen or studied")}</div>
+  <div class="pblock ui" style="margin-top:1.5rem"><h3>${t("Font")}</h3>
     <app-font-picker></app-font-picker>
-    <p class="sub" style="margin:.4rem 0 0">Applies to every app by this maker on this device.</p>
+    <p class="sub" style="margin:.4rem 0 0">${t("Applies to every app by this maker on this device.")}</p>
   </div>
-  <div class="pblock ui" style="margin-top:1.5rem"><h3>A second opinion</h3>
-    <p class="sub" style="margin:.2rem 0 .7rem">Hand what you have seen and rated to an agent through a
-    folder on this device &mdash; CoworkSyncHub, Claude Desktop, or a person &mdash; and it will suggest
-    where to look next. Nothing is uploaded.</p>
+  <div class="pblock ui" style="margin-top:1.5rem"><h3>${t("A second opinion")}</h3>
+    <p class="sub" style="margin:.2rem 0 .7rem">${t("Hand what you have seen and rated to an agent through a folder on this device — CoworkSyncHub, Claude Desktop, or a person — and it will suggest where to look next. Nothing is uploaded.")}</p>
     <div id="coachHost"></div>
     <div id="coachReply" class="prose" style="display:none;white-space:pre-wrap;margin-top:.7rem"></div>
   </div>
-  ${CW.ok?`<div class="pblock ui" style="margin-top:1.5rem"><h3>Morning brief</h3><div id="cwHost"></div></div>`:""}
-  ${loved.length?`<div style="margin-top:1.5rem"><span class="lbl">Appreciated</span><div class="gallery" style="margin-top:.6rem">${loved.map(w=>cardHTML(w, artistName(w))).join("")}</div></div>`:""}`;
+  ${CW.ok?`<div class="pblock ui" style="margin-top:1.5rem"><h3>${t("Morning brief")}</h3><div id="cwHost"></div></div>`:""}
+  ${loved.length?`<div style="margin-top:1.5rem"><span class="lbl">${t("Appreciated")}</span><div class="gallery" style="margin-top:.6rem">${loved.map(w=>cardHTML(w, artistName(w))).join("")}</div></div>`:""}`;
   app.innerHTML = shellHTML("progress", inner); setSyncChip(); mountCoach(); cwStatus();
 }
 
@@ -1142,7 +1151,7 @@ const COACH_INSTRUCTIONS = [
 function mountCoach(){
   const host=document.getElementById("coachHost"), out=document.getElementById("coachReply");
   if(!host || host.childElementCount) return;
-  const show=t=>{ out.textContent=t||""; out.style.display=t?"block":"none"; };
+  const show=tk=>{ out.textContent=tk||""; out.style.display=tk?"block":"none"; };
   try{ show(localStorage.getItem("lg-coach-reply")||""); }catch(e){}
   loadCowork().then(cw=>{
     if(!cw || host.childElementCount) return;
@@ -1182,22 +1191,22 @@ function mountCoach(){
         };
       },
       apply:(ch,reply)=>{
-        const t=typeof reply==="string"?reply
+        const tk=typeof reply==="string"?reply
           :(reply&&(reply.reply||(reply.payload&&reply.payload.reply)))||JSON.stringify(reply,null,2);
-        try{ localStorage.setItem("lg-coach-reply", t); }catch(e){}
-        show(t);
+        try{ localStorage.setItem("lg-coach-reply", tk); }catch(e){}
+        show(tk);
       },
       // cowork v2 (house standard): review the reply before it replaces the current one; undo from the history
       channels:{
         coach:{
-          label:"A second opinion",
-          preview:(reply)=>{ const t=typeof reply==="string"?reply:(reply&&(reply.reply||(reply.payload&&reply.payload.reply)))||""; return [{ id:"reply", label:"Show this advice in The Long Gallery (replaces the current one)", detail:t.slice(0,400) }]; },
+          label:t("A second opinion"),
+          preview:(reply)=>{ const tk=typeof reply==="string"?reply:(reply&&(reply.reply||(reply.payload&&reply.payload.reply)))||""; return [{ id:"reply", label:t("Show this advice in The Long Gallery (replaces the current one)"), detail:tk.slice(0,400) }]; },
           apply:(reply)=>{
             let prev=""; try{ prev=localStorage.getItem("lg-coach-reply")||""; }catch(e){}
-            const t=typeof reply==="string"?reply:(reply&&(reply.reply||(reply.payload&&reply.payload.reply)))||JSON.stringify(reply,null,2);
-            try{ localStorage.setItem("lg-coach-reply", t); }catch(e){}
-            show(t);
-            return { summary:"new advice shown", undo:{ prev } };
+            const tk=typeof reply==="string"?reply:(reply&&(reply.reply||(reply.payload&&reply.payload.reply)))||JSON.stringify(reply,null,2);
+            try{ localStorage.setItem("lg-coach-reply", tk); }catch(e){}
+            show(tk);
+            return { summary:t("new advice shown"), undo:{ prev } };
           },
           undo:(d)=>{ try{ localStorage.setItem("lg-coach-reply", d.prev||""); }catch(e){} show(d.prev||""); },
         },
@@ -1291,9 +1300,9 @@ async function cwInit(){
 }
 function cwStatus(){
   const el=document.getElementById("cwHost"); if(!el) return;
-  el.innerHTML=`<p class="sub" style="margin:.2rem 0 .6rem">${!CW.h?"Off. Choose <b>Documents\\Cowork\\Cowork Link Folders\\LongGallery</b> and this computer keeps <b>BRIEF.md</b> + <b>brief.json</b> there — this week's looking, progress by era and the next landmarks — for the daily and weekly brief."
-    :CW.on?"On → writing BRIEF.md + brief.json to <b>"+esc(CW.h.name)+"</b> after every change.":"Paused — the browser needs permission for <b>"+esc(CW.h.name)+"</b> again."}</p>
-    <div class="tools">${CW.h&&!CW.on?'<button class="chip" id="cw-resume">Resume</button>':""}<button class="chip" id="cw-pick">${CW.h?"Change folder":"Choose Cowork folder"}</button>${CW.on?'<button class="chip" id="cw-now">Write now</button>':""}</div>`;
+  el.innerHTML=`<p class="sub" style="margin:.2rem 0 .6rem">${!CW.h?t("Off. Choose {folder} and this computer keeps {files} there — this week's looking, progress by era and the next landmarks — for the daily and weekly brief.",{folder:"<b>Documents\\Cowork\\Cowork Link Folders\\LongGallery</b>",files:"<b>BRIEF.md</b> + <b>brief.json</b>"})
+    :CW.on?t("On → writing {files} to {folder} after every change.",{files:"BRIEF.md + brief.json",folder:"<b>"+esc(CW.h.name)+"</b>"}):t("Paused — the browser needs permission for {folder} again.",{folder:"<b>"+esc(CW.h.name)+"</b>"})}</p>
+    <div class="tools">${CW.h&&!CW.on?`<button class="chip" id="cw-resume">${t("Resume")}</button>`:""}<button class="chip" id="cw-pick">${CW.h?t("Change folder"):t("Choose Cowork folder")}</button>${CW.on?`<button class="chip" id="cw-now">${t("Write now")}</button>`:""}</div>`;
   const on=(s,f)=>{ const b=document.getElementById(s); if(b) b.onclick=f; };
   on("cw-pick",cwPick); on("cw-resume",cwResume); on("cw-now",()=>cwWrite().then(cwStatus));
 }
@@ -1310,39 +1319,40 @@ function creditHTML(id){
   if(c.l) bits.push(esc(c.l));
   const where = c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.f)}</a>`
                     : esc(c.f);
-  return `<div class="cred">Reproduction: ${where}${bits.length?" — "+bits.join(" · "):""}, via Wikimedia Commons.</div>`;
+  return `<div class="cred">${t("Reproduction: {source}, via Wikimedia Commons.",{source:where+(bits.length?" — "+bits.join(" · "):"")})}</div>`;
 }
 
 function aboutView(){
   const withImg = Object.keys(DB.imgs).length;
   const credited = Object.keys(CREDITS).filter(k=>DB.imgs[k]).length;
   const lic = {};
-  for(const k of Object.keys(CREDITS)){ if(!DB.imgs[k]) continue; const l=CREDITS[k].l||"(unstated)"; lic[l]=(lic[l]||0)+1; }
+  for(const k of Object.keys(CREDITS)){ if(!DB.imgs[k]) continue; const l=CREDITS[k].l||t("(unstated)"); lic[l]=(lic[l]||0)+1; }
   const rows = Object.entries(lic).sort((a,b)=>b[1]-a[1]);
-  const inner = `<div class="hero"><h1>About &amp; credits</h1><span class="sub">where all of this comes from</span></div>
+  const inner = `<div class="hero"><h1>${t("About & credits")}</h1><span class="sub">${t("where all of this comes from")}</span></div>
   <div class="prose">
-    <h3>What this is</h3>
-    <p>A private study collection: ${DB.works.length.toLocaleString()} works and ${DB.artists.length.toLocaleString()} artists, with notes on each and a record of what you have looked at. It is a personal reading aid, not a publication, a shop, or an authority.</p>
+    <h3>${t("What this is")}</h3>
+    <p>${t("A private study collection: {works} works and {artists} artists, with notes on each and a record of what you have looked at. It is a personal reading aid, not a publication, a shop, or an authority.",{works:num(DB.works.length),artists:num(DB.artists.length)})}</p>
 
-    <h3>The pictures</h3>
-    <p>Every reproduction is fetched from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> or Wikipedia, and each is shown at reduced resolution with its source file, author and licence credited beneath it. ${credited.toLocaleString()} of the ${withImg.toLocaleString()} images on display carry that credit line.</p>
-    ${rows.length?`<div class="licgrid ui">${rows.map(([l,n])=>`<div><span>${esc(l)}</span><b>${n.toLocaleString()}</b></div>`).join("")}</div>`:""}
-    <p>Licences vary by file. Public-domain marks mean the underlying work's copyright has expired; CC-BY and CC-BY-SA require attribution, which the credit line provides. If you reuse an image, take its terms from the linked Commons file page rather than from here — that page is authoritative and can change.</p>
+    <h3>${t("The pictures")}</h3>
+    <p>${t("Every reproduction is fetched from {commons} or Wikipedia, and each is shown at reduced resolution with its source file, author and licence credited beneath it. {credited} of the {shown} images on display carry that credit line.",{commons:'<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>',credited:num(credited),shown:num(withImg)})}</p>
+    ${rows.length?`<div class="licgrid ui">${rows.map(([l,n])=>`<div><span>${esc(l)}</span><b>${num(n)}</b></div>`).join("")}</div>`:""}
+    <p>${t("Licences vary by file. Public-domain marks mean the underlying work's copyright has expired; CC-BY and CC-BY-SA require attribution, which the credit line provides. If you reuse an image, take its terms from the linked Commons file page rather than from here — that page is authoritative and can change.")}</p>
 
-    <h3>What is deliberately missing</h3>
-    <p>Many works, especially after about 1930, remain in copyright and have no freely licensed reproduction. Rather than reproduce them without a licence, those entries show a note pointing you to the museum that holds the work. A list of them is kept so they are not repeatedly re-fetched. Seeing a gap here is the honest answer, not a bug.</p>
-    <p>Where a photograph of a building, sculpture or installation is itself under copyright, the same rule applies. Countries differ on freedom of panorama; the Commons file page records the position for each image.</p>
+    <h3>${t("What is deliberately missing")}</h3>
+    <p>${t("Many works, especially after about 1930, remain in copyright and have no freely licensed reproduction. Rather than reproduce them without a licence, those entries show a note pointing you to the museum that holds the work. A list of them is kept so they are not repeatedly re-fetched. Seeing a gap here is the honest answer, not a bug.")}</p>
+    <p>${t("Where a photograph of a building, sculpture or installation is itself under copyright, the same rule applies. Countries differ on freedom of panorama; the Commons file page records the position for each image.")}</p>
 
-    <h3>The writing</h3>
-    <p>The catalogue text was written for this collection and draws on standard art-historical scholarship. It is a summary for a general reader and will contain errors of emphasis and, occasionally, of fact. Check anything that matters against a specialist source before relying on it. Attributions and dates follow the holding institution where possible; contested cases are flagged in the text with "probably" or "perhaps".</p>
+    <h3>${t("The writing")}</h3>
+    <p>${t("The catalogue text was written for this collection and draws on standard art-historical scholarship. It is a summary for a general reader and will contain errors of emphasis and, occasionally, of fact. Check anything that matters against a specialist source before relying on it. Attributions and dates follow the holding institution where possible; contested cases are flagged in the text with “probably” or “perhaps”.")}</p>
+    <p>${t("The catalogue itself (titles, stories, movements and regions) is in English; only the app's own words are translated.")}</p>
 
-    <h3>Your data</h3>
-    <p>What you have seen, your ratings and your notes are stored in your browser. Nothing is sent anywhere unless you set up syncing yourself, which stores the same record in a private application folder in your own Google Drive — a hidden folder only this app can read, not among your Drive files, and never on a server of mine. There is no analytics and no third-party tracking. Clearing site data clears your progress, so export a backup from the sync panel if it matters to you.</p>
+    <h3>${t("Your data")}</h3>
+    <p>${t("What you have seen, your ratings and your notes are stored in your browser. Nothing is sent anywhere unless you set up syncing yourself, which stores the same record in a private application folder in your own Google Drive — a hidden folder only this app can read, not among your Drive files, and never on a server of mine. There is no analytics and no third-party tracking. Clearing site data clears your progress, so export a backup from the sync panel if it matters to you.")}</p>
 
-    <h3>Corrections</h3>
-    <p>If a picture shows the wrong object, or a credit is wrong, the fix belongs in the catalogue data — note the work's id (in the address bar) and it can be corrected at the source.</p>
-    <h3>Elsewhere</h3>
-    <p>More apps by the same maker, all free and local-first, are at <a href="https://adervec.github.io/portal/" target="_blank" rel="noopener">adervec.github.io</a>.</p>
+    <h3>${t("Corrections")}</h3>
+    <p>${t("If a picture shows the wrong object, or a credit is wrong, the fix belongs in the catalogue data — note the work's id (in the address bar) and it can be corrected at the source.")}</p>
+    <h3>${t("Elsewhere")}</h3>
+    <p>${t("More apps by the same maker, all free and local-first, are at {link}.",{link:'<a href="https://adervec.github.io/portal/" target="_blank" rel="noopener">adervec.github.io</a>'})}</p>
   </div>`;
   app.innerHTML = shellHTML("about", inner); setSyncChip();
 }
@@ -1414,7 +1424,7 @@ function buildTree(){
   const rings = ERAS.map(e=>{
     const ws = chrono.filter(w=>w.era===e[0]);
     if(!ws.length) return null;
-    return {label:e[1], r:radiusOf(ws[ws.length-1])};
+    return {label:t(e[1]), r:radiusOf(ws[ws.length-1])};
   }).filter(Boolean);
   // layers: an artist sits at the centre of their works; a movement's main cluster carries its from/to links
   const byArt = new Map();
@@ -1450,17 +1460,17 @@ function treeView(){
   const inner = `<div id="treewrap">
     <canvas id="tree"></canvas>
     <div class="tctl ui">
-      <input type="search" id="tsearch" placeholder="Find in the constellation…">
-      <button class="chip" id="tfit">Reset view</button>
-      <button class="chip" id="tunseen">Dim seen</button>
-      <button class="chip" id="tlmov">Movements</button>
-      <button class="chip" id="tlart">Artists</button>
-      <button class="chip" id="tldet" title="Zoom in to see works (and artists) as pictures">Pictures</button>
+      <input type="search" id="tsearch" placeholder="${t("Find in the constellation…")}">
+      <button class="chip" id="tfit">${t("Reset view")}</button>
+      <button class="chip" id="tunseen">${t("Dim seen")}</button>
+      <button class="chip" id="tlmov">${t("Movements")}</button>
+      <button class="chip" id="tlart">${t("Artists")}</button>
+      <button class="chip" id="tldet" title="${t("Zoom in to see works (and artists) as pictures")}">${t("Pictures")}</button>
     </div>
     <div class="tkey ui">
-      <b>${T.nodes.length.toLocaleString()} works</b> — the core is the oldest, the rim is today; each arc is a region, each cluster a movement. Lines are lineage: what led to what.<br>
-      <i style="background:var(--star)"></i>appreciated <i style="background:var(--acc)"></i>studied <i style="background:var(--blue)"></i>seen <i style="background:var(--mut);opacity:.5"></i>not yet<br>
-      <span class="lkey">Layers: <b style="color:var(--blue)">○</b> movement cluster, dashed = led to · <b>◆</b> artist, at the centre of their works</span>
+      <b>${t("{n} works",{n:num(T.nodes.length)})}</b> — ${t("the core is the oldest, the rim is today; each arc is a region, each cluster a movement. Lines are lineage: what led to what.")}<br>
+      <i style="background:var(--star)"></i>${t("appreciated")} <i style="background:var(--acc)"></i>${t("studied")} <i style="background:var(--blue)"></i>${t("seen")} <i style="background:var(--mut);opacity:.5"></i>${t("not yet")}<br>
+      <span class="lkey">${t("Layers: {ring} movement cluster, dashed = led to · {diamond} artist, at the centre of their works",{ring:'<b style="color:var(--blue)">○</b>',diamond:"<b>◆</b>"})}</span>
     </div>
     <div id="ttip"><div class="tt"></div><div class="ts"></div></div>
   </div>`;
@@ -1650,8 +1660,8 @@ function treeView(){
     return best;
   }
   const tipFor = o => o.w ? [o.w.title, [artistName(o.w), o.w.year, o.mov!=="—"?o.mov:""].filter(Boolean).join(" · ")]
-    : o.a ? [o.a.name, [o.a.life, o.works.length+" works here"].filter(Boolean).join(" · ")]
-    : [o.name, "Movement · "+o.n+" works in this cluster"];
+    : o.a ? [o.a.name, [o.a.life, t.n("{n} work here","{n} works here",o.works.length)].filter(Boolean).join(" · ")]
+    : [o.name, t.n("Movement · {n} work in this cluster","Movement · {n} works in this cluster",o.n)];
   const hrefFor = o => o.w ? "#/w/"+o.id : o.a ? "#/a/"+o.id : (o.mv ? "#/m/"+o.mv : null);
 
   let drag=null;
@@ -1695,7 +1705,7 @@ function treeView(){
   },{passive:false});
 
   document.getElementById("tfit").onclick=()=>{fit();draw();};
-  document.getElementById("tunseen").onclick=e=>{ dimSeen=!dimSeen; e.target.classList.toggle("on",dimSeen); e.target.textContent=dimSeen?"Show seen":"Dim seen"; draw(); };
+  document.getElementById("tunseen").onclick=e=>{ dimSeen=!dimSeen; e.target.classList.toggle("on",dimSeen); e.target.textContent=dimSeen?t("Show seen"):t("Dim seen"); draw(); };
   const layer=(btn,key,store)=>{ const b=document.getElementById(btn); b.classList.toggle("on",L[key]);
     b.onclick=()=>{ L[key]=!L[key]; b.classList.toggle("on",L[key]); try{ localStorage.setItem(store,L[key]?"1":"0"); }catch(e){} draw(); }; };
   layer("tlmov","mov","lg-tree-mov"); layer("tlart","art","lg-tree-art"); layer("tldet","det","lg-tree-det");
@@ -1724,17 +1734,17 @@ const WCOLS = [
   {k:"title",h:"Work",     w:w=>w.title.toLowerCase(),      cls:"ti", cell:w=>esc(w.title)},
   {k:"artist",h:"Artist",  w:w=>artistName(w).toLowerCase(),cls:"",   cell:w=>esc(artistName(w))},
   {k:"year", h:"Year",     w:w=>w.sortYear,                 cls:"nw", cell:w=>esc(w.year)},
-  {k:"med",  h:"Medium",   w:w=>w.medium,                   cls:"nw", cell:w=>MEDIA[w.medium]||w.medium},
+  {k:"med",  h:"Medium",   w:w=>w.medium,                   cls:"nw", cell:w=>tt(MEDIA[w.medium])||w.medium},
   {k:"reg",  h:"Region",   w:w=>w.region||"",               cls:"nw", cell:w=>esc(w.region||"")},
   {k:"mov",  h:"Movement", w:w=>(w.movement||"").toLowerCase(), cls:"nw", cell:w=>esc(w.movement||"")},
-  {k:"sig",  h:"Sig",      w:w=>w.sig||0,                   cls:"nw", cell:w=>`<span title="${SIGL[w.sig]||""}">${dots(w.sig)}</span>`},
+  {k:"sig",  h:"Sig",      w:w=>w.sig||0,                   cls:"nw", cell:w=>`<span title="${tt(SIGL[w.sig])}">${dots(w.sig)}</span>`},
   {k:"rate", h:"Rating",   w:w=>rec(w.id).r||0,             cls:"nw", cell:w=>{const r=rec(w.id).r||0;return r?"★".repeat(r):"";}}
 ];
 const ACOLS = [
   {k:"name",h:"Artist",    w:a=>a.name.toLowerCase(),       cls:"ti", cell:a=>esc(a.name)},
   {k:"life",h:"Life",      w:a=>a.life||"",                 cls:"nw", cell:a=>esc(a.life||"")},
   {k:"orig",h:"Origin",    w:a=>a.origin||"",               cls:"",   cell:a=>esc(a.origin||"")},
-  {k:"sig", h:"Sig",       w:a=>a.sig||0,                   cls:"nw", cell:a=>`<span title="${SIGA[a.sig]||""}">${dots(a.sig)}</span>`},
+  {k:"sig", h:"Sig",       w:a=>a.sig||0,                   cls:"nw", cell:a=>`<span title="${tt(SIGA[a.sig])}">${dots(a.sig)}</span>`},
   {k:"n",   h:"Works",     w:a=>artistCount(a.id),          cls:"nw", cell:a=>String(artistCount(a.id))},
   {k:"seen",h:"Seen",      w:a=>artistSeen(a.id),           cls:"nw", cell:a=>`${artistSeen(a.id)}/${artistCount(a.id)}`}
 ];
@@ -1761,16 +1771,17 @@ function tableView(){
   });
   const shown = rows.slice(0, TF.page*PAGE);
   const arrow = k => TF.sort===k ? `<span class="ar">${TF.dir>0?"▲":"▼"}</span>` : "";
-  const inner = `<div class="hero"><h1>Table</h1><span class="sub">every work and artist, sortable and searchable</span></div>
+  const inner = `<div class="hero"><h1>${t("Table")}</h1><span class="sub">${t("every work and artist, sortable and searchable")}</span></div>
   <div class="tbar ui">
-    <button class="chip ${isW?"on":""}" data-kind="works">Works</button>
-    <button class="chip ${!isW?"on":""}" data-kind="artists">Artists</button>
-    <input type="search" id="tq" placeholder="Search ${isW?"title, artist, movement, region, theme":"name, origin"}…" value="${esc(TF.q)}">
+    <button class="chip ${isW?"on":""}" data-kind="works">${t("Works")}</button>
+    <button class="chip ${!isW?"on":""}" data-kind="artists">${t("Artists")}</button>
+    <input type="search" id="tq" placeholder="${isW?t("Search title, artist, movement, region, theme…"):t("Search name, origin…")}" value="${esc(TF.q)}">
   </div>
-  <div class="tcount ui">${rows.length.toLocaleString()} ${isW?"works":"artists"}${q?" matching":""} · showing ${shown.length.toLocaleString()}</div>
-  <div class="tw"><table class="grid"><thead><tr>${cols.map(c=>`<th data-k="${c.k}">${c.h}${arrow(c.k)}</th>`).join("")}</tr></thead>
+  <div class="tcount ui">${q?(isW?t.n("{n} matching work","{n} matching works",rows.length):t.n("{n} matching artist","{n} matching artists",rows.length))
+    :(isW?t.n("{n} work","{n} works",rows.length):t.n("{n} artist","{n} artists",rows.length))} · ${t("showing {n}",{n:num(shown.length)})}</div>
+  <div class="tw"><table class="grid"><thead><tr>${cols.map(c=>`<th data-k="${c.k}">${tt(c.h)}${arrow(c.k)}</th>`).join("")}</tr></thead>
   <tbody>${shown.map(o=>`<tr data-id="${esc(o.id)}">${cols.map(c=>`<td class="${c.cls}">${c.cell(o)}</td>`).join("")}</tr>`).join("")}</tbody></table>
-  ${shown.length<rows.length?`<button id="more" class="ui">Show ${Math.min(PAGE, rows.length-shown.length)} more of ${(rows.length-shown.length).toLocaleString()} remaining</button>`:""}</div>`;
+  ${shown.length<rows.length?`<button id="more" class="ui">${t("Show {n} more of {left} remaining",{n:num(Math.min(PAGE, rows.length-shown.length)),left:num(rows.length-shown.length)})}</button>`:""}</div>`;
   app.innerHTML = shellHTML("table", inner);
   document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{TF.kind=b.dataset.kind;TF.page=1;tableView();});
   document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{
@@ -1784,7 +1795,7 @@ function tableView(){
   };
   const m=document.getElementById("more"); if(m) m.onclick=()=>{TF.page++;tableView();};
   const q0=document.getElementById("tq");
-  let t; q0.oninput=e=>{ TF.q=e.target.value; TF.page=1; clearTimeout(t); t=setTimeout(()=>{ tableView(); const el=document.getElementById("tq"); el.focus(); el.setSelectionRange(el.value.length,el.value.length); },250); };
+  let tk; q0.oninput=e=>{ TF.q=e.target.value; TF.page=1; clearTimeout(tk); tk=setTimeout(()=>{ tableView(); const el=document.getElementById("tq"); el.focus(); el.setSelectionRange(el.value.length,el.value.length); },250); };
   setSyncChip();
 }
 
@@ -1819,42 +1830,42 @@ function playQueue(){
 
 function playView(){
   const n = playQueue().length;
-  const box=(k,v,t)=>`<label class="pk"><input type="checkbox" data-k="${k}" value="${esc(v)}"${PS[k].includes(v)?" checked":""}> ${esc(t)}</label>`;
+  const box=(k,v,tk)=>`<label class="pk"><input type="checkbox" data-k="${k}" value="${esc(v)}"${PS[k].includes(v)?" checked":""}> ${esc(tk)}</label>`;
   const multi=(k,label,opts)=>`<label class="pl">${label}<select multiple size="5" data-m="${k}">${opts.map(o=>`<option${PS[k].includes(o)?" selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
-  const radio=(k,v,t)=>`<label class="pk"><input type="radio" name="${k}" value="${v}"${PS[k]===v?" checked":""}> ${t}</label>`;
-  const flag=(k,t)=>`<label class="pk"><input type="checkbox" data-f="${k}"${PS[k]?" checked":""}> ${t}</label>`;
+  const radio=(k,v,tk)=>`<label class="pk"><input type="radio" name="${k}" value="${v}"${PS[k]===v?" checked":""}> ${tk}</label>`;
+  const flag=(k,tk)=>`<label class="pk"><input type="checkbox" data-f="${k}"${PS[k]?" checked":""}> ${tk}</label>`;
   const resumable = PS.last && playQueue().some(w=>w.id===PS.last);
-  const inner = `<div class="hero"><h1>Autoplay</h1><span class="sub">a hands-free walk through the gallery</span></div>
+  const inner = `<div class="hero"><h1>${t("Autoplay")}</h1><span class="sub">${t("a hands-free walk through the gallery")}</span></div>
   <div class="play-set ui">
-    <fieldset><legend>Which works</legend>
-      <div>${box("st","unseen","Not seen")}${box("st","seen","Seen, not appreciated")}${box("st","app","Appreciated")}${box("st","star","Starred")}</div>
-      <div>${ERAS.map(e=>box("era",e[0],e[1])).join("")}</div>
-      <div>${Object.entries(MEDIA).map(([k,v])=>box("med",k,v)).join("")}</div>
-      <div class="pmulti">${multi("reg","Regions",REGIONS)}${multi("mov","Movements",MOVEMENTS)}${multi("th","Themes",THEMES)}</div>
-      <div>${radio("sig","","Any significance")}${radio("sig","2","◆◆ Major and up")}${radio("sig","3","◆◆◆ Landmarks only")}</div>
-      <div>${flag("useF","Also apply my Works-page filters")} <button class="chip" id="pclear">Clear choices</button></div>
+    <fieldset><legend>${t("Which works")}</legend>
+      <div>${box("st","unseen",t("Not seen"))}${box("st","seen",t("Seen, not appreciated"))}${box("st","app",t("Appreciated"))}${box("st","star",t("Starred"))}</div>
+      <div>${ERAS.map(e=>box("era",e[0],t(e[1]))).join("")}</div>
+      <div>${Object.entries(MEDIA).map(([k,v])=>box("med",k,t(v))).join("")}</div>
+      <div class="pmulti">${multi("reg",t("Regions"),REGIONS)}${multi("mov",t("Movements"),MOVEMENTS)}${multi("th",t("Themes"),THEMES)}</div>
+      <div>${radio("sig","",t("Any significance"))}${radio("sig","2","◆◆ "+t("Major and up"))}${radio("sig","3","◆◆◆ "+t("Landmarks only"))}</div>
+      <div>${flag("useF",t("Also apply my Works-page filters"))} <button class="chip" id="pclear">${t("Clear choices")}</button></div>
     </fieldset>
-    <fieldset><legend>Order</legend>${radio("order","chrono","By date")}${radio("order","sig","By significance")}${radio("order","random","Shuffle")}${radio("order","lineage","Follow lineage")}</fieldset>
-    <fieldset><legend>Layout</legend>${radio("layout","full","Full screen — the picture alone")}${radio("layout","split","Split — picture, with artist and map")}</fieldset>
-    <fieldset><legend>Pace</legend>
-      <div>${radio("pace","timed","Silent, timed")} <label class="pk"><input type="range" min="5" max="90" step="5" id="psecs" value="${PS.secs}"> <span id="psv">${PS.secs}</span> s each</label></div>
-      <div>${radio("pace","say","Narrated")} — read ${["title","intro","about","all"].map(v=>`<label class="pk"><input type="radio" name="say" value="${v}"${PS.say===v?" checked":""}> ${({title:"title only",intro:"the intro",about:"intro + about",all:"everything"})[v]}</label>`).join("")}</div>
-      <div>${flag("subs","Subtitles")}${flag("extra","Show extra views too")}${flag("mark","Mark each as Seen when it finishes")}</div>
+    <fieldset><legend>${t("Order")}</legend>${radio("order","chrono",t("By date"))}${radio("order","sig",t("By significance"))}${radio("order","random",t("Shuffle"))}${radio("order","lineage",t("Follow lineage"))}</fieldset>
+    <fieldset><legend>${t("Layout")}</legend>${radio("layout","full",t("Full screen — the picture alone"))}${radio("layout","split",t("Split — picture, with artist and map"))}</fieldset>
+    <fieldset><legend>${t("Pace")}</legend>
+      <div>${radio("pace","timed",t("Silent, timed"))} <label class="pk"><input type="range" min="5" max="90" step="5" id="psecs" value="${PS.secs}"> ${t("{secs} s each",{secs:`<span id="psv">${PS.secs}</span>`})}</label></div>
+      <div>${radio("pace","say",t("Narrated"))} — ${t("read:")} ${["title","intro","about","all"].map(v=>`<label class="pk"><input type="radio" name="say" value="${v}"${PS.say===v?" checked":""}> ${({title:t("title only"),intro:t("the intro"),about:t("intro + about"),all:t("everything")})[v]}</label>`).join("")}</div>
+      <div>${flag("subs",t("Subtitles"))}${flag("extra",t("Show extra views too"))}${flag("mark",t("Mark each as Seen when it finishes"))}</div>
     </fieldset>
-    <div class="pgo"><button class="chip on" id="pstart"${n?"":" disabled"}>▶ Play ${n.toLocaleString()} works</button>
-      ${resumable?`<button class="chip" id="presume">Resume at “${esc(byId[PS.last].title)}”</button>`:""}
-      <span class="lbl">Keys: space pause · ← → previous/next · Enter open the work · Esc stop</span></div>
+    <div class="pgo"><button class="chip on" id="pstart"${n?"":" disabled"}>▶ ${t.n("Play {n} work","Play {n} works",n)}</button>
+      ${resumable?`<button class="chip" id="presume">${t("Resume at “{title}”",{title:esc(byId[PS.last].title)})}</button>`:""}
+      <span class="lbl">${t("Keys: space pause · ← → previous/next · Enter open the work · Esc stop")}</span></div>
   </div>`;
   app.innerHTML = shellHTML("play", inner);
   setSyncChip();
   const set = document.querySelector(".play-set");
   set.onchange = e=>{
-    const t=e.target;
-    if(t.dataset.k){ const a=new Set(PS[t.dataset.k]); t.checked?a.add(t.value):a.delete(t.value); PS[t.dataset.k]=[...a]; }
-    else if(t.dataset.m) PS[t.dataset.m]=[...t.selectedOptions].map(o=>o.value);
-    else if(t.dataset.f) PS[t.dataset.f]=t.checked;
-    else if(t.type==="radio") PS[t.name]=t.value;
-    psave(); const b=document.getElementById("pstart"), k=playQueue().length; b.textContent=`▶ Play ${k.toLocaleString()} works`; b.disabled=!k;
+    const tk=e.target;
+    if(tk.dataset.k){ const a=new Set(PS[tk.dataset.k]); tk.checked?a.add(tk.value):a.delete(tk.value); PS[tk.dataset.k]=[...a]; }
+    else if(tk.dataset.m) PS[tk.dataset.m]=[...tk.selectedOptions].map(o=>o.value);
+    else if(tk.dataset.f) PS[tk.dataset.f]=tk.checked;
+    else if(tk.type==="radio") PS[tk.name]=tk.value;
+    psave(); const b=document.getElementById("pstart"), k=playQueue().length; b.textContent="▶ "+t.n("Play {n} work","Play {n} works",k); b.disabled=!k;
   };
   const sl=document.getElementById("psecs"); sl.oninput=()=>{ PS.secs=+sl.value; document.getElementById("psv").textContent=sl.value; psave(); };
   document.getElementById("pclear").onclick=()=>{ Object.assign(PS,{st:[],era:[],med:[],reg:[],mov:[],th:[],sig:"",useF:false}); psave(); playView(); };
@@ -1868,8 +1879,8 @@ function startPlay(Q, start){
   const pl = document.createElement("div"); pl.id="player"; pl.className="pl-"+PS.layout;
   pl.innerHTML = `<div class="pstage"><img class="pimg" alt=""><div class="pcap"></div><div class="psub" hidden></div><div class="pbar"><i></i></div></div>
     <aside class="pside"></aside>
-    <div class="pctl"><button data-a="prev" aria-label="Previous">⏮</button><button data-a="pause" aria-label="Pause">❚❚</button><button data-a="next" aria-label="Next">⏭</button>
-      <span class="pn"></span><button data-a="open" aria-label="Open this work">Open ↗</button><button data-a="stop" aria-label="Stop">✕</button></div>`;
+    <div class="pctl"><button data-a="prev" aria-label="${t("Previous")}">⏮</button><button data-a="pause" aria-label="${t("Pause")}">❚❚</button><button data-a="next" aria-label="${t("Next")}">⏭</button>
+      <span class="pn"></span><button data-a="open" aria-label="${t("Open this work")}">${t("Open")} ↗</button><button data-a="stop" aria-label="${t("Stop")}">✕</button></div>`;
   document.body.appendChild(pl);
   try{ pl.requestFullscreen && pl.requestFullscreen().catch(()=>{}); }catch(e){}
   const $=s=>pl.querySelector(s), im=$(".pimg"), sub=$(".psub"), bar=$(".pbar i");
@@ -1986,6 +1997,7 @@ document.addEventListener("keydown", e=>{
   if(e.key==="Escape"){ const lb=document.getElementById("lb"); if(lb) lb.remove(); }
 });
 route();
+if(window.appFont && appFont.machineTranslated()) document.addEventListener("app-language-ready", ()=>{ const y=scrollY; route(); scrollTo(0,y); });
 initSiteSync();
 cwInit();
 // Let the maker's app portal know (same-origin localStorage) that this app is installed.
