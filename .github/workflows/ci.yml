@@ -33,6 +33,7 @@ jobs:
       # ponytail: no package.json — install the one dependency for this step only
       - run: npm i --no-save playwright-core@1.62.0
       - run: node --check sw.js
+      - run: node .github/sync-test.mjs
       - run: node .github/smoke.mjs
         env:
           SMOKE_HASH: '#/progress'
