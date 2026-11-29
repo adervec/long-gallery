@@ -172,6 +172,7 @@
  "Show seen": "Prikaži viđeno",
  "Show this advice in The Long Gallery (replaces the current one)": "Prikaži ovaj savjet u The Long Gallery (zamjenjuje trenutačni)",
  "Show {n} more of {left} remaining": "Prikaži još {n} od preostalih {left}",
+ "Shuffle again": "Promiješaj ponovno",
  "Shuffle": "Nasumično",
  "Sig": "Važ.",
  "Silent, timed": "Tiho, tempirano",
@@ -182,6 +183,7 @@
  "Studied or more": "Proučeno ili više",
  "Studied": "Proučeno",
  "Subtitles": "Titlovi",
+ "Surprise me: unseen, at random": "Iznenadi me: neviđeno, nasumično",
  "Sync & backup": "Sinkronizacija i sigurnosna kopija",
  "Sync now": "Sinkroniziraj sada",
  "Synced as {email}.": "Sinkronizirano kao {email}.",
@@ -210,6 +212,7 @@
  "Work": "Djelo",
  "Works": "Djela",
  "Year": "Godina",
+ "You have seen everything that matches.": "Vidjeli ste sve što odgovara.",
  "Your data": "Vaši podaci",
  "Your notes — what you saw, what stayed with you…": "Vaše bilješke — što ste vidjeli, što vam je ostalo…",
  "Zoom in to see works (and artists) as pictures": "Približite da vidite djela (i umjetnike) kao slike",
@@ -276,6 +279,11 @@
   "one": "{n} zvjezdica",
   "few": "{n} zvjezdice",
   "other": "{n} zvjezdica"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n} neviđeno djelo, nasumično odabrano",
+  "few": "{n} neviđena djela, nasumično odabrana",
+  "other": "{n} neviđenih djela, nasumično odabranih"
  },
  "{n} work here|{n} works here": {
   "one": "{n} djelo ovdje",

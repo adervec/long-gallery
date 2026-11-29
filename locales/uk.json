@@ -175,6 +175,7 @@
  "Show seen": "Показувати переглянуті",
  "Show this advice in The Long Gallery (replaces the current one)": "Показати цю пораду в The Long Gallery (замінює поточну)",
  "Show {n} more of {left} remaining": "Показати ще {n} із {left}, що лишилися",
+ "Shuffle again": "Перемішати ще раз",
  "Shuffle": "Перемішати",
  "Sig": "Знач.",
  "Silent, timed": "Без звуку, за таймером",
@@ -185,6 +186,7 @@
  "Studied or more": "Вивчено або більше",
  "Studied": "Вивчено",
  "Subtitles": "Субтитри",
+ "Surprise me: unseen, at random": "Здивуй мене: непереглянуте, навмання",
  "Sync & backup": "Синхронізація й резервна копія",
  "Sync now": "Синхронізувати зараз",
  "Synced as {email}.": "Синхронізовано як {email}.",
@@ -213,6 +215,7 @@
  "Work": "Твір",
  "Works": "Твори",
  "Year": "Рік",
+ "You have seen everything that matches.": "Ви переглянули все, що відповідає.",
  "Your data": "Ваші дані",
  "Your notes — what you saw, what stayed with you…": "Ваші нотатки — що ви побачили, що вам запам’яталося…",
  "Zoom in to see works (and artists) as pictures": "Наблизьте, щоб побачити твори (і митців) як зображення",
@@ -285,6 +288,12 @@
   "few": "{n} зірки",
   "many": "{n} зірок",
   "other": "{n} зірки"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n} непереглянутий твір, вибраний навмання",
+  "few": "{n} непереглянуті твори, вибрані навмання",
+  "many": "{n} непереглянутих творів, вибраних навмання",
+  "other": "{n} непереглянутого твору, вибраного навмання"
  },
  "{n} work here|{n} works here": {
   "one": "{n} твір тут",

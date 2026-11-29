@@ -169,6 +169,7 @@
  "Show seen": "دیکھے ہوئے دکھائیں",
  "Show this advice in The Long Gallery (replaces the current one)": "یہ مشورہ The Long Gallery میں دکھائیں (موجودہ کی جگہ لے گا)",
  "Show {n} more of {left} remaining": "باقی {left} میں سے {n} مزید دکھائیں",
+ "Shuffle again": "دوبارہ ملائیں",
  "Shuffle": "بے ترتیب",
  "Sig": "اہمیت",
  "Silent, timed": "خاموش، وقت کے ساتھ",
@@ -179,6 +180,7 @@
  "Studied or more": "مطالعہ کیا یا زیادہ",
  "Studied": "مطالعہ کیا",
  "Subtitles": "ذیلی عنوانات",
+ "Surprise me: unseen, at random": "حیران کریں: اَن دیکھی، بے ترتیب",
  "Sync & backup": "ہم آہنگی اور بیک اپ",
  "Sync now": "ابھی ہم آہنگ کریں",
  "Synced as {email}.": "{email} کے طور پر ہم آہنگ۔",
@@ -207,6 +209,7 @@
  "Work": "فن پارہ",
  "Works": "فن پارے",
  "Year": "سال",
+ "You have seen everything that matches.": "آپ مطابقت رکھنے والی ہر چیز دیکھ چکے ہیں۔",
  "Your data": "آپ کا ڈیٹا",
  "Your notes — what you saw, what stayed with you…": "آپ کے نوٹس — آپ نے کیا دیکھا، کیا یاد رہ گیا…",
  "Zoom in to see works (and artists) as pictures": "فن پاروں (اور فنکاروں) کو تصویروں کی صورت دیکھنے کے لیے زوم کریں",
@@ -267,6 +270,10 @@
  "{n} star|{n} stars": {
   "one": "{n} ستارہ",
   "other": "{n} ستارے"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n} اَن دیکھا فن پارہ، بے ترتیب چنا گیا",
+  "other": "{n} اَن دیکھے فن پارے، بے ترتیب چنے گئے"
  },
  "{n} work here|{n} works here": {
   "one": "یہاں {n} فن پارہ",

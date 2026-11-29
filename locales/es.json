@@ -172,6 +172,7 @@
  "Show seen": "Mostrar vistas",
  "Show this advice in The Long Gallery (replaces the current one)": "Mostrar este consejo en The Long Gallery (sustituye al actual)",
  "Show {n} more of {left} remaining": "Mostrar {n} más de {left} restantes",
+ "Shuffle again": "Mezclar de nuevo",
  "Shuffle": "Aleatorio",
  "Sig": "Imp.",
  "Silent, timed": "En silencio, temporizado",
@@ -182,6 +183,7 @@
  "Studied or more": "Estudiada o más",
  "Studied": "Estudiada",
  "Subtitles": "Subtítulos",
+ "Surprise me: unseen, at random": "Sorpréndeme: sin ver, al azar",
  "Sync & backup": "Sincronización y copia",
  "Sync now": "Sincronizar ahora",
  "Synced as {email}.": "Sincronizado como {email}.",
@@ -210,6 +212,7 @@
  "Work": "Obra",
  "Works": "Obras",
  "Year": "Año",
+ "You have seen everything that matches.": "Ya has visto todo lo que coincide.",
  "Your data": "Tus datos",
  "Your notes — what you saw, what stayed with you…": "Tus notas: lo que viste, lo que se te quedó…",
  "Zoom in to see works (and artists) as pictures": "Acerca el zoom para ver obras (y artistas) como imágenes",
@@ -276,6 +279,11 @@
   "one": "{n} estrella",
   "many": "{n} estrellas",
   "other": "{n} estrellas"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n} obra sin ver, elegida al azar",
+  "many": "{n} obras sin ver, elegidas al azar",
+  "other": "{n} obras sin ver, elegidas al azar"
  },
  "{n} work here|{n} works here": {
   "one": "{n} obra aquí",

@@ -169,6 +169,7 @@
  "Show seen": "Onyesha zilizoonwa",
  "Show this advice in The Long Gallery (replaces the current one)": "Onyesha ushauri huu kwenye The Long Gallery (unachukua nafasi ya uliopo)",
  "Show {n} more of {left} remaining": "Onyesha {n} zaidi kati ya {left} zilizobaki",
+ "Shuffle again": "Changanya tena",
  "Shuffle": "Changanya",
  "Sig": "Umuhimu",
  "Silent, timed": "Kimya, kwa muda",
@@ -179,6 +180,7 @@
  "Studied or more": "Imesomwa au zaidi",
  "Studied": "Imesomwa",
  "Subtitles": "Manukuu",
+ "Surprise me: unseen, at random": "Nishangaze: ambazo hazijaonwa, kwa nasibu",
  "Sync & backup": "Usawazishaji na hifadhi nakala",
  "Sync now": "Sawazisha sasa",
  "Synced as {email}.": "Imesawazishwa kama {email}.",
@@ -207,6 +209,7 @@
  "Work": "Kazi",
  "Works": "Kazi",
  "Year": "Mwaka",
+ "You have seen everything that matches.": "Umeona kila kinacholingana.",
  "Your data": "Data yako",
  "Your notes — what you saw, what stayed with you…": "Maelezo yako — ulichokiona, kilichobaki moyoni…",
  "Zoom in to see works (and artists) as pictures": "Kuza ili kuona kazi (na wasanii) kama picha",
@@ -267,6 +270,10 @@
  "{n} star|{n} stars": {
   "one": "nyota {n}",
   "other": "nyota {n}"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "Kazi {n} isiyoonwa, imechaguliwa kwa nasibu",
+  "other": "Kazi {n} zisizoonwa, zimechaguliwa kwa nasibu"
  },
  "{n} work here|{n} works here": {
   "one": "kazi {n} hapa",

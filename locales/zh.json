@@ -166,6 +166,7 @@
  "Show seen": "显示已看过",
  "Show this advice in The Long Gallery (replaces the current one)": "在 The Long Gallery 中显示此建议（替换当前建议）",
  "Show {n} more of {left} remaining": "再显示 {n} 个（剩余 {left} 个）",
+ "Shuffle again": "再随机一次",
  "Shuffle": "随机",
  "Sig": "重要性",
  "Silent, timed": "静音，定时",
@@ -176,6 +177,7 @@
  "Studied or more": "已研究及以上",
  "Studied": "已研究",
  "Subtitles": "字幕",
+ "Surprise me: unseen, at random": "给我惊喜：随机未看作品",
  "Sync & backup": "同步与备份",
  "Sync now": "立即同步",
  "Synced as {email}.": "已以 {email} 同步。",
@@ -204,6 +206,7 @@
  "Work": "作品",
  "Works": "作品",
  "Year": "年份",
+ "You have seen everything that matches.": "符合条件的作品你都看过了。",
  "Your data": "你的数据",
  "Your notes — what you saw, what stayed with you…": "你的笔记 — 你看到了什么，什么让你难忘…",
  "Zoom in to see works (and artists) as pictures": "放大以图片形式查看作品（和艺术家）",
@@ -258,6 +261,9 @@
  },
  "{n} star|{n} stars": {
   "other": "{n} 星"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "other": "随机挑选的 {n} 件未看作品"
  },
  "{n} work here|{n} works here": {
   "other": "这里有 {n} 件作品"

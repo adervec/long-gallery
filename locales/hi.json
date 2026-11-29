@@ -169,6 +169,7 @@
  "Show seen": "देखी गई दिखाएँ",
  "Show this advice in The Long Gallery (replaces the current one)": "यह सलाह The Long Gallery में दिखाएँ (मौजूदा सलाह की जगह लेगी)",
  "Show {n} more of {left} remaining": "बाकी {left} में से {n} और दिखाएँ",
+ "Shuffle again": "फिर से फेंटें",
  "Shuffle": "शफ़ल",
  "Sig": "महत्त्व",
  "Silent, timed": "मौन, समयबद्ध",
@@ -179,6 +180,7 @@
  "Studied or more": "अध्ययन किया या अधिक",
  "Studied": "अध्ययन किया",
  "Subtitles": "उपशीर्षक",
+ "Surprise me: unseen, at random": "मुझे चौंकाओ: अनदेखी, बेतरतीब",
  "Sync & backup": "सिंक और बैकअप",
  "Sync now": "अभी सिंक करें",
  "Synced as {email}.": "{email} के रूप में सिंक किया गया।",
@@ -207,6 +209,7 @@
  "Work": "कृति",
  "Works": "कृतियाँ",
  "Year": "वर्ष",
+ "You have seen everything that matches.": "मेल खाने वाली सब चीज़ें आप देख चुके हैं।",
  "Your data": "आपका डेटा",
  "Your notes — what you saw, what stayed with you…": "आपके नोट्स — आपने क्या देखा, क्या आपके मन में रह गया…",
  "Zoom in to see works (and artists) as pictures": "कृतियों (और कलाकारों) को चित्रों के रूप में देखने के लिए ज़ूम इन करें",
@@ -267,6 +270,10 @@
  "{n} star|{n} stars": {
   "one": "{n} तारा",
   "other": "{n} तारे"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n} अनदेखी कृति, बेतरतीब चुनी गई",
+  "other": "{n} अनदेखी कृतियाँ, बेतरतीब चुनी गईं"
  },
  "{n} work here|{n} works here": {
   "one": "यहाँ {n} कृति",

@@ -169,6 +169,7 @@
  "Show seen": "দেখা কাজ দেখান",
  "Show this advice in The Long Gallery (replaces the current one)": "এই পরামর্শ The Long Gallery-তে দেখান (বর্তমানটির জায়গা নেবে)",
  "Show {n} more of {left} remaining": "বাকি {left}টির মধ্যে আরও {n}টি দেখান",
+ "Shuffle again": "আবার এলোমেলো করুন",
  "Shuffle": "এলোমেলো",
  "Sig": "গুরুত্ব",
  "Silent, timed": "নিঃশব্দ, সময় ধরে",
@@ -179,6 +180,7 @@
  "Studied or more": "অধ্যয়িত বা তার বেশি",
  "Studied": "অধ্যয়িত",
  "Subtitles": "সাবটাইটেল",
+ "Surprise me: unseen, at random": "চমকে দাও: না-দেখা, এলোমেলোভাবে",
  "Sync & backup": "সিঙ্ক ও ব্যাকআপ",
  "Sync now": "এখন সিঙ্ক করুন",
  "Synced as {email}.": "{email} হিসেবে সিঙ্ক হয়েছে।",
@@ -207,6 +209,7 @@
  "Work": "শিল্পকর্ম",
  "Works": "শিল্পকর্ম",
  "Year": "বছর",
+ "You have seen everything that matches.": "মিলে যাওয়া সবকিছুই আপনি দেখে ফেলেছেন।",
  "Your data": "আপনার ডেটা",
  "Your notes — what you saw, what stayed with you…": "আপনার নোট — আপনি কী দেখলেন, কী মনে রয়ে গেল…",
  "Zoom in to see works (and artists) as pictures": "শিল্পকর্ম (ও শিল্পী) ছবি হিসেবে দেখতে জুম ইন করুন",
@@ -267,6 +270,10 @@
  "{n} star|{n} stars": {
   "one": "{n}টি তারা",
   "other": "{n}টি তারা"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n}টি না-দেখা শিল্পকর্ম, এলোমেলোভাবে বাছাই",
+  "other": "{n}টি না-দেখা শিল্পকর্ম, এলোমেলোভাবে বাছাই"
  },
  "{n} work here|{n} works here": {
   "one": "এখানে {n}টি শিল্পকর্ম",

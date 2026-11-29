@@ -158,6 +158,7 @@
  "Show this advice in The Long Gallery (replaces the current one)": "Show this advice in The Long Gallery (replaces the current one)",
  "Show {n} more of {left} remaining": "Show {n} more of {left} remaining",
  "Shuffle": "Shuffle",
+ "Shuffle again": "Shuffle again",
  "Sig": "Sig",
  "Silent, timed": "Silent, timed",
  "Split — picture, with artist and map": "Split — picture, with artist and map",
@@ -167,6 +168,7 @@
  "Studied": "Studied",
  "Studied or more": "Studied or more",
  "Subtitles": "Subtitles",
+ "Surprise me: unseen, at random": "Surprise me: unseen, at random",
  "Sync & backup": "Sync & backup",
  "Sync now": "Sync now",
  "Synced as {email}.": "Synced as {email}.",
@@ -195,6 +197,7 @@
  "Work": "Work",
  "Works": "Works",
  "Year": "Year",
+ "You have seen everything that matches.": "You have seen everything that matches.",
  "Your data": "Your data",
  "Your notes — what you saw, what stayed with you…": "Your notes — what you saw, what stayed with you…",
  "Zoom in to see works (and artists) as pictures": "Zoom in to see works (and artists) as pictures",
@@ -273,6 +276,10 @@
  "{n} star|{n} stars": {
   "one": "{n} star",
   "other": "{n} stars"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n} unseen work, picked at random",
+  "other": "{n} unseen works, picked at random"
  },
  "{n} work here|{n} works here": {
   "one": "{n} work here",

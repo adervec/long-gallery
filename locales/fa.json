@@ -169,6 +169,7 @@
  "Show seen": "نمایش دیده‌شده‌ها",
  "Show this advice in The Long Gallery (replaces the current one)": "نمایش این توصیه در The Long Gallery (جایگزین توصیهٔ فعلی)",
  "Show {n} more of {left} remaining": "نمایش {n} مورد دیگر از {left} باقی‌مانده",
+ "Shuffle again": "دوباره بُر بزن",
  "Shuffle": "درهم",
  "Sig": "اهمیت",
  "Silent, timed": "بی‌صدا، زمان‌دار",
@@ -179,6 +180,7 @@
  "Studied or more": "مطالعه‌شده یا بیشتر",
  "Studied": "مطالعه‌شده",
  "Subtitles": "زیرنویس",
+ "Surprise me: unseen, at random": "غافلگیرم کن: ندیده‌ها، تصادفی",
  "Sync & backup": "همگام‌سازی و پشتیبان",
  "Sync now": "همگام‌سازی اکنون",
  "Synced as {email}.": "همگام به‌عنوان {email}.",
@@ -207,6 +209,7 @@
  "Work": "اثر",
  "Works": "آثار",
  "Year": "سال",
+ "You have seen everything that matches.": "همهٔ موارد منطبق را دیده‌اید.",
  "Your data": "داده‌های شما",
  "Your notes — what you saw, what stayed with you…": "یادداشت‌های شما — آنچه دیدید، آنچه در ذهنتان ماند…",
  "Zoom in to see works (and artists) as pictures": "برای دیدن آثار (و هنرمندان) به‌صورت تصویر، بزرگ‌نمایی کنید",
@@ -267,6 +270,10 @@
  "{n} star|{n} stars": {
   "one": "{n} ستاره",
   "other": "{n} ستاره"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "one": "{n} اثر ندیده، به‌طور تصادفی",
+  "other": "{n} اثر ندیده، به‌طور تصادفی"
  },
  "{n} work here|{n} works here": {
   "one": "{n} اثر در اینجا",

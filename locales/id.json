@@ -166,6 +166,7 @@
  "Show seen": "Tampilkan yang dilihat",
  "Show this advice in The Long Gallery (replaces the current one)": "Tampilkan saran ini di The Long Gallery (menggantikan yang sekarang)",
  "Show {n} more of {left} remaining": "Tampilkan {n} lagi dari {left} tersisa",
+ "Shuffle again": "Acak lagi",
  "Shuffle": "Acak",
  "Sig": "Sig.",
  "Silent, timed": "Senyap, berwaktu",
@@ -176,6 +177,7 @@
  "Studied or more": "Dipelajari atau lebih",
  "Studied": "Dipelajari",
  "Subtitles": "Subtitel",
+ "Surprise me: unseen, at random": "Kejutkan saya: belum dilihat, acak",
  "Sync & backup": "Sinkronisasi & cadangan",
  "Sync now": "Sinkronkan sekarang",
  "Synced as {email}.": "Tersinkron sebagai {email}.",
@@ -204,6 +206,7 @@
  "Work": "Karya",
  "Works": "Karya",
  "Year": "Tahun",
+ "You have seen everything that matches.": "Anda sudah melihat semua yang cocok.",
  "Your data": "Data Anda",
  "Your notes — what you saw, what stayed with you…": "Catatan Anda — apa yang Anda lihat, apa yang membekas…",
  "Zoom in to see works (and artists) as pictures": "Perbesar untuk melihat karya (dan seniman) sebagai gambar",
@@ -258,6 +261,9 @@
  },
  "{n} star|{n} stars": {
   "other": "{n} bintang"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "other": "{n} karya belum dilihat, dipilih acak"
  },
  "{n} work here|{n} works here": {
   "other": "{n} karya di sini"

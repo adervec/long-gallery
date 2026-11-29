@@ -181,6 +181,7 @@
  "Show seen": "اعرض ما شوهد",
  "Show this advice in The Long Gallery (replaces the current one)": "اعرض هذه النصيحة في The Long Gallery (تحل محل الحالية)",
  "Show {n} more of {left} remaining": "اعرض {n} أخرى من {left} متبقية",
+ "Shuffle again": "اخلط من جديد",
  "Shuffle": "ترتيب عشوائي",
  "Sig": "الأهمية",
  "Silent, timed": "صامت، بتوقيت",
@@ -191,6 +192,7 @@
  "Studied or more": "مدروس فأكثر",
  "Studied": "مدروس",
  "Subtitles": "الترجمة النصية",
+ "Surprise me: unseen, at random": "فاجئني: غير المشاهَد، عشوائيًا",
  "Sync & backup": "المزامنة والنسخ الاحتياطي",
  "Sync now": "زامِن الآن",
  "Synced as {email}.": "متزامن باسم {email}.",
@@ -219,6 +221,7 @@
  "Work": "العمل",
  "Works": "الأعمال",
  "Year": "السنة",
+ "You have seen everything that matches.": "لقد شاهدت كل ما يطابق.",
  "Your data": "بياناتك",
  "Your notes — what you saw, what stayed with you…": "ملاحظاتك — ما رأيته، وما بقي معك…",
  "Zoom in to see works (and artists) as pictures": "قرّب لترى الأعمال (والفنانين) كصور",
@@ -303,6 +306,14 @@
   "few": "{n} نجمات",
   "many": "{n} نجمة",
   "other": "{n} نجمة"
+ },
+ "{n} unseen work, picked at random|{n} unseen works, picked at random": {
+  "zero": "{n} عمل غير مشاهَد، مختار عشوائيًا",
+  "one": "{n} عمل غير مشاهَد، مختار عشوائيًا",
+  "two": "{n} عملان غير مشاهَدين، مختاران عشوائيًا",
+  "few": "{n} أعمال غير مشاهَدة، مختارة عشوائيًا",
+  "many": "{n} عملًا غير مشاهَد، مختارًا عشوائيًا",
+  "other": "{n} عمل غير مشاهَد، مختار عشوائيًا"
  },
  "{n} work here|{n} works here": {
   "zero": "{n} عمل هنا",
