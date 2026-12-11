@@ -58,6 +58,8 @@
  "Export file": "Ekspor file",
  "Failed: {error}": "Gagal: {error}",
  "Feeds into": "Mengalir ke",
+ "Filters ({n})": "Filter ({n})",
+ "Filters": "Filter",
  "Find in the constellation…": "Cari di konstelasi…",
  "Follow lineage": "Ikuti silsilah",
  "Font": "Font",
@@ -101,6 +103,7 @@
  "Medium": "Medium",
  "Modern & After": "Modern & Sesudahnya",
  "More apps by the same maker, all free and local-first, are at {link}.": "Aplikasi lain dari pembuat yang sama, semuanya gratis dan lokal, ada di {link}.",
+ "More": "Lainnya",
  "Mosaic & Glass": "Mosaik & Kaca",
  "Movement · {n} work in this cluster|Movement · {n} works in this cluster": {
   "other": "Aliran · {n} karya dalam kelompok ini"
@@ -173,6 +176,7 @@
  "Split — picture, with artist and map": "Terbagi — gambar, dengan seniman dan peta",
  "Stands": "Berdiri di",
  "Starred": "Berbintang",
+ "Start over": "Mulai lagi",
  "Stop": "Berhenti",
  "Studied or more": "Dipelajari atau lebih",
  "Studied": "Dipelajari",

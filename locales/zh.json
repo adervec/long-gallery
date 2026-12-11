@@ -58,6 +58,8 @@
  "Export file": "导出文件",
  "Failed: {error}": "失败：{error}",
  "Feeds into": "影响了",
+ "Filters ({n})": "筛选 ({n})",
+ "Filters": "筛选",
  "Find in the constellation…": "在星图中查找…",
  "Follow lineage": "追踪传承",
  "Font": "字体",
@@ -101,6 +103,7 @@
  "Medium": "媒材",
  "Modern & After": "现代及以后",
  "More apps by the same maker, all free and local-first, are at {link}.": "同一开发者的更多应用（全部免费且本地优先）见 {link}。",
+ "More": "更多",
  "Mosaic & Glass": "马赛克与玻璃",
  "Movement · {n} work in this cluster|Movement · {n} works in this cluster": {
   "other": "流派 · 此群中有 {n} 件作品"
@@ -173,6 +176,7 @@
  "Split — picture, with artist and map": "分屏 — 图片，附艺术家和地图",
  "Stands": "所在地",
  "Starred": "已加星标",
+ "Start over": "从头开始",
  "Stop": "停止",
  "Studied or more": "已研究及以上",
  "Studied": "已研究",

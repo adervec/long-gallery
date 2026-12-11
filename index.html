@@ -9,9 +9,9 @@
 <!-- house font: Atkinson Hyperlegible by default, reader-changeable on the Progress page -->
 <meta name="app-whatsnew" content="whatsnew.json">
 <meta name="app-locales" content="locales/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://adervec.github.io https://accounts.google.com; style-src 'self' 'unsafe-inline' https://adervec.github.io; img-src 'self' data: blob: https://*.googleusercontent.com https://tile.openstreetmap.org; connect-src 'self' https://adervec.github.io https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; font-src 'self' https://adervec.github.io; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://adervec.github.io https://accounts.google.com; style-src 'self' 'unsafe-inline' https://adervec.github.io; img-src 'self' data: blob: https://*.googleusercontent.com https://tile.openstreetmap.org; connect-src 'self' https://adervec.github.io https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; font-src 'self' https://adervec.github.io; manifest-src 'self'; media-src blob:; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <script src="https://adervec.github.io/font.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://adervec.github.io/fonts/fraunces.css">
 <link rel="stylesheet" href="https://adervec.github.io/fonts/source-serif-4.css">
 <link rel="stylesheet" href="https://adervec.github.io/fonts/archivo.css">
@@ -51,6 +51,66 @@ nav.main{display:flex;gap:.9rem;margin-inline-start:auto;align-items:center;max-
 nav.main::-webkit-scrollbar{display:none}
 nav.main a{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.85rem;font-weight:500;color:var(--mut)}
 nav.main a.on{color:var(--ink);border-bottom:2px solid var(--acc)}
+nav.main a i{display:none;font-style:normal}
+nav.main .more{display:none}
+.acct{display:flex;align-items:center;gap:.5rem}
+/* phones: the sections become a bottom tab bar (thumb reach), five tabs plus More */
+@media(max-width:699px){
+  header.top{flex-wrap:nowrap;padding-top:max(.45rem,env(safe-area-inset-top))}
+  .acct{margin-inline-start:auto}
+  body{padding-bottom:calc(3.6rem + env(safe-area-inset-bottom))}
+  nav.main{position:fixed;inset-inline:0;bottom:0;z-index:40;margin:0;gap:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);overflow:visible}
+  nav.main a,nav.main summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;height:3.6rem;padding:0 .1rem;
+    font-size:.64rem;letter-spacing:-.01em;color:var(--mut);border:0;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+  nav.main summary::-webkit-details-marker{display:none}
+  nav.main a span,nav.main summary span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  nav.main a i,nav.main summary i{display:block;font-size:1.25rem;line-height:1;font-style:normal}
+  nav.main a.on{color:var(--acc);border:0}
+  nav.main>a.xtra{display:none}
+  nav.main .more{display:block;position:relative}
+  nav.main .more>div{position:absolute;bottom:calc(100% + .4rem);inset-inline-end:.4rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 8px 24px var(--shadow);padding:.3rem;min-width:13rem}
+  nav.main .more>div a{flex-direction:row;justify-content:flex-start;gap:.7rem;height:3rem;padding:0 .8rem;font-size:.95rem;color:var(--ink);border-radius:8px}
+  nav.main .more>div a.on{background:var(--panel2)}
+  #treewrap{height:calc(100dvh - 3.4rem - 3.6rem - env(safe-area-inset-bottom))}
+  #player{z-index:60}
+}
+/* touch screens: every control at least 44 px, no double-tap zoom delay, no grey flash */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,select,input,label{touch-action:manipulation}
+@media(pointer:coarse){
+  .chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;padding:.3rem 1rem}
+  .seg button{min-height:44px;font-size:.85rem;padding:.3rem 1rem}
+  .stars button{min-width:44px;min-height:44px}
+  .ph{min-height:44px}
+  .pctl button{min-height:44px;min-width:44px}
+  .tools input[type=search],.tctl input[type=search]{min-height:44px;font-size:1rem}
+  .pn a{padding:.5rem 0}
+  .tts select{max-width:9rem}
+}
+/* status of the work behind every link: ○ not seen, ✓ seen, ◆ studied, ♥ appreciated */
+a[data-s]::after{content:"○";margin-inline-start:.35em;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-style:normal;font-size:.8em;color:var(--mut)}
+a[data-s="1"]::after{content:"✓";color:var(--acc)}
+a[data-s="2"]::after{content:"◆";color:var(--acc)}
+a[data-s="3"]::after{content:"♥";color:var(--star)}
+.xchip[data-s]::after{margin-inline-start:auto;padding-inline-start:.3rem;font-size:.85rem}
+.pn a[data-s]::after{display:inline}
+a.atl-w[data-s]::after,a.mlead[data-s]::after{content:none}
+a.atl-w[data-s="0"]{background:none!important;box-shadow:inset 0 0 0 2px var(--ink)}
+.mlead{position:relative;display:inline-block}
+.mlead[data-s]::before{position:absolute;top:.4rem;inset-inline-end:.4rem;background:var(--panel);border-radius:99px;padding:.1rem .45rem;font-size:.8rem;color:var(--acc);content:"○"}
+.mlead[data-s="1"]::before{content:"✓"}.mlead[data-s="2"]::before{content:"◆"}.mlead[data-s="3"]::before{content:"♥";color:var(--star)}
+.badge.un{color:var(--mut)}
+[hidden]{display:none!important}
+.ftog{display:none}
+@media(max-width:699px){
+  .tools.home{position:static}
+  .tools.home #fq{flex:1 1 100%;max-width:none}
+  .tools.home .ftog{display:inline-flex}
+  .tools.home:not(.fopen) .fx{display:none}
+  .tools.home select{max-width:100%;flex:1 1 40%}
+}
 #sync{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.72rem;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:.15rem .6rem;white-space:nowrap}
 #sync.busy{color:var(--acc);border-color:var(--acc)}
 #sync.err{color:#b5533c;border-color:#b5533c}
@@ -99,17 +159,25 @@ select.chip{appearance:auto;cursor:pointer}
 .wall .artist-line{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .wall h1{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:560;font-size:clamp(1.5rem,4vw,2.2rem);margin:.15rem 0 .3rem;text-wrap:balance}
 .wall .meta{color:var(--mut);font-size:.92rem}
-/* app-shell work page: header and the picture/tracker stage stay put, only the text scrolls */
+/* app-shell work page: on a wide screen the header and the picture/tracker stage stay put and only the
+   text scrolls; on a phone the whole page is one scroll (nested scroll boxes fight the thumb) */
+body.appmode footer{display:none}
+@media(min-width:900px){
 body.appmode{height:100vh;height:100dvh;overflow:hidden}
 body.appmode #app{height:100%;display:flex;flex-direction:column}
-body.appmode footer{display:none}
+}
 .wmain{flex:1;min-height:0;width:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.6rem;padding:.6rem 1rem 0}
 .wmain .stage{overflow:auto;max-height:52vh;max-height:52dvh;display:flex;flex-direction:column;gap:.5rem}
-@media(max-width:899px){.wmain .slide{padding:.4rem;min-height:6rem}.wmain .slide img{max-height:30vh;max-height:30dvh}.tracker textarea{min-height:2.4rem}.wmain{gap:.4rem;padding-top:.4rem}header.top{padding:.45rem 1rem}}
-.wmain .text{overflow:auto;min-height:0;padding-bottom:2rem;overscroll-behavior:contain}
+@media(max-width:899px){.wmain .slide{padding:.4rem;min-height:6rem}.wmain .slide img{max-height:55vh;max-height:55dvh}.wmain{gap:.4rem;padding-top:.4rem}header.top{padding:.45rem 1rem}
+  .wmain .stage{max-height:none;overflow:visible}
+  /* one column in reading order: picture, title and Listen, the text, then marking it, links, map */
+  .wmain{display:flex;flex-direction:column}.wmain .stage,.wmain .text{display:contents}
+  .wmain .text>*{width:100%}.wmain .text>.wall{order:1}.wmain .text>.section{order:2}#ptrk{order:3}.wmain .text>.xlinks{order:4}#pmap{order:5}.wmain .text>.pn{order:6;margin-bottom:2rem}}
+.wmain .text{min-height:0;padding-bottom:2rem;overscroll-behavior:contain}
 @media(min-width:900px){
   .wmain{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem}
   .wmain .stage{max-height:none;padding-bottom:1rem}
+  .wmain .text{overflow:auto}
   .wmain .text .wall,.wmain .text .section,.wmain .text .xlinks,.wmain .text .pn{margin-inline-start:0}
 }
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;flex:none}
@@ -610,10 +678,15 @@ function drawMap(el, P){
 }
 function portraitImg(id, cls){ const P=(DB.portraits||{})[id]; return P?`<img class="${cls}" src="${P.src}" alt="" loading="lazy">`:""; }
 function badge(id){
-  const r=rec(id); if(!r.s && !r.r) return "";
+  const r=rec(id); if(!r.s && !r.r) return '<span class="badge un">○</span>';
   const marks=["","✓","◆","♥"];
   return `<span class="badge">${marks[r.s]||""}${r.r?` <span class="st">${"★".repeat(r.r)}</span>`:""}</span>`;
 }
+
+// Every link to a work shows where the reader is with it (data-s, drawn by CSS). One observer covers
+// every view, including ones that render later; cards carry their own badge.
+function markLinks(){ app.querySelectorAll('a[href^="#/w/"]:not(.card)').forEach(a=>{ const s=String(rec(a.getAttribute("href").slice(4)).s); if(a.dataset.s!==s) a.dataset.s=s; }); }
+{ let q=0; new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(()=>{ q=0; markLinks(); }); }).observe(document.getElementById("app"),{childList:true,subtree:true}); }
 
 /* ---------- views ---------- */
 const app=document.getElementById("app");
@@ -625,19 +698,18 @@ const THEMES = [...new Set(DB.works.flatMap(w=>w.themes||[]))].sort();
 
 function shellHTML(view, inner){
   const tab = n => (view===n||(n==="home"&&view==="work"))?"on":"";
+  const nl = (h,n,ic,label,cls="") => `<a href="${h}" class="${tab(n)} ${cls}"${tab(n)?' aria-current="page"':""}><i aria-hidden="true">${ic}</i><span>${label}</span></a>`;
   document.body.classList.toggle("appmode", view==="work");
   return `<header class="top">
     <a class="brand" href="#/">The Long Gallery</a>
     <nav class="main ui">
-      <a href="#/" class="${tab("home")}">${t("Works")}</a>
-      <a href="#/tree" class="${tab("tree")}">${t("Constellation")}</a>
-      <a href="#/table" class="${tab("table")}">${t("Table")}</a>
-      <a href="#/artists" class="${tab("artists")}">${t("Artists")}</a>
-      <a href="#/movements" class="${tab("movements")}">${t("Movements")}</a>
-      <a href="#/progress" class="${tab("progress")}">${t("Progress")}</a>
-      <a href="#/play" class="${tab("play")}">${t("Autoplay")}</a>
-      <span id="sync"></span><app-account></app-account>
+      ${nl("#/","home","▦",t("Works"))}${nl("#/artists","artists","◉",t("Artists"))}${nl("#/tree","tree","✷",t("Constellation"))}
+      ${nl("#/table","table","☰",t("Table"),"xtra")}${nl("#/movements","movements","≋",t("Movements"),"xtra")}
+      ${nl("#/play","play","▶",t("Autoplay"))}${nl("#/progress","progress","◔",t("Progress"))}
+      <details class="more"><summary><i aria-hidden="true">⋯</i><span>${t("More")}</span></summary>
+        <div>${nl("#/movements","movements","≋",t("Movements"))}${nl("#/table","table","☰",t("Table"))}${nl("#/about","about","ⓘ",t("About & credits"))}</div></details>
     </nav>
+    <span class="acct"><span id="sync"></span><app-account></app-account></span>
   </header><main class="fade${view==="work"?" wmain":""}">${inner}</main>
   <footer>${t("Three thousand years, one long wall.")} · <a href="#/about">${t("About & credits")}</a><br>
   <span style="font-size:.85em">${t("Reproductions from Wikimedia Commons under their own licences; see credits.")}</span></footer>`;
@@ -664,14 +736,16 @@ function shuffled(list, seed){
   let x = seed>>>0 || 1; const rnd = ()=>((x = (x*1103515245 + 12345)>>>0) / 4294967296);   // ponytail: an LCG is plenty for picking pictures
   const a = list.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a;
 }
+let fOpen = false;   // phones: the filters fold away behind one button
 function homeView(){
   const seen = Object.values(ST.works).filter(r=>r.s>0).length;
-  const match = worksMatch;
-  const sel=(id,label,opts,cur)=>`<select class="chip" id="${id}"><option value="">${label}</option>${opts.map(o=>{const [v,tk]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${cur===v?" selected":""}>${esc(tk)}</option>`;}).join("")}</select>`;
+  const match = worksMatch, nOn = ["era","med","sig","mov","reg","th","st"].filter(k=>F[k]).length;
+  const sel=(id,label,opts,cur,cls="fx")=>`<select class="chip ${cls}" id="${id}"><option value="">${label}</option>${opts.map(o=>{const [v,tk]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${cur===v?" selected":""}>${esc(tk)}</option>`;}).join("")}</select>`;
   let inner = `<div class="hero"><h1>The Long Gallery</h1>
     <span class="sub">${t("{n} works · {seen} seen",{n:num(chrono.length),seen:num(seen)})}</span></div>
-  <div class="tools ui">
+  <div class="tools ui home${fOpen?" fopen":""}">
     <input type="search" placeholder="${t("Search works, artists…")}" value="${esc(F.q)}" id="fq">
+    <button class="chip ftog${nOn?" on":""}" id="ftog" aria-expanded="${fOpen}">${nOn?t("Filters ({n})",{n:nOn}):t("Filters")}</button>
     ${sel("fera",t("All eras"),ERAS.map(e=>[e[0],t(e[1])]),F.era)}
     ${sel("fmed",t("All media"),Object.entries(MEDIA).map(([k,v])=>[k,t(v)]),F.med)}
     ${sel("fsig",t("Any significance"),[["3","◆◆◆ "+t("Landmarks")],["2","◆◆ "+t("Major and up")]],F.sig)}
@@ -679,7 +753,7 @@ function homeView(){
     ${sel("freg",t("All regions"),REGIONS,F.reg)}
     ${sel("fth",t("All themes"),THEMES,F.th)}
     ${sel("fst",t("Any status"),[["unseen",t("Not seen")],["1",t("Seen or more")],["2",t("Studied or more")],["3",t("Appreciated")]],F.st)}
-    ${sel("fsort",t("Chronological"),[["sig",t("By significance")],["rating",t("By my rating")],["random",t("Surprise me: unseen, at random")]],F.sort==="chrono"?"":F.sort)}
+    ${sel("fsort",t("Chronological"),[["sig",t("By significance")],["rating",t("By my rating")],["random",t("Surprise me: unseen, at random")]],F.sort==="chrono"?"":F.sort,"fsort")}
   </div><div class="gallery">`;
   const matched = chrono.filter(match);
   if(!matched.length) inner += `<p class="empty">${t("Nothing matches — clear a filter.")}</p>`;
@@ -717,6 +791,7 @@ function homeView(){
   const rs=document.getElementById("freshuffle"); if(rs) rs.onclick=()=>{ F.seed=newSeed(); save(); scrollTo(0,0); };
   wire("fera","era"); wire("fmed","med"); wire("fsig","sig"); wire("fmov","mov");
   wire("freg","reg"); wire("fth","th"); wire("fst","st"); wire("fsort","sort");
+  document.getElementById("ftog").onclick=e=>{ fOpen=!fOpen; e.currentTarget.parentElement.classList.toggle("fopen",fOpen); e.currentTarget.setAttribute("aria-expanded",fOpen); };
   const fq=document.getElementById("fq");
   let tk; fq.oninput=e=>{F.q=e.target.value;clearTimeout(tk);tk=setTimeout(()=>{try{sessionStorage.setItem("lg-filter",JSON.stringify(F));}catch(err){} homeView(); document.getElementById("fq").focus(); const el=document.getElementById("fq"); el.setSelectionRange(el.value.length,el.value.length);},350);};
   setSyncChip();
@@ -775,7 +850,7 @@ function workView(id){
       <h1>${esc(w.title)}</h1>
       <div class="meta"><span>${esc(w.year)}</span><span>${esc(w.dims||"")}</span><span>${esc(w.location||"")}</span><br>
       <span>${era?t(era[1]):""}</span><span>${tt(MEDIA[w.medium])||w.medium}</span></div>
-      ${"speechSynthesis" in window?`<div class="tts ui"><button class="chip" id="tplay">▶ ${t("Listen")}</button><button class="chip" id="tstop" hidden>■ ${t("Stop")}</button><select class="chip" id="tvoice" aria-label="${t("Voice")}"></select></div>`:""}
+      ${"speechSynthesis" in window?`<div class="tts ui"><button class="chip" id="tplay">▶ ${t("Listen")}</button><button class="chip" id="tstop" hidden>↺ ${t("Start over")}</button><select class="chip" id="tvoice" aria-label="${t("Voice")}"></select></div>`:""}
       ${w.sig?`<div class="sigline ui"><span class="sigdots">${dots(w.sig)}</span> <b>${t(SIGL[w.sig])}</b> — ${esc(w.sigWhy||"")}</div>`:""}
       <div class="taxo ui">
         ${w.movement?(w.mv&&MOVS[w.mv]?`<a class="chip" href="#/m/${w.mv}">${esc(w.movement)} ›</a>`:`<button class="chip" data-f="mov" data-v="${esc(w.movement)}">${esc(w.movement)}</button>`):""}
@@ -857,12 +932,67 @@ function workView(id){
   setSyncChip();
 }
 
-// Read-aloud with the browser's own voices. One utterance per paragraph keeps each under the
-// length some engines silently truncate, and lets the paragraph being read be highlighted.
+// ---- Read-aloud that survives a locked phone and an interruption ----
+// Every sentence is queued up front, so the voice keeps going while the page sleeps. A looping silent
+// <audio> makes the page "media": the phone does not freeze it, and the lock screen gets play/pause.
+// Pause is cancel-and-remember (Android's speechSynthesis.pause() is unreliable), so resuming after a
+// pause, a phone call or a reload starts again at the sentence that was cut off.
+function sentences(text){
+  const raw = String(text||"").match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g) || [], out=[];
+  // don't break after "c." / "St." / initials: glue those pieces to the next one
+  for(const p of raw){ if(out.length && /(?:^|[\s(])(?:c|ca|fl|b|d|St|Ste|Mt|Dr|Mr|Mrs|Fr|no|vol|[A-Z])\.\s*$/.test(out[out.length-1])) out[out.length-1]+=p; else if(p.trim()) out.push(p); }
+  return out;
+}
+const Reader = (()=>{
+  const ss = "speechSynthesis" in window ? speechSynthesis : null, ms = navigator.mediaSession;
+  let job=null, gen=0, el=null, idle=null;
+  function silence(){   // 10 s of 8 kHz 8-bit silence as a WAV, made here so nothing is fetched
+    const n=80000, b=new Uint8Array(44+n), v=new DataView(b.buffer), s=(o,x)=>{ for(let k=0;k<x.length;k++) b[o+k]=x.charCodeAt(k); };
+    s(0,"RIFF"); v.setUint32(4,36+n,true); s(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+    v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); s(36,"data"); v.setUint32(40,n,true); b.fill(128,44);
+    const a=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"}))); a.loop=true;
+    a.addEventListener("pause",()=>{ if(job && job.on) pause(); });   // the system paused us: a call, headphones out, the lock screen
+    return a;
+  }
+  const keep = on => { clearTimeout(idle); try{ if(on){ el=el||silence(); el.play().catch(()=>{}); } else if(el) el.pause(); }catch(e){} };
+  const state = s => { try{ if(ms) ms.playbackState=s; }catch(e){} };
+  function speakFrom(i){
+    if(!job) return;
+    const my=++gen, j=job; ss.cancel();
+    j.i=Math.max(0,Math.min(i,j.parts.length-1)); j.on=true;
+    let voice=null; try{ const nm=localStorage.getItem("lg-voice"); voice=ss.getVoices().find(v=>v.name===nm)||null; }catch(e){}
+    for(let n=j.i;n<j.parts.length;n++){
+      const u=new SpeechSynthesisUtterance(j.parts[n]); if(voice){ u.voice=voice; u.lang=voice.lang; }
+      u.onstart=()=>{ if(my!==gen) return; j.i=n; j.onSay(n); };
+      u.onerror=()=>{ if(my===gen) pause(); };   // cut off by something else: keep the place
+      if(n===j.parts.length-1) u.onend=()=>{ if(my!==gen) return; finish(); j.onEnd(); };
+      ss.speak(u);
+    }
+    keep(true); state("playing"); j.onState(true);
+  }
+  function pause(){ if(!job||!job.on) return; job.on=false; gen++; ss.cancel(); keep(false); state("paused"); job.onState(false); }
+  // the next work usually starts at once (Autoplay), so the silent track lingers rather than letting the phone sleep between
+  function finish(){ gen++; ss.cancel(); job=null; state("none"); clearTimeout(idle); idle=setTimeout(()=>{ if(!job) keep(false); }, 2000); }
+  function play(o){   // o: {id, parts, from, title, artist, art, onSay(i), onState(on), onEnd(), prev(), next()}
+    if(!ss || !o.parts.length) return;
+    job=Object.assign({onSay(){}, onState(){}, onEnd(){}}, o);
+    if(ms) try{
+      ms.metadata=new MediaMetadata({title:o.title||"", artist:o.artist||"", album:"The Long Gallery", artwork:o.art?[{src:new URL(o.art,location.href).href}]:[]});
+      const h={play:()=>job&&speakFrom(job.i), pause, stop:()=>{ const j=job; if(j){ finish(); j.onState(false); } },
+        previoustrack:()=>job&&(job.prev?job.prev():speakFrom(job.i-1)), nexttrack:()=>job&&(job.next?job.next():speakFrom(job.i+1))};
+      for(const k in h) try{ ms.setActionHandler(k,h[k]); }catch(e){}
+    }catch(e){}
+    speakFrom(o.from||0);
+  }
+  return {ok:!!ss, play, pause, resume:()=>job&&speakFrom(job.i), stop:()=>{ if(job) finish(); },
+    get on(){ return !!(job&&job.on); }, get job(){ return job; }};
+})();
+
+// The work page's Listen button: one sentence at a time, the section being read highlighted, and the place
+// kept per device (lg-tts), so a reload or an interruption resumes where it was cut off.
 function initTTS(w, SECS){
   const play=document.getElementById("tplay"); if(!play) return;
-  const stop=document.getElementById("tstop"), vs=document.getElementById("tvoice"), ss=speechSynthesis;
-  ss.cancel();
+  const again=document.getElementById("tstop"), vs=document.getElementById("tvoice"), ss=speechSynthesis;
   const fill=()=>{
     const all=ss.getVoices(); if(!all.length) return;
     const lang=(navigator.language||"en").slice(0,2);
@@ -871,25 +1001,30 @@ function initTTS(w, SECS){
     vs.innerHTML=list.map(v=>`<option value="${esc(v.name)}"${v.name===saved?" selected":""}>${esc(v.name)}</option>`).join("");
   };
   fill(); ss.onvoiceschanged=fill;
-  vs.onchange=()=>{ try{ localStorage.setItem("lg-voice",vs.value); }catch(e){} };
-  const parts=[[null, w.title+". "+artistName(w)+", "+w.year+"."]].concat(w.voice?[["v", w.voice]]:[], SECS.map((s,ix)=>[ix, s[0]+". "+s[1]]));
-  const mark=ix=>document.querySelectorAll(".section").forEach(el=>el.classList.toggle("reading", el.dataset.sec===String(ix)));
-  const reset=()=>{ play.textContent="▶ "+t("Listen"); stop.hidden=true; mark(-1); };
+  vs.onchange=()=>{ try{ localStorage.setItem("lg-voice",vs.value); }catch(e){} if(Reader.on && Reader.job.id===w.id) Reader.resume(); };
+  const P=[[null, w.title+". "+artistName(w)+", "+w.year+"."]];   // [section, sentence]; the section drives the highlight
+  if(w.voice) sentences(w.voice).forEach(s=>P.push(["v",s]));
+  SECS.forEach((s,ix)=>sentences(s[0]+". "+s[1]).forEach(x=>P.push([ix,x])));
+  let pos=0; try{ const sv=JSON.parse(localStorage.getItem("lg-tts")||"null"); if(sv && sv.id===w.id && sv.i>0 && sv.i<P.length) pos=sv.i; }catch(e){}
+  const save=i=>{ pos=i; try{ i ? localStorage.setItem("lg-tts", JSON.stringify({id:w.id, i})) : localStorage.removeItem("lg-tts"); }catch(e){} };
+  const mark=ix=>document.querySelectorAll(".section").forEach(el=>el.classList.toggle("reading", ix!==null && el.dataset.sec===String(ix)));
+  const paint=on=>{ play.textContent = on ? "❚❚ "+t("Pause") : "▶ "+(pos?t("Resume"):t("Listen")); again.hidden=!pos; };
+  const h={
+    onSay:n=>{ save(n); const ix=P[n][0]; mark(ix);
+      const el=ix!==null && document.querySelector(`.section[data-sec="${ix}"]`); if(el) el.scrollIntoView({block:"nearest",behavior:"smooth"}); },
+    onState:paint, onEnd:()=>{ save(0); mark(null); paint(false); }};
+  const mine = Reader.job && Reader.job.id===w.id;
+  if(mine) Object.assign(Reader.job, h); else Reader.stop();   // a re-render (sync, theme) must not cut the voice off
+  paint(Reader.on && mine); if(pos) mark(P[pos][0]);
+  const start = from => Reader.play(Object.assign({id:w.id, parts:P.map(p=>p[1]), from, title:w.title, artist:artistName(w), art:DB.imgs[w.id]}, h));
   play.onclick=()=>{
-    if(ss.speaking && !ss.paused){ ss.pause(); play.textContent="▶ "+t("Resume"); return; }
-    if(ss.paused){ ss.resume(); play.textContent="❚❚ "+t("Pause"); return; }
-    const voice=ss.getVoices().find(v=>v.name===vs.value);
-    parts.forEach(([ix,txt],n)=>{
-      const u=new SpeechSynthesisUtterance(txt); if(voice){ u.voice=voice; u.lang=voice.lang; }
-      u.onstart=()=>{ if(ix!==null){ mark(ix); const el=document.querySelector(`.section[data-sec="${ix}"]`); if(el) el.scrollIntoView({block:"nearest",behavior:"smooth"}); } };
-      if(n===parts.length-1) u.onend=reset;
-      ss.speak(u);
-    });
-    play.textContent="❚❚ "+t("Pause"); stop.hidden=false;
+    if(Reader.on) Reader.pause();
+    else if(Reader.job && Reader.job.id===w.id) Reader.resume();
+    else start(pos);
   };
-  stop.onclick=()=>{ ss.cancel(); reset(); };
+  again.onclick=()=>{ save(0); start(0); };
 }
-addEventListener("hashchange",()=>{ if("speechSynthesis" in window) speechSynthesis.cancel(); });
+addEventListener("hashchange",()=>Reader.stop());
 
 let AF = {sig:"", sort:"sig"};
 function artistsView(){
@@ -1585,7 +1720,7 @@ function treeView(){
     if(L.mov && !best) for(const c of T.mclusters){ const s=toScreen(c), dx=s.x-px, dy=s.y-py; if(dx*dx+dy*dy < Math.pow(Math.max(10,c.r*V.k),2)) { best=c; break; } }
     return best;
   }
-  const tipFor = o => o.w ? [o.w.title, [artistName(o.w), o.w.year, o.mov!=="—"?o.mov:""].filter(Boolean).join(" · ")]
+  const tipFor = o => o.w ? [o.w.title, [artistName(o.w), o.w.year, o.mov!=="—"?o.mov:"", t(STATUS[rec(o.id).s])].filter(Boolean).join(" · ")]
     : o.a ? [o.a.name, [o.a.life, t.n("{n} work here","{n} works here",o.works.length)].filter(Boolean).join(" · ")]
     : [o.name, t.n("Movement · {n} work in this cluster","Movement · {n} works in this cluster",o.n)];
   const hrefFor = o => o.w ? "#/w/"+o.id : o.a ? "#/a/"+o.id : (o.mv ? "#/m/"+o.mv : null);
@@ -1817,11 +1952,9 @@ function startPlay(Q, start){
     if(PS.say!=="title" && w.voice) t.push(w.voice);
     if(PS.say==="about"||PS.say==="all") t.push(w.about);
     if(PS.say==="all") t.push(w.context, w.hidden, w.crit, w.enjoy);
-    const raw = t.filter(Boolean).join(" ").match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g) || [], out=[];
-    // don't break after "c." / "St." / initials: glue those pieces to the next one
-    for(const p of raw){ if(out.length && /(?:^|[\s(])(?:c|ca|fl|b|d|St|Ste|Mt|Dr|Mr|Mrs|Fr|no|vol|[A-Z])\.\s*$/.test(out[out.length-1])) out[out.length-1]+=p; else out.push(p); }
-    return out; };
-  const clear = ()=>{ clearTimeout(timer); clearInterval(flip); timer=flip=null; if(ss) ss.cancel(); };
+    return sentences(t.filter(Boolean).join(" ")); };
+  const clear = ()=>{ clearTimeout(timer); clearInterval(flip); timer=flip=null; Reader.stop(); };
+  const pbtn = ()=>{ $('[data-a="pause"]').textContent=paused?"▶":"❚❚"; };
   function show(){
     clear(); const my=++gen;
     const w=Q[i]; PS.last=w.id; psave();
@@ -1840,14 +1973,12 @@ function startPlay(Q, start){
     if(keys.length>1) flip=setInterval(()=>{ ki=(ki+1)%keys.length; im.src=src(keys[ki]); }, PS.pace==="timed" ? Math.max(4000, PS.secs*1000/keys.length) : 9000);
     sub.hidden=true;
     if(PS.pace==="say" && ss){
-      const voice=ss.getVoices().find(v=>{ try{ return v.name===localStorage.getItem("lg-voice"); }catch(e){ return false; } });
       const parts=say(w); bar.style.transition="none"; bar.style.width="0";
-      parts.forEach((txt,n)=>{
-        const u=new SpeechSynthesisUtterance(txt); if(voice){ u.voice=voice; u.lang=voice.lang; }
-        u.onstart=()=>{ if(my!==gen) return; if(PS.subs){ sub.textContent=txt.trim(); sub.hidden=false; } bar.style.width=((n+1)/parts.length*100)+"%"; };
-        if(n===parts.length-1) u.onend=()=>{ if(my===gen && !paused) done(); };
-        ss.speak(u);
-      });
+      // Reader keeps talking with the phone locked; the lock screen's skip buttons move between works
+      Reader.play({id:"play", parts, title:w.title, artist:artistName(w), art:DB.imgs[w.id], prev:()=>go(-1), next:()=>go(1),
+        onSay:n=>{ if(my!==gen) return; if(PS.subs){ sub.textContent=parts[n].trim(); sub.hidden=false; } bar.style.width=((n+1)/parts.length*100)+"%"; },
+        onState:on=>{ if(my===gen){ paused=!on; pbtn(); } },
+        onEnd:()=>{ if(my===gen) done(); }});
     } else { left=PS.secs*1000; run(); }
   }
   function run(){   // timed mode: (re)start the countdown from `left` ms, bar shows the time remaining
@@ -1862,12 +1993,12 @@ function startPlay(Q, start){
     if(i<Q.length-1){ i++; show(); } else stop();
   }
   function pause(p){
-    if(p===paused) return; paused=p; $('[data-a="pause"]').textContent=p?"▶":"❚❚";
-    if(PS.pace==="say" && ss){ p?ss.pause():ss.resume(); return; }
+    if(p===paused) return; paused=p; pbtn();
+    if(PS.pace==="say" && ss){ p?Reader.pause():Reader.resume(); return; }
     if(p){ clearTimeout(timer); left=Math.max(0,left-(performance.now()-t0)); bar.style.transition="none"; bar.style.width=getComputedStyle(bar).width; }
     else run();
   }
-  const go = d => { const j=i+d; if(j<0||j>=Q.length) return; i=j; paused=false; $('[data-a="pause"]').textContent="❚❚"; show(); };
+  const go = d => { const j=i+d; if(j<0||j>=Q.length) return; i=j; paused=false; pbtn(); show(); };
   function stop(){
     clear(); gen++; if(lock) lock.release().catch(()=>{});
     document.removeEventListener("keydown", key, true); document.removeEventListener("visibilitychange", vis);
@@ -1880,7 +2011,7 @@ function startPlay(Q, start){
     e.preventDefault(); e.stopPropagation();
     if(k===" ") pause(!paused); else if(k==="ArrowLeft") go(-1); else if(k==="ArrowRight") go(1); else if(k==="Escape") stop(); else open();
   };
-  const vis = ()=>{ if(document.hidden) pause(true); else wake(); };
+  const vis = ()=>{ if(!document.hidden) wake(); else if(PS.pace!=="say") pause(true); };   // narration carries on in the pocket
   document.addEventListener("keydown", key, true); document.addEventListener("visibilitychange", vis);
   pl.querySelector(".pctl").onclick=e=>{ const a=e.target.closest("button")?.dataset.a;
     if(a==="prev") go(-1); else if(a==="next") go(1); else if(a==="pause") pause(!paused); else if(a==="open") open(); else if(a==="stop") stop(); };

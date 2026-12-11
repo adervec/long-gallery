@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-11",
+  "items": [
+   "Listen keeps going with your phone locked, and the lock screen has play and pause. If a call or anything else cuts it off, Listen picks up at the sentence where it stopped, even after closing the page. Start over goes back to the top.",
+   "Autoplay’s narration also carries on with the screen off; the lock screen’s skip buttons move between works.",
+   "Every link to a work now shows where you are with it: ○ not seen, ✓ seen, ◆ studied, ♥ appreciated.",
+   "On a phone the sections sit in a tab bar at the bottom, buttons are full finger size, the Works filters fold away behind one button, and a work’s page reads as one scroll: picture, title, the story, then your marks."
+  ]
+ },
+ {
   "date": "2026-11-28",
   "items": [
    "New on the Works page: sort by “Surprise me” to see a random handful of works you have not seen yet. Shuffle again for a fresh set."
