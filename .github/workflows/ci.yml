@@ -51,6 +51,9 @@ jobs:
     steps:
       # a fresh, full checkout (the test job only needed the page itself)
       - uses: actions/checkout@v4
+      # Pages refuses a site over 1 GB (it times out after ten minutes); build_site.js keeps hd/ within budget
+      - name: Site fits in Pages (1 GB)
+        run: s=$(du -sb --exclude=.git --exclude=.github . | cut -f1); echo "site $s bytes"; test "$s" -lt 1000000000
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
