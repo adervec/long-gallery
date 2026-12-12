@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-12",
+  "items": [
+   "Zoom works on phones: tap a picture (or its magnifier) to see it full screen, then pinch, drag or double-tap. The × or a tap beside the picture closes it. The Constellation pinches too, and has + and − buttons.",
+   "Fixed: some works’ sharp copy was another picture (the Nok head showed a map) or no sharper at all; those are gone, and 32 more works now zoom sharp, among them The Swing and the Très Riches Heures. On phones the Constellation no longer runs under the tab bar."
+  ]
+ },
+ {
   "date": "2026-12-11",
   "items": [
    "Listen keeps going with your phone locked, and the lock screen has play and pause. If a call or anything else cuts it off, Listen picks up at the sentence where it stopped, even after closing the page. Start over goes back to the top.",
