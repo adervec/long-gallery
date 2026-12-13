@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-13",
+  "items": [
+   "Back and forward land where you were: the same card in Works, the same row in the Table, the same view of the Constellation, with your search and filters as you left them. A reload, or the phone closing the app in the background, keeps your place too.",
+   "A work opened from a list steps through that list: the bar at the top says “12 of 95 · Works” (or Table, an artist, a movement, History, a Constellation search), and › goes to the next one. One Back returns to the list, at the last work you looked at.",
+   "Read-aloud keeps playing while you browse, in a small player above the tab bar: pause, stop, or tap it to go back to the work. It no longer pulls the page back to the text while you look at the picture. There is a speed setting, and while it reads you can tap a section to jump there.",
+   "History: Works shows what you opened recently, and More › History lists it all.",
+   "Search finds more: accents don’t matter (“durer”), every word can match (“vermeer pearl”), museums count (“prado”), your own notes are searched, and a misspelling gets a suggestion. Filters in use show as chips you can remove, and tapping the tab you are on goes back to the top.",
+   "Faster on a phone: long lists draw as you scroll instead of all at once, so going back to Works or opening Artists no longer freezes.",
+   "On a phone: the Constellation’s first tap picks a star and shows what it is, a second tap opens it; its search counts and steps through the matches. The Table reads as two-line rows with a Sort menu. Rating a work or writing a note marks it Seen, notes save as you type, and Share sends a work’s link.",
+   "Autoplay: Back closes the player instead of leaving the page, and after Open, Back returns to the walk where it was. A sync no longer stops it.",
+   "With a keyboard: the Table’s headers sort and its titles open, the arrow keys move between pictures when the pictures have focus, and History is in the header on a wide screen."
+  ]
+ },
+ {
   "date": "2026-12-12",
   "items": [
    "Zoom works on phones: tap a picture (or its magnifier) to see it full screen, then pinch, drag or double-tap. The × or a tap beside the picture closes it. The Constellation pinches too, and has + and − buttons.",
