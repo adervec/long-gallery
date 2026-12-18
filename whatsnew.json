@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-18",
+  "items": [
+   "Opens much faster. The gallery used to download every work’s full text before showing anything (about 12 MB); now it fetches the catalogue (2 MB) and a work’s texts when you open it. On a phone a first visit takes about a quarter of the time, opening it again is about twice as quick, updates download far less, and it uses much less memory, so the phone closes it in the background less often.",
+   "Still readable offline: once the gallery has been open a little while, it saves the rest of the texts in the background (not on a data saver or a slow connection). A work opened offline before that says so, and fills in when you are back online."
+  ]
+ },
+ {
   "date": "2026-12-13",
   "items": [
    "Back and forward land where you were: the same card in Works, the same row in the Table, the same view of the Constellation, with your search and filters as you left them. A reload, or the phone closing the app in the background, keeps your place too.",
