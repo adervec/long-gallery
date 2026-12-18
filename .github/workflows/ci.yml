@@ -18,11 +18,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      # The pictures are ~2 GB; the smoke test only needs the page itself.
+      # The pictures are ~1 GB; the tests need only the page, its catalogue (db-*.js) and the texts (t/).
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             index.html
+            /db-*.js
+            /t/
             sw.js
             manifest.webmanifest
             .github
