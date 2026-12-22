@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-21",
+  "items": [
+   "Choosing is easier on a phone: every filter, sort, voice and speed opens a sheet of large tiles instead of the phone’s own dropdown, with a search box for long lists such as movements. Short choices, like how to sort the artists, are buttons right on the page.",
+   "Autoplay’s settings are tiles too. You add movements from a searchable list and remove them with a tap, and Play stays in reach while you choose. On a phone the settings used to run off the side of the screen; now they fit.",
+   "The Table and Movements draw as you scroll, so opening or sorting them on a phone is quicker and there is no “Show more” button to press.",
+   "Small text is larger, and small buttons and links are easier to hit.",
+   "A thin bar along the top shows when something is still loading or syncing, and sync waits until Autoplay has finished."
+  ]
+ },
+ {
   "date": "2026-12-18",
   "items": [
    "Opens much faster. The gallery used to download every work’s full text before showing anything (about 12 MB); now it fetches the catalogue (2 MB) and a work’s texts when you open it. On a phone a first visit takes about a quarter of the time, opening it again is about twice as quick, updates download far less, and it uses much less memory, so the phone closes it in the background less often.",
