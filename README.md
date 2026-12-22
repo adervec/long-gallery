@@ -20,9 +20,10 @@ server and open it, for example `npx serve .`.
 npm i --no-save playwright-core
 node .github/smoke.mjs        # the page loads, renders, uses the house font, makes no third-party requests
 node .github/sync-test.mjs    # two devices against a pretend cloud: no edit lost, a cleared work stays cleared
+node .github/big-history-test.mjs   # five years of made-up history at phone speed: every screen opens in under a second
 ```
 
-CI runs both on every push and deploys to GitHub Pages only when they pass.
+CI runs all three on every push and deploys to GitHub Pages only when they pass.
 
 ## How it is built
 

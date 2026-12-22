@@ -95,7 +95,7 @@ nav.main .more{display:none}
   padding:.55rem 1rem;border-radius:99px;font-size:.85rem;box-shadow:0 6px 20px var(--shadow);max-width:calc(100vw - 2rem);overflow-wrap:anywhere}
 @media(max-width:699px){#toast{bottom:calc(4.4rem + env(safe-area-inset-bottom))}body.hasmini #toast{bottom:calc(8.1rem + env(safe-area-inset-bottom))}}
 /* a tap shows at once */
-.card:active,.acard:active,.mcard:active,.xchip:active,.chip:active,nav.main a:active,.mbtn:active,.recent a:active,table.grid tbody tr:active,.wstep:active{opacity:.6}
+.card:active,.acard:active,.mcard:active,.xchip:active,.chip:active,nav.main a:active,.mbtn:active,.recent a:active,.tile:active,table.grid tbody tr:active,.wstep:active{opacity:.6}
 main h1:focus{outline:none}
 .wload{color:var(--mut);font-style:italic;max-width:72ch;margin:1.2rem auto}
 .boot{display:flex;align-items:center;justify-content:center;gap:.7rem;color:var(--mut);margin:30vh 0 0;font-size:.9rem}
@@ -172,6 +172,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .hero{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:.8rem 0 .4rem}
 .hero h1{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:clamp(1.6rem,4vw,2.4rem);margin:0;text-wrap:balance}
 .hero .sub{color:var(--mut);font-style:italic}
+.hero .sub a{display:inline-block;padding:.7rem 0;margin:-.7rem 0}
 .tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.8rem 0;position:sticky;top:3.05rem;z-index:15;background:var(--bg);padding:.45rem 0;border-bottom:1px solid var(--line)}
 .tools input[type=search]{font:inherit;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.85rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35rem .7rem;min-width:9rem;flex:1 1 9rem;max-width:16rem}
 .chip{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:.22rem .7rem;color:var(--mut);background:var(--panel)}
@@ -306,9 +307,9 @@ body.appmode #app{height:100%;display:flex;flex-direction:column}
 .czoom{top:.5rem;inset-inline-end:1.1rem;display:flex;align-items:center;justify-content:center}
 
 /* sync dialog */
-#syncdlg{border:0;padding:1rem;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;color:var(--ink)}
-#syncdlg[open]{display:flex;align-items:center;justify-content:center}
-#syncdlg::backdrop{background:rgba(10,8,6,.55)}
+#syncdlg,#keysdlg{border:0;padding:1rem;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;color:var(--ink)}
+#syncdlg[open],#keysdlg[open]{display:flex;align-items:center;justify-content:center}
+#syncdlg::backdrop,#keysdlg::backdrop{background:rgba(10,8,6,.55)}
 .sd-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;max-width:30rem;width:100%;padding:1.1rem 1.2rem;box-shadow:0 12px 40px var(--shadow);max-height:90vh;overflow:auto}
 .sd-card h3{font-family:Fraunces,Georgia,serif;font-weight:560;margin:0 0 .5rem}
 .sd-p{font-size:.85rem;color:var(--mut);margin:.4rem 0}
@@ -468,6 +469,23 @@ table.grid td.nw{white-space:nowrap;color:var(--mut)}
 .tkey{position:absolute;bottom:.7rem;inset-inline-start:.7rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);line-height:1.7;box-shadow:0 2px 8px var(--shadow);z-index:3;max-width:min(20rem,60vw)}
 .tkey b{color:var(--ink);font-weight:700}
 .tkey i{display:inline-block;width:.6rem;height:.6rem;border-radius:99px;margin-inline-end:.3rem;vertical-align:middle}
+/* the start screen's tiles: a picture or a number, what it opens, and a line about it */
+.tiles{display:grid;gap:.7rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.9rem 0}
+.tile{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);font-family:var(--app-font,Archivo,system-ui,sans-serif);line-height:1.3}
+.tile:hover{text-decoration:none;border-color:var(--acc)}
+.tile>img,.tile>i{display:grid;place-items:center;flex:none;width:100%;height:7rem;object-fit:cover;background:var(--ground);font:560 2.6rem Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.tile>i.n{background:var(--panel2)}
+.tile>span{display:flex;flex-direction:column;gap:.15rem;padding:.55rem .7rem .7rem;min-width:0;flex:1}
+.tile small{font-size:.75rem;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .bar{margin-top:.35rem}
+a.tile[data-s]::after{content:none}
+.tools.start .fsort{display:none}
+@media(max-width:699px){main .tools.start input[type=search]{flex:1 1 0;min-width:0}}
+@media(min-width:700px){.tiles.eras{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles:not(.eras) .tile{flex-direction:row;align-items:center}.tiles:not(.eras) .tile>:is(img,i){width:11rem;height:8rem}}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:.5rem .9rem;margin:.6rem 0 1rem;font-size:.9rem}
+.keys dd{margin:0}
+.keys kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.05rem .45rem;white-space:nowrap}
+#toast .chip{margin-inline-start:.6rem;background:transparent;color:inherit;border-color:currentColor}
 .recent{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem 0 .5rem;margin-bottom:.4rem}
 .recent a{flex:0 0 6.5rem;scroll-snap-align:start;color:var(--ink);font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;line-height:1.25}
 .recent img,.recent i{display:block;width:6.5rem;height:6.5rem;object-fit:cover;border-radius:4px;background:var(--ground);margin-bottom:.3rem}
@@ -537,12 +555,12 @@ document.addEventListener("app-language-ready", ()=>_num.clear());
 const DB = self.LG_DB || JSON.parse(document.getElementById("db").textContent);
 self.LG_DB = undefined; { const el=document.getElementById("db"); if(el) el.remove(); }
 const ERAS = [
-  ["ancient","Antiquity","1000 BCE – 300 CE"],
-  ["medieval","The Medieval World","300 – 1400"],
-  ["ren","Renaissance","1400 – 1600"],
-  ["baroque","Baroque & Rococo","1600 – 1789"],
-  ["c19","The Long Nineteenth Century","1789 – 1900"],
-  ["modern","Modern & After","1900 – today"]
+  ["ancient","Antiquity","1000 BCE – 300 CE","nefertiti"],
+  ["medieval","The Medieval World","300 – 1400","book-of-kells"],
+  ["ren","Renaissance","1400 – 1600","birth-of-venus"],
+  ["baroque","Baroque & Rococo","1600 – 1789","night-watch"],
+  ["c19","The Long Nineteenth Century","1789 – 1900","great-wave"],
+  ["modern","Modern & After","1900 – today","the-kiss"]
 ];
 const MEDIA = {painting:"Painting",sculpture:"Sculpture",printmaking:"Printmaking",ceramics:"Ceramics","mosaic-glass":"Mosaic & Glass","manuscript-textile":"Manuscript & Textile",architecture:"Architecture",photography:"Photography",installation:"Installation"};
 const SIGL = {3:"Landmark",2:"Major work",1:"Notable"};
@@ -801,6 +819,8 @@ function syncDialog(){
       <button class="chip" id="sd-reset">${t("Erase everything")}</button>
       <input type="file" id="sd-file" accept="application/json" hidden>
     </div>
+    <div id="sd-ask" hidden><p class="sd-p"><b>${t("Erase everything you have seen, rated and noted on this device?")}</b> ${t("A copy in Google Drive is not touched; this device is disconnected from it. Export a file first if you are not sure.")}</p>
+      <div class="sd-row"><button class="chip" id="sd-no">${t("Cancel")}</button><button class="chip" id="sd-yes">${t("Erase everything")}</button></div></div>
     <p class="sd-p" id="sd-msg"></p>
     <button class="chip" id="sd-close">${t("Close")}</button>
   </div>`;
@@ -824,10 +844,12 @@ function syncDialog(){
   };
   d.querySelector("#sd-off").onclick=()=>{ driveDisconnect(); setSyncChip(); msg(t("Disconnected — this device only.")); };
   // Only this app's own keys: every app by this maker shares one origin, so never localStorage.clear().
-  d.querySelector("#sd-reset").onclick=()=>{
-    if(!confirm(t("Erase everything you have seen, rated and noted on this device?")+"\n\n"+t("A copy in Google Drive is not touched; this device is disconnected from it. Export a file first if you are not sure."))) return;
+  const ask=on=>{ d.querySelector("#sd-ask").hidden=!on; d.querySelector("#sd-reset").hidden=on; d.querySelector(on?"#sd-no":"#sd-reset").focus(); };
+  d.querySelector("#sd-reset").onclick=()=>ask(true);
+  d.querySelector("#sd-no").onclick=()=>ask(false);
+  d.querySelector("#sd-yes").onclick=()=>{
     driveDisconnect();
-    try{ Object.keys(localStorage).filter(k=>k.startsWith("lg-")).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    try{ for(const st of [localStorage, sessionStorage]) Object.keys(st).filter(k=>k.startsWith("lg-")).forEach(k=>st.removeItem(k)); }catch(e){}
     location.reload();
   };
   d.querySelector("#sd-exp").onclick=()=>{
@@ -1076,15 +1098,16 @@ function openFrom(L, id){
 }
 document.addEventListener("click", e=>{
   const a=e.target.closest && e.target.closest('a[href^="#/w/"]'); if(!a) return;
-  const b=a.closest("[data-list]");
-  openFrom(b && LISTS[b.dataset.list] || null, a.getAttribute("href").slice(4));
+  const b=a.closest("[data-list]"), id=a.getAttribute("href").slice(4);
+  // the Continue tile carries on through the list that work was in, while this visit still has it
+  openFrom(b ? LISTS[b.dataset.list] : a.matches(".tile") ? Object.values(lists()).reverse().find(L=>L.cur===id) : null, id);
 }, true);
 
 // History: the works opened on this device, newest first (lg-recent, kept to 100)
 function recent(){ try{ const a=JSON.parse(localStorage.getItem("lg-recent")||"[]"); return Array.isArray(a) ? a.filter(id=>typeof id==="string" && byId[id]) : []; }catch(e){ return []; } }
 function viewed(id){ try{ localStorage.setItem("lg-recent", JSON.stringify([id].concat(recent().filter(x=>x!==id)).slice(0,100))); }catch(e){} }
-function recentInto(box){
-  const ids=recent().slice(0,12); if(!ids.length){ box.innerHTML=""; return; }
+function recentInto(box){   // from the second on: the last one opened is the Continue tile
+  const ids=recent().slice(1,13); if(!ids.length){ box.innerHTML=""; return; }
   box.innerHTML=`<div class="era-head"><h2>${t("Recently viewed")}</h2><span class="cnt"><a class="chip" href="#/history">${t("History")} ›</a></span></div>
   <div class="recent">${ids.map(id=>{ const w=byId[id]; return `<a href="#/w/${id}">${DB.imgs[id]?`<img src="${DB.imgs[id]}" alt="" loading="lazy">`:`<i></i>`}<span>${esc(w.title)}</span></a>`; }).join("")}</div>`;
   useCtx(box, recent(), {label:t("History"), tab:"history"});
@@ -1096,7 +1119,8 @@ function historyView(){
     :`<p class="empty">${t("Nothing yet: the works you open will be listed here.")}</p>`}`);
   setSyncChip();
   if(ids.length) cards(document.getElementById("hgal"), [{ws:ids.map(id=>byId[id])}], {label:t("History"), tab:"history"});
-  const c=document.getElementById("hclear"); if(c) c.onclick=()=>{ try{ localStorage.removeItem("lg-recent"); }catch(e){} historyView(); };
+  const c=document.getElementById("hclear"); if(c) c.onclick=()=>{ const was=recent(); try{ localStorage.removeItem("lg-recent"); }catch(e){} historyView();
+    toast(t("History cleared"), ()=>{ try{ localStorage.setItem("lg-recent", JSON.stringify([...new Set(recent().concat(was))].slice(0,100))); }catch(e){} rerender(); }); };
 }
 function cardHTML(w, sub){
   return `<a class="card" href="#/w/${w.id}">${img(w)}
@@ -1129,13 +1153,21 @@ function shuffled(list, seed){
   let x = seed>>>0 || 1; const rnd = ()=>((x = (x*1103515245 + 12345)>>>0) / 4294967296);   // ponytail: an LCG is plenty for picking pictures
   const a = list.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a;
 }
+// the unseen ones, pictures first, in one fixed shuffle: marking one seen brings in the next, and the rest stay where they were
+const freshPick = (ws, seed) => [true,false].flatMap(p=>shuffled(ws.filter(w=>!!DB.imgs[w.id]===p), seed||1)).filter(w=>!rec(w.id).s).slice(0, RANDOM_N);
 let fOpen = false;   // phones: the filters fold away behind one button
-// Works: the search box and filters are drawn once; typing or a filter redraws only the results below,
-// so the keyboard stays up and the caret stays put.
-function homeView(){
-  const own=HS("F"); if(own){ F=Object.assign({}, F0, own); saveF(); }   // this history entry's own filters
+// Works is two screens under one search box: the start screen (#/), with what to do next as tiles, and the list
+// (#/works, or #/works/<era>). The search box and filters are drawn once; typing or a filter redraws only what
+// is below, so the keyboard stays up and the caret stays put.
+const atStart = () => !/^#\/works/.test(location.hash);
+function homeView(era){
+  const own=HS("F");
+  if(atStart()) F=Object.assign({}, F0, {seed:(own&&own.seed)||newSeed()});   // nothing narrowed; Back finds the same picks
+  else if(own) F=Object.assign({}, F0, own);   // this history entry's own filters
+  else if(ERAS.some(e=>e[0]===era)) F=Object.assign({}, F0, {era});
+  saveF();
   const sel=(id,name,label,opts,cur,cls="fx")=>`<select class="chip ${cls}" id="${id}" aria-label="${esc(name)}"><option value="">${label}</option>${opts.map(o=>{const [v,tk]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${cur===v?" selected":""}>${esc(tk)}</option>`;}).join("")}</select>`;
-  app.innerHTML = shellHTML("home", `<div class="hero"><h1>The Long Gallery</h1><span class="sub" id="hsub" role="status"></span></div>
+  app.innerHTML = shellHTML("home", `<div class="hero"><h1>${atStart()?"The Long Gallery":t("Works")}</h1><span class="sub" id="hsub" role="status"></span></div>
   <div class="tools ui home${fOpen?" fopen":""}">
     <input type="search" enterkeyhint="search" placeholder="${t("Search works, artists, museums…")}" aria-label="${t("Search")}" value="${esc(F.q)}" id="fq">
     <button class="chip ftog" id="ftog" aria-expanded="${fOpen}"></button>
@@ -1149,8 +1181,8 @@ function homeView(){
     ${sel("fsort",t("Sort"),t("Chronological"),[["sig",t("By significance")],["rating",t("By my rating")],["random",t("Surprise me: unseen, at random")]],F.sort==="chrono"?"":F.sort,"fsort")}
   </div>
   <div class="fchips ui" id="fchips"></div>
-  <div id="hrec"></div>
-  <div id="res"></div>`);
+  <div id="res"></div>
+  <div id="hrec"></div>`);
   const set=(k,v)=>{ F[k]=v; if(k==="sort"&&!v) F.sort="chrono"; if(k==="sort"&&F.sort==="random") F.seed=newSeed(); saveF(); homeResults(); };
   for(const [id,k] of [["fera","era"],["fmed","med"],["fsig","sig"],["fmov","mov"],["freg","reg"],["fth","th"],["fst","st"],["fsort","sort"]])
     document.getElementById(id).onchange=e=>set(k,e.target.value);
@@ -1165,18 +1197,25 @@ function homeView(){
       (document.querySelector("#fchips [data-fk]")||fq).focus({preventScroll:true}); }
     else if(b.hasAttribute("data-clear")){ clearAll(); fq.focus({preventScroll:true}); }
     else if(b.dataset.q!==undefined){ F.q=fq.value=b.dataset.q; saveF(); homeResults(); fq.focus({preventScroll:true}); }
-    else if(b.id==="freshuffle"){ F.seed=newSeed(); saveF(); homeResults(); scrollTo(0,0); }
+    else if(b.id==="freshuffle"){ F.seed=newSeed(); saveF(); homeResults(); if(!atStart()) scrollTo(0,0); const s=document.getElementById("freshuffle"); if(s) s.focus({preventScroll:true}); }
   });
   setSyncChip();
   homeResults();
 }
 function homeResults(){
-  hs({F:Object.assign({}, F)});
   const qw=qwords(F.q), nOn=FKEYS.filter(k=>F[k]).length;
+  let start=atStart();
+  if(start && (F.q.trim() || nOn || F.sort!=="chrono")){   // searched or filtered on the start screen: it becomes the list, and Back brings the tiles back
+    stamp(); route._d=(route._d||0)+1; route._h="#/works"; start=false;
+    try{ history.pushState({d:route._d}, "", "#/works"); }catch(e){}
+    app.querySelector("main h1").textContent=t("Works"); document.title=t("Works")+" · The Long Gallery"; app.querySelector(".hback").hidden=false;
+  }
+  hs({F:Object.assign({}, F)});
+  app.querySelector(".tools").classList.toggle("start", start);
   const matched=chrono.filter(w=>worksMatch(w,qw));
   const seen=Object.values(ST.works).filter(r=>r.s>0&&!r.deleted).length;
   document.getElementById("hsub").textContent = F.q.trim()||nOn ? t("{shown} of {n} works",{shown:num(matched.length),n:num(chrono.length)})
-    : t("{n} works · {seen} seen",{n:num(chrono.length),seen:num(seen)});
+    : start ? "" : t("{n} works · {seen} seen",{n:num(chrono.length),seen:num(seen)});
   const ft=document.getElementById("ftog"); ft.textContent=nOn?t("Filters ({n})",{n:nOn}):t("Filters"); ft.classList.toggle("on",!!nOn);
   // what is narrowing the list, each removable; and the artists or movements the search names
   const q=F.q.trim(), fa=q.length>2 ? DB.artists.filter(a=>qw.every(x=>hit(fold(a.name),x))).sort((a,b)=>(b.sig||0)-(a.sig||0)).slice(0,3) : [];
@@ -1184,8 +1223,9 @@ function homeResults(){
   document.getElementById("fchips").innerHTML = FKEYS.filter(k=>F[k]).map(k=>`<button class="chip on" data-fk="${k}" aria-label="${esc(t("Remove filter: {f}",{f:fLabel(k,F[k])}))}">${esc(fLabel(k,F[k]))} ×</button>`).join("")
     + (nOn+(q?1:0)>1 ? `<button class="chip" data-clear>${t("Clear all")}</button>` : "")
     + fa.map(a=>`<a class="chip" href="#/a/${a.id}">◉ ${esc(a.name)} ›</a>`).join("") + fm.map(m=>`<a class="chip" href="#/m/${m.id}">≋ ${esc(m.name)} ›</a>`).join("");
-  const hrec=document.getElementById("hrec"); if(!q && !nOn) recentInto(hrec); else hrec.innerHTML="";
+  const hrec=document.getElementById("hrec"); if(start) recentInto(hrec); else hrec.innerHTML="";
   const res=document.getElementById("res");
+  if(start) return startTiles(res, seen);
   if(!matched.length){
     if(LIO) LIO.disconnect(); grow=null;
     const s=q?suggest(q):"";
@@ -1198,10 +1238,7 @@ function homeResults(){
     const sorted=matched.slice().sort((a,b)=>(b.sig||0)-(a.sig||0) || a.sortYear-b.sortYear);
     groups=[3,2,1].map(tier=>{ const ws=sorted.filter(w=>(w.sig||0)===tier); return {head:head(t(SIGLS[tier]),dots(tier),num(ws.length)), ws}; });
   } else if(F.sort==="random"){
-    // one fixed shuffle of every match (pictures first), unseen ones taken in that order: marking one seen
-    // brings in the next, and the rest stay where they were
-    const order=shuffled(matched.filter(w=>DB.imgs[w.id]), F.seed||1).concat(shuffled(matched.filter(w=>!DB.imgs[w.id]), F.seed||1));
-    const pick=order.filter(w=>!rec(w.id).s).slice(0, RANDOM_N);
+    const pick=freshPick(matched, F.seed);
     if(!pick.length){ res.innerHTML=`<p class="empty">${t("You have seen everything that matches.")}</p>`; return; }
     groups=[{head:head(t.n("{n} unseen work, picked at random","{n} unseen works, picked at random",pick.length),"",`<button class="chip" id="freshuffle">${t("Shuffle again")}</button>`), ws:pick}];
   } else if(F.sort==="rating"){
@@ -1217,6 +1254,24 @@ function homeResults(){
     });
   }
   cards(res, groups, {label:t("Works"), tab:"home"});
+}
+
+function startTiles(box, seen){
+  const pic=id=>DB.imgs[id]?`<img src="${DB.imgs[id]}" alt="" loading="lazy">`:"<i></i>";
+  const tile=(href,top,label,line,more="")=>`<a class="tile" href="${href}">${top}<span><b>${label}</b><small>${line}</small>${more}</span></a>`;
+  const seenOf=(n,all)=>t("{seen}/{total} seen",{seen:num(n),total:num(all)});
+  const last=byId[recent()[0]], w=last||chrono.find(w=>DB.imgs[w.id]), liked=chrono.filter(w=>rec(w.id).s>2).length, pct=n=>n/chrono.length*100;
+  const pick=freshPick(chrono, F.seed);
+  document.getElementById("hsub").innerHTML=`<a href="#/works">${t.n("{n} work","{n} works",chrono.length)} ›</a>`;
+  box.innerHTML=`<div class="tiles">
+    ${tile("#/w/"+w.id, pic(w.id), last?t("Continue"):t("Start at the beginning"), esc(w.title))}
+    ${tile("#/progress", `<i class="n">${num(seen)}</i>`, t("Progress"), `${seenOf(seen,chrono.length)} · ♥ ${num(liked)}`, `<span class="bar"><i class="deep" style="width:${pct(liked)}%"></i><i style="width:${pct(seen-liked)}%;opacity:.55"></i></span>`)}
+  </div>
+  ${pick.length?`<div class="era-head"><h2>${t("Something new")}</h2><span class="cnt"><button class="chip" id="freshuffle">${t("Shuffle")}</button></span></div><div id="fresh"></div>`:""}
+  <div class="era-head"><h2>${t("By era")}</h2><span class="cnt"><a class="chip" href="#/works">${t("All works")} ›</a></span></div>
+  <div class="tiles eras">${ERAS.map(([id,label,,p])=>{ const ws=ERA_WORKS[id]||[]; return tile("#/works/"+id, pic(p), t(label), seenOf(ws.filter(w=>rec(w.id).s>0).length, ws.length)); }).join("")}</div>`;
+  // four on show; opened from here, ‹ › walk on through the rest of the picks
+  if(pick.length){ const nb=document.getElementById("fresh"); cards(nb, [{ws:pick.slice(0,4)}]); useCtx(nb, pick.map(w=>w.id), {label:t("Something new"), tab:"home"}); }
 }
 
 function xgroupHTML(label, ids){
@@ -1322,7 +1377,7 @@ function workView(id){
   // a region or theme chip opens Works filtered to it, as a new history entry: Back brings the old list back
   document.querySelectorAll(".taxo button.chip").forEach(b=>b.onclick=()=>{
     F=Object.assign({}, F0); F[b.dataset.f]=b.dataset.v; saveF();
-    location.hash="#/";
+    location.hash="#/works";
   });
   // ‹ › and earlier/later step through the list in place of this entry
   for(const el of document.querySelectorAll(".wstep,.pn a[data-to]")) el.onclick=e=>{ e.preventDefault(); stepTo(el.dataset.to); };
@@ -1409,10 +1464,11 @@ async function share(w){
   if(navigator.share){ try{ await navigator.share({title:w.title, text:w.title+" — "+artistName(w)+", "+w.year, url}); }catch(e){} return; }
   try{ await navigator.clipboard.writeText(url); toast(t("Link copied")); }catch(e){ toast(url); }
 }
-function toast(msg){
+function toast(msg, undo){
   let el=document.getElementById("toast");
   if(!el){ el=document.createElement("div"); el.id="toast"; el.className="ui"; el.setAttribute("role","status"); document.body.appendChild(el); }
-  el.textContent=msg; el.hidden=false; clearTimeout(el._t); el._t=setTimeout(()=>{ el.hidden=true; },2600);
+  el.textContent=msg; el.hidden=false; clearTimeout(el._t); el._t=setTimeout(()=>{ el.hidden=true; }, undo?8000:2600);
+  if(undo){ const b=document.createElement("button"); b.className="chip"; b.textContent=t("Undo"); b.onclick=()=>{ el.hidden=true; undo(); }; el.append(b); }
 }
 
 // ---- Picture viewer ----
@@ -2537,8 +2593,8 @@ function treeView(){
   if(own && own.hi>=0 && own.hi<hitList.length){ hi=own.hi; tfn.textContent=`${num(hi+1)} / ${num(hitList.length)}`; }
   if(own && own.sel){ const o=T.pos.get(own.sel); if(o) select(o); }
   const onR=()=>resize(); window.addEventListener("resize",onR); treeResize=onR;
-  const onK=e=>{ if(e.key==="Escape" && sel) unselect(); }; document.addEventListener("keydown",onK);   // Escape lets go of a star
-  viewTeardown = ()=>{ window.removeEventListener("resize",onR); document.removeEventListener("keydown",onK); clearTimeout(tvT); };
+  const onK=e=>{ if(e.key==="Escape" && sel){ unselect(); e.preventDefault(); } }; document.addEventListener("keydown",onK,true);   // Escape lets go of a star first
+  viewTeardown = ()=>{ window.removeEventListener("resize",onR); document.removeEventListener("keydown",onK,true); clearTimeout(tvT); };
 }
 
 /* ============ searchable tables ============ */
@@ -2888,6 +2944,10 @@ function swap(h){ route._replace=true; location.replace(h); }
 
 function route(){
   const h=location.hash||"#/", moved=h!==route._h; route._h=h;
+  // the home-screen shortcuts: the last work opened, and an unseen one at random (‹ › walk on through more)
+  if(h==="#/continue") return swap(recent().length ? "#/w/"+recent()[0] : "#/");
+  if(h==="#/new"){ const ids=freshPick(chrono, newSeed()).map(w=>w.id); if(!ids.length) return swap("#/");
+    openFrom({ids, label:t("Something new"), tab:"home", hash:"#/", box:""}, ids[0]); return swap("#/w/"+ids[0]); }
   if(_rq) _rq();
   if(lbClose) lbClose();
   if(noteFlush){ noteFlush(); noteFlush=null; }
@@ -2913,6 +2973,7 @@ function route(){
   else if(h==="#/table") tableView();
   else if(h==="#/about") aboutView();
   else if(h==="#/history") historyView();
+  else if((m=h.match(/^#\/works(?:\/(\w+))?$/))) homeView(m[1]);
   else homeView();
   mini();
   // the tab title names the screen (the history list, the app switcher and shared links can tell them apart)
@@ -2943,13 +3004,29 @@ addEventListener("popstate",()=>{
   if(pl && !HS("play")){ if(viewTeardown){ const td=viewTeardown; viewTeardown=null; td(); } }   // closes the player, shows the settings
   else if(!pl && HS("play") && location.hash==="#/play") route();
 });
+// The same keys in every app (house standard 43); the player and the picture viewer have their own.
 document.addEventListener("keydown", e=>{
-  if(!/^#\/w\//.test(location.hash) || lbClose || e.altKey || e.ctrlKey || e.metaKey || /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) return;
-  // not from inside a dialog, the pictures (their own arrows) or the map (it pans)
-  if(document.querySelector("dialog[open]") || (e.target.closest && e.target.closest("#pimg,.leaflet-container,#player"))) return;
-  if(e.key==="ArrowLeft") stepTo(document.dir==="rtl"?workStep.next:workStep.prev);
-  if(e.key==="ArrowRight") stepTo(document.dir==="rtl"?workStep.prev:workStep.next);
+  const k=e.key, el=e.target.closest ? e.target : document.body, mp=document.getElementById("morepop");
+  // not while typing, nor from inside a dialog, the pictures (their own arrows), the map (it pans) or the open More menu
+  if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || el.closest("input,textarea,select,#pimg,.leaflet-container")
+    || document.querySelector("dialog[open],#player") || (POP && mp && mp.matches(":popover-open"))) return;
+  if(k==="ArrowLeft" || k==="ArrowRight"){ if(/^#\/w\//.test(location.hash)) stepTo((k==="ArrowRight")===(document.dir!=="rtl") ? workStep.next : workStep.prev); return; }
+  if(k===" "){   // read aloud or pause: this work, or the one in the mini player
+    const b=document.querySelector("#tplay:not([disabled]),#mini:not([hidden]) .mpp"); if(!b || el.closest("a,button,summary")) return; b.click(); }
+  else if(k==="Escape" && HS("d")) history.back();
+  else if(k==="/"){ const go=()=>{ const q=document.querySelector("main input[type=search]"); if(q) q.focus(); return q; };
+    if(!go()){ addEventListener("hashchange", go, {once:true}); location.hash="#/"; } }
+  else if(e.key==="?") keysDialog();
+  else return;
+  e.preventDefault();
 });
+function keysDialog(){
+  const d=document.createElement("dialog"); d.id="keysdlg"; d.className="ui"; d.setAttribute("aria-labelledby","kd-title");
+  d.innerHTML=`<div class="sd-card"><h3 id="kd-title">${t("Keyboard")}</h3><dl class="keys">${[["/",t("Search")],[t("Space"),t("Start or pause reading aloud")],["← →",t("Previous or next work")],
+    ["+ −",t("Zoom the picture")],["Esc",t("Go back, or close")],["?",t("This list")]].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join("")}</dl><button class="chip">${t("Close")}</button></div>`;
+  d.onclick=e=>{ if(e.target===d || e.target.closest("button")) d.close(); }; d.addEventListener("close",()=>d.remove());
+  document.body.appendChild(d); d.showModal();
+}
 route(); paintBar();
 try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintBar); }catch(e){}
 if(window.appFont && appFont.machineTranslated()) document.addEventListener("app-language-ready", ()=>{ if(!document.getElementById("player")) rerender(); });
