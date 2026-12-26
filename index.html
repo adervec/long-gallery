@@ -1382,7 +1382,7 @@ function workView(id){
   const keys = DB.imgs[w.id] ? [w.id].concat((DB.more&&DB.more[w.id])||[]) : [];
   const open = k => { try{ return localStorage.getItem(k)!=="0"; }catch(e){ return true; } };
   const imgOpen=open("lg-open-img"), trkOpen=open("lg-open-trk");
-  const P=w.places||[]; let mapOpen=false, worldOn=false, nearOpen=innerWidth>=1200; try{ mapOpen=localStorage.getItem("lg-open-map")==="1"; worldOn=localStorage.getItem("lg-map-world")==="1"; const n=localStorage.getItem("lg-open-near"); if(n) nearOpen=n==="1"; }catch(e){}
+  const P=w.places||[]; let mapOpen=innerWidth>=1200, worldOn=false, nearOpen=mapOpen; try{ const m=localStorage.getItem("lg-open-map"); if(m) mapOpen=m==="1"; worldOn=localStorage.getItem("lg-map-world")==="1"; const n=localStorage.getItem("lg-open-near"); if(n) nearOpen=n==="1"; }catch(e){}
   const summary = () => `${t(STATUS[rec(id).s])}${rec(id).r?" · "+"★".repeat(rec(id).r):""}`;
   const slides = keys.length ? keys.map((k,ix)=>`<figure class="slide" data-k="${k}"><img src="${DB.imgs[k]}" data-hd="${(DB.hd&&DB.hd[k])||DB.imgs[k]}" alt="${esc(w.title)}${ix?" — "+t("view {n}",{n:ix+1}):""}" loading="${ix?"lazy":"eager"}"></figure>`).join("")
     : `<div class="noimg"><p class="lbl">${t("No free reproduction available — see it at {place}",{place:esc(w.location||t("its museum"))})}</p>
@@ -2885,12 +2885,17 @@ function tableView(){
 // ---- Autoplay: a hands-free walk through a chosen set of works ----
 // Settings live per device (lg-play); the walk is a queue built from them. Timed mode advances on a timer,
 // narrated mode reads with the browser voice and advances when the last sentence ends.
-const PLAY0 = {st:["unseen","seen"], era:[], med:[], reg:[], mov:[], th:[], sig:[], useF:false, order:"chrono",
-  layout:"split", show:["text","map","near"], fit:"whole", sharp:false, pace:"timed", secs:20, say:["voice"], subs:true, extra:true, mark:false, last:"", cps:0};
+const PLAY0 = {v:2, st:["unseen"], era:[], med:[], reg:[], mov:[], th:[], sig:["2","3"], useF:false, order:"random",
+  layout:"split", show:["text","map","world","near"], fit:"pan", sharp:false, pace:"timed", secs:30, say:["voice"], subs:true, extra:true, mark:true, last:"", cps:0};
+// the defaults until 2026-12-26. A copy saved before then (no v) holds every setting, so one still at its old default
+// counts as untouched and takes the new one; anything else was a choice, and stays.
+const PLAY1 = {st:["unseen","seen"], sig:[], order:"chrono", show:["text","map","near"], fit:"whole", secs:20, mark:false};
 let PS = (()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem("lg-play")||"{}")||{}; }catch(e){}
   // before 2026-12-25 significance and what is read aloud were single choices
   if(typeof o.sig==="string") o.sig=o.sig==="3"?["3"]:o.sig==="2"?["2","3"]:[];
   if(typeof o.say==="string") o.say=({title:[],about:["voice","about"],all:["voice","about","context","hidden","crit","enjoy"]})[o.say]||["voice"];
+  if(!o.v){ const cleared=Array.isArray(o.st) && !o.st.length;   // "Clear choices" was a choice of every significance
+    for(const k in PLAY1) if(JSON.stringify(o[k])===JSON.stringify(PLAY1[k]) && !(k==="sig" && cleared)) delete o[k]; }
   const r=Object.assign({}, PLAY0, o); for(const k in PLAY0) if(Array.isArray(PLAY0[k]) && !Array.isArray(r[k])) r[k]=PLAY0[k];
   return r; })();
 const psave = ()=>{ try{ localStorage.setItem("lg-play", JSON.stringify(PS)); }catch(e){} };
@@ -2998,7 +3003,9 @@ function playView(){
   $("pclear").onclick=()=>{ Object.assign(PS,{st:[],era:[],med:[],reg:[],mov:[],th:[],sig:[],useF:false}); psave(); playView(); $("pclear").focus({preventScroll:true}); };
   $("pstart").onclick=()=>startPlay(playQueue(), 0);
   const r=$("presume"); if(r) r.onclick=()=>{
-    const q=sq && sq.ids.includes(PS.last) ? sq.ws : playQueue(); startPlay(q, Math.max(0,q.findIndex(w=>w.id===PS.last))); };
+    const kept=sq && sq.ids.includes(PS.last), q=kept ? sq.ws : playQueue();
+    if(!kept && PS.order==="random") q.sort((a,b)=>(b.id===PS.last)-(a.id===PS.last));   // a fresh shuffle starts from it, so none are skipped
+    startPlay(q, Math.max(0,q.findIndex(w=>w.id===PS.last))); };
   paint();
   // this history entry is the player itself (Back from a work opened from it): open it again, paused, where it was
   if(HS("play") && sq && !document.getElementById("player")) startPlay(sq.ws, sq.i, true);
