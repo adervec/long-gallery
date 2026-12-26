@@ -1,9 +1,9 @@
-const C='lg-my3we2g6';
+const C='lg-my3wmcpo';
 // cache:'reload' matters: Pages serves this HTML with max-age=600, so a plain addAll
 // happily precaches the copy the browser already had and a deploy takes ten minutes
 // to show up -- or never, since the fetch handler below is cache-first.
 // the page, and the catalogue it needs (kept with the texts, so a code-only deploy does not fetch it again)
-const DB='db-733bfe9528.js';
+const DB='db-2f44ab6a7d.js';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll([new Request('./',{cache:'reload'})]))
   .then(()=>caches.open('lg-text')).then(c=>c.match(DB).then(hit=>hit||c.add(DB))).then(()=>self.skipWaiting()))});
 // Every app on adervec.github.io shares one Cache Storage: delete only this app's own old copies (lg-),

@@ -339,6 +339,17 @@ body.appmode #app{height:100%;display:flex;flex-direction:column}
 .mtext .voice{margin-bottom:.8rem}
 .taxo a.chip small{color:var(--mut)}
 @media(max-width:899px){#wmap{height:11rem!important}}
+/* glossary */
+.gbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.2rem 0 1rem}
+.glist{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr))}
+.gterm{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:.8rem .9rem;content-visibility:auto;contain-intrinsic-size:auto 14rem}
+.gterm h2{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:1.2rem;margin:0}.gterm p{margin:.4rem 0}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.gk{font-size:.78rem;color:var(--mut)}
+.gread{width:44px;height:44px;flex:none;border-radius:99px;border:1px solid var(--line);color:var(--line);font-size:1.1rem}
+.gterm.read .gread{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.gterm.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.gw{display:flex;gap:.4rem;flex-wrap:wrap}.gw a{display:block}.gw a::after{content:none!important}.gw img{display:block;width:48px;height:48px;object-fit:cover;border-radius:6px}
 /* autoplay */
 .play-set{display:grid;gap:1rem;align-items:start}
 .pcol{display:flex;flex-direction:column;gap:.6rem;min-width:0}
@@ -577,7 +588,7 @@ body.hasmini{padding-bottom:calc(3.7rem + env(safe-area-inset-bottom))}
 #ttip .ts{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);margin-top:.15rem}
 </style>
 <div id="app"><header class="top"><span class="brand">The Long Gallery</span></header><p class="boot ui"><i></i>Opening the gallery…</p></div>
-<script src="db-733bfe9528.js"></script>
+<script src="db-2f44ab6a7d.js"></script>
 <script id="st" type="application/json">{"v":1,"updated":0,"works":{}}</script>
 <script>
 "use strict";
@@ -715,7 +726,10 @@ function cleanRec(r){
 function cleanState(st){
   const works = {}, w = st && typeof st.works==="object" && !Array.isArray(st.works) ? st.works : {};
   for(const id of Object.keys(w)) if(byId[id]) works[id] = cleanRec(w[id]);
-  return {v:2, updated:+(st&&st.updated)||0, works};
+  // glossary terms read: {u: when it last changed, deleted: marked unread again}
+  const terms = {}, g = st && st.terms && typeof st.terms==="object" && !Array.isArray(st.terms) ? st.terms : {};
+  for(const id of Object.keys(g).slice(0,2000)) if(/^[a-z0-9-]{1,60}$/.test(id) && g[id] && typeof g[id]==="object") terms[id] = Object.assign({u:+g[id].u>0?+g[id].u:0}, g[id].deleted?{deleted:true}:{});
+  return {v:2, updated:+(st&&st.updated)||0, works, terms};
 }
 let ST = cleanState(JSON.parse(document.getElementById("st").textContent));
 try{ const loc = JSON.parse(localStorage.getItem("lg-state")||"null");
@@ -729,6 +743,12 @@ function setRec(id, patch){
   ST.updated = Date.now();
   try{ localStorage.setItem("lg-state", JSON.stringify(ST)); }catch(e){}
   if(!r.deleted) portalActivity(id);
+  queueSync();
+}
+const termRead = id => { const r=ST.terms[id]; return !!r && !r.deleted; };
+function setTerms(ids, on){
+  for(const id of ids) if(termRead(id)!==on) ST.terms[id] = on ? {u:Date.now()} : {u:Date.now(), deleted:true};
+  ST.updated = Date.now(); try{ localStorage.setItem("lg-state", JSON.stringify(ST)); }catch(e){}
   queueSync();
 }
 const markedCount = () => Object.values(ST.works).filter(r=>!r.deleted).length;
@@ -753,13 +773,13 @@ const account = () => (window.appFont && appFont.getAccount && appFont.getAccoun
 // Two copies of the state, combined: for each work the latest change wins (appFont.cloud.mergeRecords).
 // Records from before stamps existed count as old. Tombstones go after TOMBSTONE_DAYS.
 function mergeState(local, remote){
-  const asList = st => Object.entries(cleanState(st).works).map(([id,r])=>Object.assign({}, r, {id, updatedAt:r.u}));
-  const cut = Date.now() - TOMBSTONE_DAYS*864e5, works = {};
-  for(const r of CLOUD.mergeRecords(asList(local), asList(remote))){
+  const a = cleanState(local), b = cleanState(remote), cut = Date.now() - TOMBSTONE_DAYS*864e5;
+  const asList = o => Object.entries(o).map(([id,r])=>Object.assign({}, r, {id, updatedAt:r.u}));
+  const both = k => { const out = {}; for(const r of CLOUD.mergeRecords(asList(a[k]), asList(b[k]))){
     if(r.deleted && r.updatedAt < cut) continue;
-    const {id, updatedAt, ...x} = r; works[id] = x;
-  }
-  return {v:2, updated:Math.max(+(local&&local.updated)||0, +(remote&&remote.updated)||0), works};
+    const {id, updatedAt, ...x} = r; out[id] = x; } return out; };
+  const works = both("works"), terms = both("terms");
+  return {v:2, updated:Math.max(+(local&&local.updated)||0, +(remote&&remote.updated)||0), works, terms};
 }
 async function driveSync(opts){
   if(!CLOUD) throw new Error(t("Drive sync only runs on the published site."));
@@ -1007,10 +1027,10 @@ function shellHTML(view, inner){
     <a class="brand" href="#/">The Long Gallery</a>
     <nav class="main ui" aria-label="${t("Sections")}">
       ${nl("#/","home","▦",t("Works"))}${nl("#/artists","artists","◉",t("Artists"))}${nl("#/tree","tree","✷",t("Constellation"))}
-      ${nl("#/table","table","☰",t("Table"),"xtra")}${nl("#/movements","movements","≋",t("Movements"),"xtra")}${nl("#/history","history","↺",t("History"),"xtra")}
+      ${nl("#/table","table","☰",t("Table"),"xtra")}${nl("#/movements","movements","≋",t("Movements"),"xtra")}${nl("#/history","history","↺",t("History"),"xtra")}${nl("#/glossary","glossary","❡",t("Glossary"),"xtra")}
       ${nl("#/play","play","▶",t("Autoplay"))}${nl("#/progress","progress","◔",t("Progress"))}
-      <div class="more"><button type="button" class="mbtn${["movements","table","history","about"].includes(src)?" on":""}" popovertarget="morepop" aria-haspopup="true"><i aria-hidden="true">⋯</i><span>${t("More")}</span></button>
-        <div id="morepop" popover>${nl("#/movements","movements","≋",t("Movements"))}${nl("#/table","table","☰",t("Table"))}${nl("#/history","history","↺",t("History"))}${nl("#/about","about","ⓘ",t("About & credits"))}</div></div>
+      <div class="more"><button type="button" class="mbtn${["movements","table","history","glossary","about"].includes(src)?" on":""}" popovertarget="morepop" aria-haspopup="true"><i aria-hidden="true">⋯</i><span>${t("More")}</span></button>
+        <div id="morepop" popover>${nl("#/movements","movements","≋",t("Movements"))}${nl("#/table","table","☰",t("Table"))}${nl("#/history","history","↺",t("History"))}${nl("#/glossary","glossary","❡",t("Glossary"))}${nl("#/about","about","ⓘ",t("About & credits"))}</div></div>
     </nav>
     <span class="acct"><button id="sync" type="button"></button><app-account></app-account></span>
   </header><main class="fade${view==="work"?" wmain":""}">${inner}</main>
@@ -1775,7 +1795,7 @@ function mini(){
   let b=document.getElementById("mini"); const j=Reader.job;
   // on every other page; on the work itself only once its own Listen button is out of sight
   const own = j && location.hash==="#/w/"+j.id, tp=document.getElementById("tplay");
-  const show = j && j.id!=="play" && byId[j.id] && !(own && tp && _tvis);
+  const show = j && j.id!=="play" && (byId[j.id] || j.id==="gloss") && !(own && tp && _tvis);
   const was=document.body.classList.contains("hasmini");
   document.body.classList.toggle("hasmini",!!show); if(was!==!!show && treeResize) setTimeout(treeResize);   // the Constellation refits
   if(!show){ if(b) b.hidden=true; return; }
@@ -1785,18 +1805,92 @@ function mini(){
     b.querySelector(".mpp").onclick=()=>Reader.on?Reader.pause():Reader.resume();
     b.querySelector(".mx").onclick=()=>Reader.stop();
     // on the work being read, the title takes you back to the text being read instead
-    b.querySelector(".mgo").onclick=e=>{ const j=Reader.job; if(!j || location.hash!=="#/w/"+j.id) return; e.preventDefault();
+    b.querySelector(".mgo").onclick=e=>{ const j=Reader.job; if(j && j.id==="gloss" && location.hash==="#/glossary"){ e.preventDefault(); _userT=0; const c=document.querySelector(".gterm.now"); if(c) c.scrollIntoView({block:"center"}); return; }
+      if(!j || location.hash!=="#/w/"+j.id) return; e.preventDefault();
       const el=document.querySelector(".section.reading")||document.getElementById("tplay"); if(el){ _userT=0; el.scrollIntoView({block:"center"}); } };
     document.body.appendChild(b);
   }
-  const w=byId[j.id];
+  const w=byId[j.id], src=w ? DB.imgs[w.id]||"" : "";
   b.setAttribute("aria-label",t("Read aloud"));
-  b.querySelector(".mgo").href="#/w/"+w.id;
-  const im=b.querySelector("img"); if(im.getAttribute("src")!==(DB.imgs[w.id]||"")) im.src=DB.imgs[w.id]||""; im.hidden=!DB.imgs[w.id];
-  b.querySelector("b").textContent=w.title; b.querySelector("small").textContent=artistName(w);
+  b.querySelector(".mgo").href=w ? "#/w/"+w.id : "#/glossary";
+  const im=b.querySelector("img"); if(im.getAttribute("src")!==src) im.src=src; im.hidden=!src;
+  b.querySelector("b").textContent=w ? w.title : j.now||t("Glossary"); b.querySelector("small").textContent=w ? artistName(w) : t("Glossary")+(j.where?" · "+j.where:"");
   const pp=b.querySelector(".mpp"); pp.textContent=Reader.on?"❚❚":"▶"; pp.setAttribute("aria-label",Reader.on?t("Pause"):t("Resume"));
   b.querySelector(".mbar").style.width=(100*(j.i+1)/j.parts.length)+"%";
   b.hidden=false;
+}
+
+// ---- The glossary: terms to read, or to listen to one after another ----
+// Listen plays exactly the terms on screen (all, unread, read, a kind, a search), and each is marked read once it has been heard.
+// The terms come in a file of their own (t/glossary-*.json); the queue and its place are kept (lg-gloss), so it resumes.
+// i18n-keys: Techniques | Materials | Forms and formats | Buildings | Prints and photographs | Subjects | Ideas and history
+const GCAT = {technique:"Techniques",material:"Materials",form:"Forms and formats",building:"Buildings",print:"Prints and photographs",subject:"Subjects",idea:"Ideas and history"};
+let GLOSS = DB.gloss || null, GF = {q:"", cat:"", read:"all", shuf:false};
+const glossary = () => GLOSS ? Promise.resolve(GLOSS) : fetch(`t/glossary-${DB.gl}.json`).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).then(a=>{ if(!Array.isArray(a)) throw new Error("HTTP 4"); return GLOSS=a; });
+const loadG = () => { try{ const q=JSON.parse(localStorage.getItem("lg-gloss")||"null"); if(!q || !Array.isArray(q.ids) || !GLOSS) return null;
+  const ids=q.ids.filter(id=>GLOSS.some(g=>g.i===id)), i=ids.indexOf(q.ids[q.i|0]); return i>=0 ? {ids, i} : null; }catch(e){ return null; } };
+function playTerms(ids, from){
+  const terms=ids.map(id=>GLOSS.find(g=>g.i===id)), parts=[], own=[], starts=[]; let cur=-1;
+  terms.forEach((g,n)=>{ starts.push(parts.length); for(const s of [g.n+".", ...sentences(g.d)]){ parts.push(s); own.push(n); } });
+  const keep=n=>{ try{ n<0 ? localStorage.removeItem("lg-gloss") : localStorage.setItem("lg-gloss", JSON.stringify({ids, i:n})); }catch(e){} };
+  const jump=n=>Reader.play(Object.assign({}, job, {from:starts[Math.max(0, Math.min(terms.length-1, n))]}));
+  const job={id:"gloss", parts, title:t("Glossary"), artist:"The Long Gallery", prev:()=>jump(cur-1), next:()=>jump(cur+1),
+    onSay:k=>{ const n=own[k]; if(n===cur) return; if(n===cur+1 && cur>=0) heard(cur); cur=n; keep(n);
+      if(Reader.job){ Reader.job.now=terms[n].n; Reader.job.where=t("{i} of {n}",{i:num(n+1),n:num(terms.length)}); } glossNow(); },
+    onState:glossNow, onEnd:()=>{ heard(cur); keep(-1); glossNow(); }};
+  const heard=n=>{ if(!termRead(terms[n].i)){ setTerms([terms[n].i], true); glossMark(terms[n].i); } };
+  Reader.play(Object.assign({}, job, {from:starts[from||0]}));
+}
+// the page follows the voice while it is open: the term being read, and the marks as they are made
+const glossMark = id => { const el=document.getElementById("gt-"+id); if(!el) return; const on=termRead(id), b=el.querySelector(".gread"); el.classList.toggle("read",on); b.setAttribute("aria-pressed",on); glossCount(); };
+const glossCount = () => { const el=document.getElementById("gcount"); if(el) el.textContent=t("{n} of {total} read",{n:num(GLOSS.filter(g=>termRead(g.i)).length),total:num(GLOSS.length)}); };
+function glossNow(){
+  const j=Reader.job && Reader.job.id==="gloss" ? Reader.job : null, b=document.getElementById("glisten"); if(!b) return;
+  const was=document.querySelector(".gterm.now"), g=j && j.now && GLOSS.find(x=>x.n===j.now), el=g && document.getElementById("gt-"+g.i);
+  if(was && was!==el) was.classList.remove("now");
+  if(el && el!==was){ el.classList.add("now"); if(Reader.on && Date.now()-_userT>5000) el.scrollIntoView({block:"center", behavior:smooth()}); }
+  if(b._paint) b._paint();
+}
+function glossaryView(){
+  if(!GLOSS){
+    app.innerHTML=shellHTML("glossary", `<div class="hero"><h1>${t("Glossary")}</h1></div><p class="wload ui">${t("Loading…")}</p>`); setSyncChip();
+    busy(glossary()).then(()=>{ if(location.hash==="#/glossary") route(); }, e=>{ const el=document.querySelector(".wload"); if(el && location.hash==="#/glossary") el.textContent=noText(e); });
+    return; }
+  const own=HS("GF"); if(own) GF=Object.assign({q:"", cat:"", read:"all", shuf:false}, own);
+  app.innerHTML=shellHTML("glossary", `<div class="hero"><h1>${t("Glossary")}</h1><span class="sub" id="gcount" role="status"></span></div>
+  <div class="tools ui"><input type="search" id="gq" enterkeyhint="search" placeholder="${t("Search the terms…")}" aria-label="${t("Search")}" value="${esc(GF.q)}">
+    <select class="chip" id="gcat" aria-label="${t("Kind")}"><option value="">${t("Every kind")}</option>${Object.entries(GCAT).map(([k,v])=>`<option value="${k}"${GF.cat===k?" selected":""}>${tt(v)}</option>`).join("")}</select>
+    ${segs("gshow",t("Show"),[["all",t("All")],["unread",t("Unread")],["read",t("Read")]])}</div>
+  <div class="gbar ui">${Reader.ok?`<button class="chip on" id="glisten"></button><button class="chip" id="gresume" hidden></button>
+    ${segs("gord",t("Order"),[["",t("In order")],["1",t("Shuffle")]])}`:""}<button class="chip" id="gall"></button></div>
+  <div class="glist" id="glist"></div>`);
+  setSyncChip(); glossCount();
+  const $=id=>document.getElementById(id), box=$("glist"); let shown=[];
+  const entry=g=>`<article class="gterm${termRead(g.i)?" read":""}" id="gt-${g.i}"><div class="gh"><h2>${esc(g.n)}</h2><button class="gread" data-g="${g.i}" aria-pressed="${termRead(g.i)}" aria-label="${esc(t("Read: {term}",{term:g.n}))}">✓</button></div>
+      <p class="gk ui">${tt(GCAT[g.c])}${g.a?` · ${t("also: {names}",{names:esc(g.a)})}`:""}</p><p>${esc(g.d)}</p>
+      ${(g.w||[]).some(id=>byId[id])?`<div class="gw" role="group" aria-label="${t("Works that mention it")}">${g.w.filter(id=>byId[id]).map(id=>{ const w=byId[id], nm=esc(w.title+", "+artistName(w)); return `<a href="#/w/${id}" title="${nm}" aria-label="${nm}"><img src="${w.tn?`tiny/${id}.webp`:DB.imgs[id]}" alt="" loading="lazy" width="48" height="48"></a>`; }).join("")}</div>`:""}</article>`;
+  const bar=()=>{ const n=shown.length, ga=$("gall"), un=shown.filter(g=>!termRead(g.i)).length;
+    ga.hidden=!n; ga.textContent=un ? t("Mark these as read") : t("Mark these as unread");
+    const b=$("glisten"); if(!b) return; const mine=Reader.job && Reader.job.id==="gloss", q=mine ? null : loadG();
+    b.disabled=!n && !mine; b.textContent=mine ? (Reader.on?"❚❚ "+t("Pause"):"▶ "+t("Resume")) : "▶ "+t.n("Listen to {n} term","Listen to {n} terms",n);
+    const r=$("gresume"); r.hidden=!q; if(q) r.textContent=t("Resume at “{title}”",{title:GLOSS.find(g=>g.i===q.ids[q.i]).n}); };
+  const res=()=>{ hs({GF:Object.assign({}, GF)}); const qw=qwords(GF.q);
+    shown=GLOSS.filter(g=>(!GF.cat||g.c===GF.cat) && (GF.read==="all"||termRead(g.i)===(GF.read==="read")) && qw.every(x=>hit(g._h||(g._h=fold([g.n,g.a,g.d].join(" "))),x)));
+    const nm=x=>qw.length && qw.every(k=>hit(fold(x.n+" "+(x.a||"")),k)) ? 0 : 1; if(qw.length) shown.sort((a,b)=>nm(a)-nm(b));   // the term itself before mentions of it
+    box.innerHTML=shown.map(entry).join("") || `<p class="empty">${GF.read==="unread" && !qw.length ? t("You have read them all.") : t("Nothing matches.")}</p>`;
+    segOn("gshow", GF.read, v=>{ GF.read=v; res(); }); if($("gord")) segOn("gord", GF.shuf?"1":"", v=>{ GF.shuf=!!v; res(); });
+    bar(); glossNow(); };
+  let tk; $("gq").oninput=()=>{ GF.q=$("gq").value; clearTimeout(tk); tk=setTimeout(()=>{ if(box.isConnected) res(); },200); }; $("gq").onkeydown=enterAway;
+  $("gcat").onchange=()=>{ GF.cat=$("gcat").value; res(); };
+  // a tick stays in view until the list is next filtered: nothing jumps from under the thumb
+  box.onclick=e=>{ const b=e.target.closest(".gread"); if(!b) return; setTerms([b.dataset.g], !termRead(b.dataset.g)); glossMark(b.dataset.g); bar(); };
+  $("gall").onclick=()=>{ const un=shown.filter(g=>!termRead(g.i)).map(g=>g.i), ids=un.length?un:shown.map(g=>g.i), on=!!un.length; setTerms(ids,on); res(); glossCount();
+    toast(on?t("Marked as read"):t("Marked as unread"), ()=>{ setTerms(ids,!on); if(location.hash==="#/glossary"){ res(); glossCount(); } }); };
+  const b=$("glisten"); if(b){ b._paint=bar;
+    b.onclick=()=>{ if(Reader.job && Reader.job.id==="gloss"){ Reader.on ? Reader.pause() : Reader.resume(); return; }
+      _userT=0; playTerms(GF.shuf ? shuffled(shown, newSeed()).map(g=>g.i) : shown.map(g=>g.i), 0); };
+    $("gresume").onclick=()=>{ const q=loadG(); if(q){ _userT=0; playTerms(q.ids, q.i); } }; }
+  res();
 }
 
 // a choice of two to five, as tiles in the page (house standard 33); a longer one is a <select>, which opens a sheet of them
@@ -3159,6 +3253,7 @@ function route(){
   else if(h==="#/table") tableView();
   else if(h==="#/about") aboutView();
   else if(h==="#/history") historyView();
+  else if(h==="#/glossary") glossaryView();
   else if((m=h.match(/^#\/works(?:\/(\w+))?$/))) homeView(m[1]);
   else homeView();
   mini();
