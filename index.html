@@ -116,13 +116,7 @@ a,button,summary,select,input,label{touch-action:manipulation}
   .tools input[type=search],.tctl input[type=search]{min-height:44px;font-size:1rem}
   .pn a{padding:.5rem 0}
   main .tts :is(select,.af-pick){max-width:9rem}
-  .play-set fieldset>div{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-  .play-set .tks{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr))}
-  .play-set summary{padding:.8rem 0}
-  .play-set .pk{min-height:48px;margin:0;padding:.3rem .7rem;border:1px solid var(--line);border-radius:12px;white-space:normal;line-height:1.25}
-  .play-set .pk input:is([type=checkbox],[type=radio]){margin:0 .3rem 0 0;flex:none}
-  .play-set .pk:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--panel))}
-  .play-set input[type=range]{height:44px}
+
   .tbar input[type=search],#aq,#mq{min-height:44px;font-size:1rem}
   /* a 44 px target that still looks like the slim pill */
   .acct #sync{min-height:44px;margin-block:-4px;border-width:0;position:relative}
@@ -158,7 +152,7 @@ a.atl-w[data-s="0"]{background:none!important;box-shadow:inset 0 0 0 2px var(--i
 #sync.busy{color:var(--acc);border-color:var(--acc)}
 #sync.err{color:#b5533c;border-color:#b5533c}
 
-main{max-width:1180px;margin:0 auto;padding:1rem max(1rem,env(safe-area-inset-right)) 1rem max(1rem,env(safe-area-inset-left));overflow-wrap:break-word;overflow-x:clip}
+main{max-width:max(1180px,min(1720px,88vw));margin:0 auto;padding:1rem max(1rem,env(safe-area-inset-right)) 1rem max(1rem,env(safe-area-inset-left));overflow-wrap:break-word;overflow-x:clip}
 html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 *{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}
@@ -224,7 +218,7 @@ body.appmode #app{height:100%;display:flex;flex-direction:column}
   .wmain .stage{max-height:none;overflow:visible}
   /* one column in reading order: picture, title and Listen, the text, then marking it, links, map */
   .wmain{display:flex;flex-direction:column}.wmain .stage,.wmain .text{display:contents}
-  .wmain .text>*{width:100%}.wmain .text>.wnav{order:-1}.wmain .text>.wall{order:1}#ptrk{order:2}.wmain .text>.section{order:3}.wmain .text>.xlinks{order:4}#pmap{order:5}.wmain .text>.pn{order:6;margin-bottom:2rem}
+  .wmain .text>*{width:100%}.wmain .text>.wnav{order:-1}.wmain .text>.wall{order:1}#ptrk{order:2}#pnear{order:5}.wmain .text>.section{order:3}.wmain .text>.xlinks{order:4}#pmap{order:5}.wmain .text>.pn{order:6;margin-bottom:2rem}
   .wall{margin:.6rem auto .4rem}.wmain .text>.wload{order:3}}
 .wmain .text{min-height:0;padding-bottom:2rem;overscroll-behavior:contain}
 @media(min-width:900px){
@@ -232,6 +226,12 @@ body.appmode #app{height:100%;display:flex;flex-direction:column}
   .wmain .stage{max-height:none;padding-bottom:1rem}
   .wmain .text{overflow:auto}
   .wmain .text .wall,.wmain .text .section,.wmain .text .xlinks,.wmain .text .pn{margin-inline-start:0}
+}
+/* a wide screen: the linked works stand beside the text instead of under it */
+@media(min-width:1500px){
+  .wmain .text{display:grid;grid-template-columns:minmax(0,72ch) minmax(15rem,1fr);column-gap:2rem;align-content:start}
+  .wmain .text>*{grid-column:1}
+  .wmain .text>.xlinks{grid-column:2;grid-row:2/span 30;margin-top:.6rem;max-width:none}
 }
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;flex:none}
 .ph{display:flex;align-items:center;gap:.45rem;width:100%;padding:.45rem .7rem;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:start}
@@ -304,6 +304,7 @@ body.appmode #app{height:100%;display:flex;flex-direction:column}
 #lb img.anim{transition:width .2s ease,height .2s ease,transform .2s ease}
 .lbbar{position:absolute;top:max(.6rem,env(safe-area-inset-top));inset-inline-end:max(.6rem,env(safe-area-inset-left),env(safe-area-inset-right));display:flex;gap:.5rem}
 .lbbar button{width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(20,18,16,.65);color:#fff;font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+.lbbar button[aria-pressed=true]{background:#c9a24a;color:#17130f}
 .czoom{top:.5rem;inset-inline-end:1.1rem;display:flex;align-items:center;justify-content:center}
 
 /* sync dialog */
@@ -339,21 +340,47 @@ body.appmode #app{height:100%;display:flex;flex-direction:column}
 .taxo a.chip small{color:var(--mut)}
 @media(max-width:899px){#wmap{height:11rem!important}}
 /* autoplay */
-.play-set{display:flex;flex-direction:column;gap:.8rem;max-width:56rem}
-.play-set fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;background:var(--panel);display:flex;flex-direction:column;gap:.45rem}
-.play-set legend{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:0 .3rem}
-.pk{display:inline-flex;align-items:center;gap:.3rem;margin-inline-end:.9rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.82rem;white-space:nowrap}
-.play-set summary{cursor:pointer}
-.pmov,#pmovs{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.play-set{display:grid;gap:1rem;align-items:start}
+.pcol{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.pcol h2{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:1.15rem;margin:.4rem 0 0}
+@media(min-width:900px){.play-set{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.4rem}.play-set .pgo{grid-column:1/-1}}
+.pgrp{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.pgrp>summary,.pgrp>.pgt{display:flex;align-items:center;gap:.8rem;min-height:48px;padding:.3rem .9rem;list-style:none}
+.pgrp>summary{cursor:pointer}
+.pgrp>summary::-webkit-details-marker{display:none}
+.pgrp>summary::after{content:"▾";color:var(--mut);transition:transform .15s}
+.pgrp[open]>summary::after{transform:rotate(180deg)}
+.pgrp b{font-weight:600;flex:none}
+.pgrp .pval{margin-inline-start:auto;color:var(--mut);font-size:.85rem;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgrp.some .pval{color:var(--acc)}
+.tks{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));padding:0 .7rem .7rem}
+#g-mov .tks{max-height:22rem;overflow:auto;overscroll-behavior:contain}
+.pfind{display:block;width:calc(100% - 1.4rem);margin:0 .7rem .5rem;min-height:44px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.35rem .7rem}
+/* a choice is a tile; the box inside stays for the keyboard and screen readers */
+.pk{position:relative;display:flex;align-items:center;min-height:42px;padding:.3rem .7rem;border:1px solid var(--line);border-radius:12px;font-size:.85rem;line-height:1.25;cursor:pointer}
+.pk input:is([type=checkbox],[type=radio]){position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+@media(pointer:coarse){.pk{min-height:48px}}
+@media(hover:hover){.pk:hover{border-color:var(--acc)}}
+.pk:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel));font-weight:600}
+.pk:has([type=checkbox]:checked)::after{content:"✓";margin-inline-start:auto;padding-inline-start:.4rem;color:var(--acc)}
+.pk:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.prow{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding:0 .9rem .7rem;font-size:.85rem}
+.prow input[type=range]{height:44px;flex:1 1 10rem}
+.phint{margin:0;padding:0 .9rem .7rem;font-size:.8rem;color:var(--mut)}
+#ptime{font-size:.95rem;font-variant-numeric:tabular-nums}
 .pgo{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 @media(max-width:699px){.pgo{position:sticky;bottom:calc(3.6rem + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:.6rem 0}body.hasmini .pgo{bottom:calc(7.3rem + env(safe-area-inset-bottom))}}
 @media(pointer:coarse){.pgo .lbl{display:none}}
+@media(min-width:700px){.pgo{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:.7rem 0;border-top:1px solid var(--line)}}
 .pgo .chip.on{background:var(--ink);color:var(--bg);font-size:.9rem;padding:.4rem 1.1rem}
 #player{position:fixed;inset:0;z-index:50;background:#0d0b09;color:#eee6d6;display:grid;grid-template-columns:1fr;grid-template-rows:1fr auto}
 #player.pl-split{grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr)}
 .pstage{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
-.pimg{max-width:100%;max-height:100%;object-fit:contain;cursor:pointer}
-.pcap{position:absolute;inset-inline-start:1rem;top:.8rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;text-shadow:0 1px 4px #000;display:flex;flex-direction:column;opacity:.85}
+.pimg{width:100%;height:100%;object-fit:contain;cursor:pointer}
+.fit-fill .pimg{object-fit:cover}
+.fit-size .pimg{width:auto;height:auto;max-width:100%;max-height:100%}
+.pcap{position:absolute;inset-inline-start:1rem;top:.8rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.8rem;text-shadow:0 1px 4px #000;display:flex;flex-direction:column;opacity:.85;max-width:72%;pointer-events:none;background:rgba(0,0,0,.45);padding:.35rem .7rem;border-radius:8px}
+.pl-split .pcap{display:none}
 .pcap b{font-family:Fraunces,Georgia,serif;font-size:1.05rem;font-weight:600}
 .psub{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);max-width:min(52rem,92%);background:rgba(0,0,0,.72);padding:.5rem .9rem;border-radius:6px;font-size:clamp(1rem,2.2vw,1.45rem);line-height:1.4;text-align:center}
 .pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
@@ -364,11 +391,36 @@ body.appmode #app{height:100%;display:flex;flex-direction:column}
 .pside .pa img{width:3.4rem;height:3.4rem;border-radius:99px;object-fit:cover;object-position:50% 25%}
 .pside .pa div{display:flex;flex-direction:column;font-size:.8rem;opacity:.8}.pside .pa b{font-size:1rem;opacity:1}
 .pside h2{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;font-size:1.4rem}
+.pside h3{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#c9a24a;margin:0 0 .3rem}
+.ptext{columns:22rem;column-gap:2rem;line-height:1.55}
+.ptext p{margin:0 0 1rem;orphans:2;widows:2}.ptext h3{break-after:avoid}
+.pmore{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
+.pmore>div{min-width:0}.pmore>:last-child:nth-child(odd){grid-column:1/-1}
+.pside .near,.pside #pmapbox,.pside #pworld{height:15rem}
 .pside .lbl{color:#a89c86;margin:0}.pside .pv{font-style:italic;line-height:1.5;margin:0}
-#pmapbox{height:14rem;border-radius:6px;flex:none}
+#pmapbox,#pworld{border-radius:6px}
+.pmark{position:absolute;z-index:3;inset-inline:0;bottom:3.6rem;margin:0 auto;width:min(34rem,calc(100% - 1rem));background:#221c15;border:1px solid #4a4033;border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.6rem;font-family:var(--app-font,Archivo,system-ui,sans-serif);box-shadow:0 10px 40px #000a}
+.pmark .seg button{color:#cdbfa6;border-color:#4a4033;min-height:44px;flex:1 1 auto}.pmark .seg button.on{background:#c9a24a;color:#17130f;border-color:#c9a24a}
+.pmark .stars button{color:#5a4e3f;min-width:44px;min-height:44px}.pmark .stars button.on{color:#e2bb5a}
+.pmark textarea{font:inherit;background:#0d0b09;color:inherit;border:1px solid #4a4033;border-radius:10px;padding:.6rem;min-height:5rem;max-height:30vh;resize:vertical}
+.pmark .row{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* the work and those around it in the Constellation */
+.near{direction:ltr;height:17rem;border-radius:6px;background:var(--ground);overflow:hidden}
+.pside .near{background:#0d0b09}
+.near svg{display:block;width:100%;height:100%}
+.near .ln{stroke:#b8892e;stroke-width:2;opacity:.75;fill:none}.near .ln.sim{stroke-dasharray:6 5;stroke:#6d9cc0}.near .ln.con{stroke-dasharray:2 5;stroke:#c8664b}
+.near rect{fill:#2a241d;stroke:#8a7d68;stroke-width:1.5}.near a[data-s="1"] rect,.near a[data-s="2"] rect{stroke:#6d9cc0;stroke-width:3}.near a[data-s="3"] rect{stroke:#e2bb5a;stroke-width:3}
+.near .me rect{stroke:#c9a24a;stroke-width:4}
+.near a:hover rect,.near a:focus-visible rect{stroke:var(--acc);stroke-width:4}
+.nkey{display:flex;gap:.3rem 1rem;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--mut);margin:.4rem 0 0}
+.pside .nkey{color:#a89c86}
+.nkey i{display:inline-block;width:1.5rem;border-top:2px solid #b8892e;vertical-align:middle;margin-inline-end:.35rem}.nkey i.sim{border-top:2px dashed #6d9cc0}.nkey i.con{border-top:2px dotted #c8664b}
+.keys .kh{grid-column:1/-1;font-weight:700;margin-top:.5rem}.keys .kh+dd{display:none}
+#wworld{height:11rem;border-radius:6px;margin:.2rem 0 .5rem;background:var(--panel2);z-index:0}
 .pctl{grid-column:1/-1;display:flex;gap:.4rem;align-items:center;justify-content:center;padding:.45rem;background:#0d0b09;font-family:var(--app-font,Archivo,system-ui,sans-serif)}
 .pctl button{background:#2a241d;color:#eee6d6;border:0;border-radius:99px;padding:.4rem .9rem;font:inherit;font-size:.85rem;cursor:pointer}
-.pctl .pn{font-size:.75rem;opacity:.7;margin:0 .6rem}
+.pctl .pn{font-size:.75rem;opacity:.7;margin:0 .6rem;padding:0;border:0}
+@media(max-width:560px){.pctl{gap:.3rem}.pctl button{padding:.4rem .6rem}.pctl .w{display:none}.pctl .pn{position:absolute;z-index:2;top:.9rem;inset-inline-end:.8rem;margin:0;text-shadow:0 1px 4px #000}}
 @media(max-width:760px){#player.pl-split{grid-template-columns:1fr;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr) auto}.pl-split .pctl{grid-column:1}}
 .atl{direction:ltr;position:relative;height:2.6rem;margin:.4rem 0 1.2rem;max-width:48rem;border-bottom:1px solid var(--line)}
 .atl-life{position:absolute;bottom:-1px;height:3px;background:var(--acc);opacity:.5;border-radius:2px}
@@ -525,7 +577,7 @@ body.hasmini{padding-bottom:calc(3.7rem + env(safe-area-inset-bottom))}
 #ttip .ts{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);margin-top:.15rem}
 </style>
 <div id="app"><header class="top"><span class="brand">The Long Gallery</span></header><p class="boot ui"><i></i>Opening the gallery…</p></div>
-<script src="db-97f16d7f72.js"></script>
+<script src="db-733bfe9528.js"></script>
 <script id="st" type="application/json">{"v":1,"updated":0,"works":{}}</script>
 <script>
 "use strict";
@@ -890,14 +942,16 @@ function loadLeaflet(){
     s.onload=ok; s.onerror=()=>{ leafletP=null; no(); }; document.head.append(s);
   }));
 }
-function drawMap(el, P){
+// world: the same pins on the whole world, as a still locator beside the local map
+function drawMap(el, P, world){
   if(!el||el._m) return;
   loadLeaflet().then(()=>{
     if(!el.isConnected||el._m) return;
-    const m=el._m=L.map(el,{scrollWheelZoom:false});
+    const m=el._m=L.map(el, world ? {zoomControl:false,dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,scrollWheelZoom:false} : {scrollWheelZoom:false});
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
     const ms=P.map(p=>L.circleMarker([p.lat,p.lng],{radius:8,weight:2,color:"#fff",fillColor:PROLE[p.r][1],fillOpacity:.95}).bindTooltip(`<b>${t(PROLE[p.r][0])}</b> ${esc(p.l)}`).addTo(m));
-    if(P.length>1) m.fitBounds(L.featureGroup(ms).getBounds().pad(.35),{maxZoom:12}); else m.setView([P[0].lat,P[0].lng],12);
+    if(world){ const xs=P.map(p=>p.lng); m.setView([Math.max(-40,Math.min(50,P.reduce((s,p)=>s+p.lat,0)/P.length)), (Math.min(...xs)+Math.max(...xs))/2], el.clientWidth>560?2:1); }
+    else if(P.length>1) m.fitBounds(L.featureGroup(ms).getBounds().pad(.35),{maxZoom:12}); else m.setView([P[0].lat,P[0].lng],12);
   }).catch(()=>{ el.textContent=t("The map could not load (offline?)."); });
 }
 function portraitImg(id, cls){ const P=(DB.portraits||{})[id]; return P?`<img class="${cls}" src="${P.src}" alt="" loading="lazy">`:""; }
@@ -1271,7 +1325,7 @@ function startTiles(box, seen){
   <div class="era-head"><h2>${t("By era")}</h2><span class="cnt"><a class="chip" href="#/works">${t("All works")} ›</a></span></div>
   <div class="tiles eras">${ERAS.map(([id,label,,p])=>{ const ws=ERA_WORKS[id]||[]; return tile("#/works/"+id, pic(p), t(label), seenOf(ws.filter(w=>rec(w.id).s>0).length, ws.length)); }).join("")}</div>`;
   // four on show; opened from here, ‹ › walk on through the rest of the picks
-  if(pick.length){ const nb=document.getElementById("fresh"); cards(nb, [{ws:pick.slice(0,4)}]); useCtx(nb, pick.map(w=>w.id), {label:t("Something new"), tab:"home"}); }
+  if(pick.length){ const nb=document.getElementById("fresh"); cards(nb, [{ws:pick.slice(0, innerWidth>=1500 ? 6 : 4)}]); useCtx(nb, pick.map(w=>w.id), {label:t("Something new"), tab:"home"}); }
 }
 
 function xgroupHTML(label, ids){
@@ -1308,7 +1362,7 @@ function workView(id){
   const keys = DB.imgs[w.id] ? [w.id].concat((DB.more&&DB.more[w.id])||[]) : [];
   const open = k => { try{ return localStorage.getItem(k)!=="0"; }catch(e){ return true; } };
   const imgOpen=open("lg-open-img"), trkOpen=open("lg-open-trk");
-  const P=w.places||[]; let mapOpen=false; try{ mapOpen=localStorage.getItem("lg-open-map")==="1"; }catch(e){}
+  const P=w.places||[]; let mapOpen=false, worldOn=false, nearOpen=innerWidth>=1200; try{ mapOpen=localStorage.getItem("lg-open-map")==="1"; worldOn=localStorage.getItem("lg-map-world")==="1"; const n=localStorage.getItem("lg-open-near"); if(n) nearOpen=n==="1"; }catch(e){}
   const summary = () => `${t(STATUS[rec(id).s])}${rec(id).r?" · "+"★".repeat(rec(id).r):""}`;
   const slides = keys.length ? keys.map((k,ix)=>`<figure class="slide" data-k="${k}"><img src="${DB.imgs[k]}" data-hd="${(DB.hd&&DB.hd[k])||DB.imgs[k]}" alt="${esc(w.title)}${ix?" — "+t("view {n}",{n:ix+1}):""}" loading="${ix?"lazy":"eager"}"></figure>`).join("")
     : `<div class="noimg"><p class="lbl">${t("No free reproduction available — see it at {place}",{place:esc(w.location||t("its museum"))})}</p>
@@ -1334,9 +1388,14 @@ function workView(id){
     </section>
     ${P.length?`<section class="pane${mapOpen?"":" shut"}" id="pmap">
       <button class="ph" data-k="lg-open-map" aria-expanded="${mapOpen}"><span class="car">▾</span> ${t("Map")} <span class="psum">${[...new Set(P.map(p=>t(PROLE[p.r][0])))].join(" · ")}</span></button>
-      <div class="pb"><div id="wmap"></div>
-        <ul class="plist">${P.map(p=>`<li><i style="background:${PROLE[p.r][1]}"></i><b>${t(PROLE[p.r][0])}</b> ${esc(p.l)}</li>`).join("")}</ul></div>
+      <div class="pb"><div id="wmap"></div><div id="wworld"${worldOn?"":" hidden"}></div>
+        <ul class="plist">${P.map(p=>`<li><i style="background:${PROLE[p.r][1]}"></i><b>${t(PROLE[p.r][0])}</b> ${esc(p.l)}</li>`).join("")}</ul>
+        <button class="chip${worldOn?" on":""}" id="wwbtn" aria-pressed="${worldOn}">${t("World map")}</button></div>
     </section>`:""}
+    <section class="pane${nearOpen?"":" shut"}" id="pnear">
+      <button class="ph" data-k="lg-open-near" aria-expanded="${nearOpen}"><span class="car">▾</span> ${t("Neighbourhood")} <span class="psum">${esc(w.movement||w.region||"")}</span></button>
+      <div class="pb"><div class="near" id="wnear"></div>${nearKey()}<button class="chip" id="wsky">${t("See it in the Constellation")}</button></div>
+    </section>
   </div>
   <div class="text" id="wtext">
     <nav class="wnav ui" aria-label="${t("Browse")}">
@@ -1387,9 +1446,17 @@ function workView(id){
     const p=b.parentElement, shut=p.classList.toggle("shut");
     b.setAttribute("aria-expanded", String(!shut));
     try{ localStorage.setItem(b.dataset.k, shut?"0":"1"); }catch(e){}
-    if(p.id==="pmap"&&!shut) drawMap(document.getElementById("wmap"), P);
+    if(p.id==="pmap"&&!shut) maps();
+    if(p.id==="pnear"&&!shut) near();
   });
-  if(P.length&&mapOpen) drawMap(document.getElementById("wmap"), P);
+  const maps=()=>{ drawMap(document.getElementById("wmap"), P); const ww=document.getElementById("wworld"); if(!ww.hidden) drawMap(ww, P, true); };
+  if(P.length&&mapOpen) maps();
+  const wb=document.getElementById("wwbtn"); if(wb) wb.onclick=()=>{ const ww=document.getElementById("wworld"), on=ww.hidden; ww.hidden=!on;
+    wb.classList.toggle("on",on); wb.setAttribute("aria-pressed",on); try{ localStorage.setItem("lg-map-world", on?"1":"0"); }catch(e){} if(on) maps(); };
+  // after the page is on screen: the first one lays out the whole Constellation
+  const near=()=>setTimeout(()=>{ const el=document.getElementById("wnear"); if(el && !el.firstChild && (location.hash||"#/")==="#/w/"+id) drawNear(el, id); }, 60);
+  if(nearOpen) near();
+  document.getElementById("wsky").onclick=()=>{ const o=buildTree().pos.get(id), k=3; TV={V:{k, x:innerWidth/2-o.x*k, y:innerHeight/2-o.y*k}, dim:false, q:"", sel:id}; location.hash="#/tree"; };
   const psum=()=>{ document.getElementById("psum").textContent=summary(); };
   const segSet=s=>document.querySelectorAll("#seg button").forEach(x=>{ const on=+x.dataset.s===s; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); });
   const buzz=()=>{ try{ navigator.vibrate && navigator.vibrate(8); }catch(e){} };   // a tick under the thumb (Android)
@@ -1455,7 +1522,7 @@ function workView(id){
   // on a wide screen the text column scrolls by itself: its place is kept in the history entry too
   const wt=document.getElementById("wtext"), ty=HS("ty");
   if(ty>0) requestAnimationFrame(()=>{ if(wt.isConnected) wt.scrollTop=ty; });
-  wt.addEventListener("scroll",()=>{ clearTimeout(wt._t); wt._t=setTimeout(()=>{ if(wt.isConnected && wt.scrollHeight>wt.clientHeight) hs({ty:Math.round(wt.scrollTop)}); },150); },{passive:true});
+  wt.addEventListener("scroll",()=>{ clearTimeout(wt._t); wt._t=setTimeout(()=>{ if(!waiting && wt.isConnected && wt.scrollHeight>wt.clientHeight) hs({ty:Math.round(wt.scrollTop)}); },150); },{passive:true});
 }
 
 // Share a work (the phone's share sheet), or copy its link where there is none
@@ -1477,22 +1544,32 @@ function toast(msg, undo){
 // setting. A modal <dialog> sits above the tab bar, keeps focus inside, and closes on Escape and Android's back.
 // The picture is resized (not scaled), so the browser draws it sharp at every zoom.
 let lbClose=null;
-function zoomView(from){
+const lsOn = (k,d) => { try{ const v=localStorage.getItem(k); return v===null ? d : v==="1"; }catch(e){ return d; } };
+// Sharpening on the device, for a picture shown larger than its file: an unsharp mask as wide as the enlargement. No detail is invented.
+function sharpen(im, scale){
+  if(!(scale>1.2)){ im.style.filter=""; return; }
+  let f=document.getElementById("lgsharp");
+  if(!f){ document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgsharp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur result="b"/><feComposite in="SourceGraphic" in2="b" operator="arithmetic" k2="1.8" k3="-.8"/></filter></svg>`); f=document.getElementById("lgsharp"); }
+  f.firstElementChild.setAttribute("stdDeviation", Math.min(4, scale*.6).toFixed(2)); im.style.filter="url(#lgsharp)";
+}
+function zoomView(from, after){
   if(!from || from.dataset.failed) return;
   if(lbClose || !from) return;
   const dlg=document.createElement("dialog"); dlg.id="lb"; dlg.setAttribute("aria-label", from.alt);
   dlg.innerHTML=`<img alt="${esc(from.alt)}" draggable="false"><div class="lbbar">
-    <button data-z="out" aria-label="${t("Zoom out")}">−</button><button data-z="in" aria-label="${t("Zoom in")}">+</button><button data-z="x" aria-label="${t("Close")}">×</button></div>`;
+    <button data-z="sharp" aria-pressed="${lsOn("lg-sharp",false)}" title="${t("Sharpen enlarged pictures")}" aria-label="${t("Sharpen enlarged pictures")}">◭</button><button data-z="fill" title="${t("Fill the screen")}" aria-label="${t("Fill the screen")}">⤢</button><button data-z="out" aria-label="${t("Zoom out")}">−</button><button data-z="in" aria-label="${t("Zoom in")}">+</button><button data-z="x" aria-label="${t("Close")}">×</button></div>`;
   dlg.tabIndex=-1; dlg.autofocus=true;   // focus the viewer itself: a tap-open shouldn't ring ×
   const im=dlg.querySelector("img");
-  let W=0, H=0, bw=0, bh=0, z=1, x=0, y=0;            // the fitted box is bw×bh; z scales it; x,y is its top-left
+  let st=0, W=0, H=0, bw=0, bh=0, z=1, x=0, y=0;            // the fitted box is bw×bh; z scales it; x,y is its top-left
   const zmax=()=>Math.max(4, 3*im.naturalWidth/bw);   // up to 3 screen pixels per picture pixel (only called once bw>0)
   const clamp=()=>{ const w=bw*z, h=bh*z;
     x = w<=W ? (W-w)/2 : Math.min(0, Math.max(W-w, x));
     y = h<=H ? (H-h)/2 : Math.min(0, Math.max(H-h, y)); };
   const draw=(anim)=>{ im.classList.toggle("anim", !!anim); clamp();
     im.style.width=bw*z+"px"; im.style.height=bh*z+"px"; im.style.transform=`translate(${x}px,${y}px)`;
-    im.style.cursor = z>1.01 ? "grab" : "default"; };
+    im.style.cursor = z>1.01 ? "grab" : "default"; clearTimeout(st); im.style.filter="";
+    // once it rests (a filter redrawn at every step of a pinch would stutter), and not on a picture too big to filter
+    if(lsOn("lg-sharp",false)) st=setTimeout(()=>{ if(!P.size && bw*bh*z*z<2.4e7) sharpen(im, bw*z*(devicePixelRatio||1)/im.naturalWidth); }, 260); };
   const fit=()=>{ if(!im.naturalWidth) return;
     W=dlg.clientWidth; H=dlg.clientHeight; const k=Math.min(W/im.naturalWidth, H/im.naturalHeight);
     bw=im.naturalWidth*k; bh=im.naturalHeight*k; z=1; draw(); if(P.size) grip(true); };   // fingers already down carry on from here
@@ -1552,10 +1629,13 @@ function zoomView(from){
     e.preventDefault();
   });
   dlg.querySelector(".lbbar").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
-    if(b.dataset.z==="x") close(); else zoomAt(W/2, H/2, b.dataset.z==="in" ? z*1.6 : z/1.6, true); };
+    if(b.dataset.z==="x") close();
+    else if(b.dataset.z==="sharp"){ const on=!lsOn("lg-sharp",false); try{ localStorage.setItem("lg-sharp", on?"1":"0"); }catch(e){} b.setAttribute("aria-pressed",on); draw(); }
+    else if(b.dataset.z==="fill"){ const f=Math.max(W/bw, H/bh); zoomAt(W/2, H/2, Math.abs(z-f)<.02 ? 1 : f, true); }
+    else zoomAt(W/2, H/2, b.dataset.z==="in" ? z*1.6 : z/1.6, true); };
 
   const onR=()=>{ if(dlg.clientWidth!==W || dlg.clientHeight!==H) fit(); };   // rotation: fit again
-  const done=()=>{ if(lbClose!==close) return; lbClose=null; removeEventListener("resize",onR); dlg.remove(); };
+  const done=()=>{ if(lbClose!==close) return; lbClose=null; clearTimeout(st); removeEventListener("resize",onR); dlg.remove(); if(after) after(); };
   const close=()=>{ clearTimeout(shut); if(dlg.open) dlg.close(); done(); };
   dlg.addEventListener("close",done);
   lbClose=close;
@@ -2242,6 +2322,29 @@ function pic(src){
   if(POOL.size > 600){ const k = POOL.keys().next().value, x = POOL.get(k); x.im.onload = null; x.im.src = ""; POOL.delete(k); }
   return null;
 }
+// The neighbourhood: one work in the middle, the works beside it in the Constellation around it, and the ones it is
+// linked to at the edge, in the direction they lie. Tiles are nudged apart, so places are close to the sky's, not exact.
+function drawNear(el, id){
+  const T=buildTree(), o=T.pos.get(id), W=el.clientWidth, H=el.clientHeight; if(!o || !W || !H) return;
+  const S=44, C=62, kind=new Map(), l=o.w.links;
+  for(const [k,c] of [["pre","lin"],["succ","lin"],["sim","sim"],["con","con"]]) for(const x of l[k]) if(!kind.has(x) && T.pos.has(x)) kind.set(x,c);
+  const room=Math.max(6, Math.min(30, W*H/((S+10)**2)*.5|0)), linked=[...kind.keys()].sort((a,b)=>!DB.imgs[a]-!DB.imgs[b]).slice(0, Math.ceil(room*.6)).map(x=>T.pos.get(x));
+  const near=T.nodes.filter(q=>q!==o && !kind.has(q.id) && DB.imgs[q.id]).map(q=>[(q.x-o.x)**2+(q.y-o.y)**2, q]).sort((a,b)=>a[0]-b[0]).slice(0, room-linked.length);
+  const far=Math.sqrt(near.length ? near[near.length-1][0] : 1)||1, rx=W/2-S/2-4, ry=H/2-S/2-4;
+  const pts=[{q:o,x:0,y:0,s:C}, ...[...near.map(a=>a[1]), ...linked].map((q,i)=>{ const dx=(q.x-o.x)/far, dy=(q.y-o.y)/far, d=Math.hypot(dx,dy)||1, k=Math.min(1,1/d);
+    return {q, x:(dx*k||.01*i)*rx, y:(dy*k||.01)*ry, s:S}; })];
+  for(let n=0;n<160;n++){ let moved=false;
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){ const a=pts[i], b=pts[j], g=(a.s+b.s)/2+5, dx=b.x-a.x, dy=b.y-a.y, ox=g-Math.abs(dx), oy=g-Math.abs(dy);
+      if(ox<=0 || oy<=0) continue; moved=true;
+      const f=i?.5:0, x=ox<oy; const push=(x?ox*(dx<0?-1:1):oy*(dy<0?-1:1)); if(x){ a.x-=push*f; b.x+=push*(1-f); } else { a.y-=push*f; b.y+=push*(1-f); } }
+    for(const p of pts.slice(1)){ p.x=Math.max(-rx,Math.min(rx,p.x)); p.y=Math.max(-ry,Math.min(ry,p.y)); }
+    if(!moved) break; }
+  const tile=p=>{ const w=p.q.w, x=(W/2+p.x-p.s/2).toFixed(1), y=(H/2+p.y-p.s/2).toFixed(1), box=`x="${x}" y="${y}" width="${p.s}" height="${p.s}"`, nm=esc(`${w.title}, ${artistName(w)}, ${w.year}`), src=p.s===C ? DB.imgs[w.id] : w.tn ? "tiny/"+w.id+".webp" : DB.imgs[w.id];
+    const pic=`<title>${nm}</title><rect ${box} rx="4"/>${src?`<image href="${src}" ${box} preserveAspectRatio="xMidYMid slice"/><rect ${box} rx="4" style="fill:none"/>`:""}`;
+    return p.s===C ? `<g class="me">${pic}</g>` : `<a href="#/w/${w.id}" data-s="${rec(w.id).s}" aria-label="${nm}">${pic}</a>`; };
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${t("Neighbourhood")}">${pts.slice(1).filter(p=>kind.has(p.q.id)).map(p=>`<line class="ln ${kind.get(p.q.id)}" x1="${W/2}" y1="${H/2}" x2="${W/2+p.x}" y2="${H/2+p.y}"/>`).join("")}${pts.slice(1).map(tile).join("")}${tile(pts[0])}</svg>`;
+}
+const nearKey = () => `<p class="nkey ui"><span><i></i>${t("Led to, or came from")}</span><span><i class="sim"></i>${t("Kindred works")}</span><span><i class="con"></i>${t("In argument with")}</span></p>`;
 let TV = null;   // the Constellation's view (pan, zoom, search, dim) kept for this visit, so going back lands where you were
 function treeView(){
   const T = buildTree();
@@ -2591,7 +2694,7 @@ function treeView(){
   fill(); if(fresh) fit(); resize();
   // back to a work opened from a search: the same match, selected
   if(own && own.hi>=0 && own.hi<hitList.length){ hi=own.hi; tfn.textContent=`${num(hi+1)} / ${num(hitList.length)}`; }
-  if(own && own.sel){ const o=T.pos.get(own.sel); if(o) select(o); }
+  const pre=(own && own.sel) || TV.sel; TV.sel=null; if(pre){ const o=T.pos.get(pre); if(o) select(o); }
   const onR=()=>resize(); window.addEventListener("resize",onR); treeResize=onR;
   const onK=e=>{ if(e.key==="Escape" && sel){ unselect(); e.preventDefault(); } }; document.addEventListener("keydown",onK,true);   // Escape lets go of a star first
   viewTeardown = ()=>{ window.removeEventListener("resize",onR); document.removeEventListener("keydown",onK,true); clearTimeout(tvT); };
@@ -2688,9 +2791,14 @@ function tableView(){
 // ---- Autoplay: a hands-free walk through a chosen set of works ----
 // Settings live per device (lg-play); the walk is a queue built from them. Timed mode advances on a timer,
 // narrated mode reads with the browser voice and advances when the last sentence ends.
-const PLAY0 = {st:["unseen","seen"], era:[], med:[], reg:[], mov:[], th:[], sig:"", useF:false, order:"chrono",
-  layout:"split", pace:"timed", secs:20, say:"intro", subs:true, extra:true, mark:false, last:""};
-let PS = (()=>{ try{ return Object.assign({}, PLAY0, JSON.parse(localStorage.getItem("lg-play")||"{}")); }catch(e){ return Object.assign({}, PLAY0); } })();
+const PLAY0 = {st:["unseen","seen"], era:[], med:[], reg:[], mov:[], th:[], sig:[], useF:false, order:"chrono",
+  layout:"split", show:["text","map","near"], fit:"whole", sharp:false, pace:"timed", secs:20, say:["voice"], subs:true, extra:true, mark:false, last:"", cps:0};
+let PS = (()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem("lg-play")||"{}")||{}; }catch(e){}
+  // before 2026-12-25 significance and what is read aloud were single choices
+  if(typeof o.sig==="string") o.sig=o.sig==="3"?["3"]:o.sig==="2"?["2","3"]:[];
+  if(typeof o.say==="string") o.say=({title:[],about:["voice","about"],all:["voice","about","context","hidden","crit","enjoy"]})[o.say]||["voice"];
+  const r=Object.assign({}, PLAY0, o); for(const k in PLAY0) if(Array.isArray(PLAY0[k]) && !Array.isArray(r[k])) r[k]=PLAY0[k];
+  return r; })();
 const psave = ()=>{ try{ localStorage.setItem("lg-play", JSON.stringify(PS)); }catch(e){} };
 
 function playQueue(){
@@ -2698,7 +2806,7 @@ function playQueue(){
   const stOK = w => { const r=rec(w.id); if(!PS.st.length) return true;
     return (PS.st.includes("unseen")&&r.s===0) || (PS.st.includes("seen")&&(r.s===1||r.s===2)) || (PS.st.includes("app")&&r.s===3) || (PS.st.includes("star")&&r.r>0); };
   let ws = chrono.filter(w => DB.imgs[w.id] && stOK(w) && inS(PS.era,w.era) && inS(PS.med,w.medium) && inS(PS.reg,w.region)
-    && inS(PS.mov,w.movement) && (!PS.th.length || (w.themes||[]).some(t=>PS.th.includes(t))) && (!PS.sig || w.sig>=+PS.sig)
+    && inS(PS.mov,w.movement) && (!PS.th.length || (w.themes||[]).some(t=>PS.th.includes(t))) && inS(PS.sig,String(w.sig))
     && (!PS.useF || worksMatch(w, qw)));
   if(PS.order==="sig") ws = ws.slice().sort((a,b)=>(b.sig||0)-(a.sig||0) || a.sortYear-b.sortYear);
   else if(PS.order==="random"){ ws = ws.slice(); for(let i=ws.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [ws[i],ws[j]]=[ws[j],ws[i]]; } }
@@ -2718,56 +2826,86 @@ function playQueue(){
 // opened from it, carries on in the same order, even a shuffled one.
 function loadQ(){ try{ const q=JSON.parse(sessionStorage.getItem("lg-playq")||"null"); if(!q || !Array.isArray(q.ids)) return null;
   const ws=q.ids.filter(id=>typeof id==="string" && byId[id]).map(id=>byId[id]); return ws.length ? {ws, ids:ws.map(w=>w.id), i:Math.max(0, Math.min(ws.length-1, q.i|0))} : null; }catch(e){ return null; } }
+// ---- how long it will take ----
+// Timed: works x seconds. Narrated: letters to be read / the voice's pace. The texts themselves wait in shards, so the build
+// writes each work's lengths to a small file of its own (SAY's order), fetched here only when narration is chosen.
+const SAY = ["voice","about","context","hidden","crit","enjoy"];
+let LEN = null;
+const lens = () => LEN || !DB.tl ? Promise.resolve() : fetch(`t/len-${DB.tl}.json`).then(r=>r.ok?r.json():null).then(a=>{ if(Array.isArray(a) && a.length===DB.works.length*SAY.length) LEN=a; }).catch(()=>{});
+const headLen = w => w.title.length+artistName(w).length+String(w.year).length+5;
+function playSecs(ws){   // null: not known (offline and never fetched)
+  if(PS.pace==="timed" || !("speechSynthesis" in window)) return ws.length*PS.secs;
+  if(DB.tl && !LEN) return null;
+  let n=0; for(const w of ws){ n+=headLen(w); for(const k of PS.say) n+=LEN ? LEN[w._i*SAY.length+SAY.indexOf(k)]||0 : (w[k]||"").length; }
+  return n/((PS.cps||15)*rate()) + ws.length;   // 15 letters a second until this device's own voice has been timed
+}
+const span = s => { const m=Math.round(s/60), h=Math.floor(m/60); return m<1 ? t("under a minute") : h ? t("{h} h {m} min",{h:num(h),m:num(m%60)}) : t("{m} min",{m:num(m)}); };
+const PG = {};   // which groups are open, for this visit
 function playView(){
-  const n = playQueue().length;
-  const box=(k,v,tk)=>`<label class="pk"><input type="checkbox" data-k="${k}" value="${esc(v)}"${PS[k].includes(v)?" checked":""}> ${esc(tk)}</label>`;
-  const fold=(k,label,opts)=>`<details${PS[k].length?" open":""}><summary class="lbl">${label}</summary><div class="tks">${opts.map(x=>box(k,x,x)).join("")}</div></details>`;
-  const radio=(k,v,tk)=>`<label class="pk"><input type="radio" name="${k}" value="${v}"${PS[k]===v?" checked":""}> ${tk}</label>`;
-  const flag=(k,tk)=>`<label class="pk"><input type="checkbox" data-f="${k}"${PS[k]?" checked":""}> ${tk}</label>`;
-  const sq = loadQ(), resumable = PS.last && ((sq && sq.ids.includes(PS.last)) || playQueue().some(w=>w.id===PS.last));
+  const wide=innerWidth>=900;
+  const G={   // the choices that take several answers: [label, [[value, name]...]]
+    st:[t("Status"),[["unseen",t("Not seen")],["seen",t("Seen, not appreciated")],["app",t("Appreciated")],["star",t("Starred")]]],
+    sig:[t("Significance"),[["3","◆◆◆ "+tt(SIGL[3])],["2","◆◆ "+tt(SIGL[2])],["1","◆ "+tt(SIGL[1])]]],
+    era:[t("Era"),ERAS.map(e=>[e[0],tt(e[1])])], med:[t("Medium"),Object.entries(MEDIA).map(([k,v])=>[k,tt(v)])],
+    reg:[t("Regions"),REGIONS.map(x=>[x,x])], th:[t("Themes"),THEMES.map(x=>[x,x])], mov:[t("Movements"),MOVEMENTS.map(x=>[x,x])],
+    show:[t("Beside the picture"),[["text",t("Its story")],["map",t("Map")],["world",t("World map")],["near",t("Neighbourhood")]]],
+    say:[t("Read aloud"),[["voice",t("The intro")],["about",t("About this work")],["context",t("The world it comes from")],["hidden",t("Look closer")],["crit",t("Reception & debate")],["enjoy",t("How to enjoy it")]]]};
+  const box=(k,[v,l])=>`<label class="pk"><input type="checkbox" data-k="${k}" value="${esc(v)}"${PS[k].includes(v)?" checked":""}><span>${esc(l)}</span></label>`;
+  const grp=(k,open,extra)=>`<details class="pgrp" id="g-${k}"${(k in PG?PG[k]:open)?" open":""}><summary><b>${G[k][0]}</b><span class="pval"></span></summary>${extra||""}<div class="tks">${k==="mov"?"":G[k][1].map(x=>box(k,x)).join("")}</div></details>`;
+  const one=(k,label,opts,after)=>`<div class="pgrp" role="radiogroup" aria-label="${label}"><div class="pgt"><b>${label}</b></div><div class="tks">${opts.map(([v,l])=>`<label class="pk"><input type="radio" name="${k}" value="${v}"${PS[k]===v?" checked":""}><span>${l}</span></label>`).join("")}</div>${after||""}</div>`;
+  const flag=(k,l)=>`<label class="pk"><input type="checkbox" data-f="${k}"${PS[k]?" checked":""}><span>${l}</span></label>`;
+  const sq = loadQ(), resumable = PS.last && byId[PS.last] && ((sq && sq.ids.includes(PS.last)) || playQueue().some(w=>w.id===PS.last));
   const inner = `<div class="hero"><h1>${t("Autoplay")}</h1><span class="sub">${t("a hands-free walk through the gallery")}</span></div>
   <div class="play-set ui">
-    <fieldset><legend>${t("Which works")}</legend>
-      <div class="tks">${box("st","unseen",t("Not seen"))}${box("st","seen",t("Seen, not appreciated"))}${box("st","app",t("Appreciated"))}${box("st","star",t("Starred"))}</div>
-      <div class="tks">${ERAS.map(e=>box("era",e[0],t(e[1]))).join("")}</div>
-      <div class="tks">${Object.entries(MEDIA).map(([k,v])=>box("med",k,t(v))).join("")}</div>
-      ${fold("reg",t("Regions"),REGIONS)}${fold("th",t("Themes"),THEMES)}
-      <div class="pmov"><select class="chip" id="pmov" aria-label="${t("Movements")}"><option value="" hidden>${t("Movements")}</option>${MOVEMENTS.map(x=>`<option>${esc(x)}</option>`).join("")}</select><span id="pmovs"></span></div>
-      <div class="tks">${radio("sig","",t("Any significance"))}${radio("sig","2","◆◆ "+t("Major and up"))}${radio("sig","3","◆◆◆ "+t("Landmarks only"))}</div>
-      <div>${flag("useF",t("Also apply my Works-page filters"))} <button class="chip" id="pclear">${t("Clear choices")}</button></div>
-    </fieldset>
-    <fieldset><legend>${t("Order")}</legend>${radio("order","chrono",t("By date"))}${radio("order","sig",t("By significance"))}${radio("order","random",t("Shuffle"))}${radio("order","lineage",t("Follow lineage"))}</fieldset>
-    <fieldset><legend>${t("Layout")}</legend>${radio("layout","full",t("Full screen — the picture alone"))}${radio("layout","split",t("Split — picture, with artist and map"))}</fieldset>
-    <fieldset><legend>${t("Pace")}</legend>
-      <div>${radio("pace","timed",t("Silent, timed"))} <label class="pk"><input type="range" min="5" max="90" step="5" id="psecs" value="${PS.secs}"> ${t("{secs} s each",{secs:`<span id="psv">${PS.secs}</span>`})}</label></div>
-      <div>${radio("pace","say",t("Narrated"))} — ${t("read:")} ${["title","intro","about","all"].map(v=>`<label class="pk"><input type="radio" name="say" value="${v}"${PS.say===v?" checked":""}> ${({title:t("title only"),intro:t("the intro"),about:t("intro + about"),all:t("everything")})[v]}</label>`).join("")}</div>
-      <div>${flag("subs",t("Subtitles"))}${flag("extra",t("Show extra views too"))}${flag("mark",t("Mark each as Seen when it finishes"))}</div>
-    </fieldset>
-    <div class="pgo"><button class="chip on" id="pstart"${n?"":" disabled"}>▶ ${t.n("Play {n} work","Play {n} works",n)}</button>
+    <div class="pcol"><h2>${t("Which works")}</h2>
+      ${grp("st",true)}${grp("sig",wide)}${grp("era",wide)}${grp("med",wide)}${grp("reg",false)}${grp("th",false)}${grp("mov",false,`<input type="search" class="pfind" id="pmq" enterkeyhint="search" placeholder="${t("Find a movement…")}" aria-label="${t("Find a movement…")}">`)}
+      <div class="tks" style="padding:0">${flag("useF",t("Also apply my Works-page filters"))}<button class="chip" id="pclear">${t("Clear choices")}</button></div>
+    </div>
+    <div class="pcol"><h2>${t("How it plays")}</h2>
+      ${one("order",t("Order"),[["chrono",t("By date")],["sig",t("By significance")],["random",t("Shuffle")],["lineage",t("Follow lineage")]])}
+      ${one("pace",t("Pace"),[["timed",t("Silent, timed")],["say",t("Narrated")]],`<label class="prow" data-if="timed"><input type="range" min="5" max="90" step="5" id="psecs" value="${PS.secs}" aria-label="${t("Pace")}"> ${t("{secs} s each",{secs:`<span id="psv">${PS.secs}</span>`})}</label>
+        <div class="prow" data-if="say"><span>${t("Speed")}</span><select class="chip" id="prate" aria-label="${t("Speed")}">${[.75,1,1.25,1.5,1.75,2].map(x=>`<option value="${x}"${x===rate()?" selected":""}>${num(x)}×</option>`).join("")}</select></div>`)}
+      <div data-if="say">${grp("say",true,`<p class="phint">${t("The title, artist and year are always read.")}</p>`)}</div>
+      ${one("layout",t("Layout"),[["split",t("Picture and story")],["full",t("Picture alone")]])}
+      <div data-if="split">${grp("show",true)}</div>
+      ${one("fit",t("Picture size"),[["whole",t("Whole picture")],["fill",t("Fill the screen")],["pan",t("Slow zoom")],["size",t("Never enlarged")]])}
+      <div class="tks" style="padding:0">${flag("extra",t("Show extra views too"))}${flag("sharp",t("Sharpen enlarged pictures"))}<span data-if="say">${flag("subs",t("Subtitles"))}</span>${flag("mark",t("Mark each as Seen when it finishes"))}</div>
+    </div>
+    <div class="pgo"><button class="chip on" id="pstart"></button><span id="ptime" role="status"></span>
       ${resumable?`<button class="chip" id="presume">${t("Resume at “{title}”",{title:esc(byId[PS.last].title)})}</button>`:""}
-      <span class="lbl">${t("Keys: space pause · ← → previous/next · Enter open the work · Esc stop")}</span></div>
+      <span class="lbl">${t("While it plays, press ? for the keys")}</span></div>
   </div>`;
   app.innerHTML = shellHTML("play", inner);
   setSyncChip();
-  const set = document.querySelector(".play-set");
-  const movs=()=>{ document.getElementById("pmovs").innerHTML=PS.mov.map(x=>`<button type="button" class="chip on" data-mov="${esc(x)}" aria-label="${esc(t("Remove filter: {f}",{f:x}))}">${esc(x)} ×</button>`).join(""); };
-  const count=()=>{ psave(); const b=document.getElementById("pstart"), k=playQueue().length; b.textContent="▶ "+t.n("Play {n} work","Play {n} works",k); b.disabled=!k; };
-  movs();
-  set.onclick = e=>{ const b=e.target.closest("[data-mov]"); if(!b) return;
-    PS.mov=PS.mov.filter(x=>x!==b.dataset.mov); movs(); count(); (set.querySelector("[data-mov]")||document.getElementById("pclear")).focus({preventScroll:true}); };
+  const set = document.querySelector(".play-set"), $=id=>document.getElementById(id);
+  // all the movements are drawn only once that group is open; the ones chosen come first
+  const movs=()=>{ const q=fold($("pmq").value), all=G.mov[1].filter(x=>!q || fold(x[1]).includes(q));
+    document.querySelector("#g-mov .tks").innerHTML=[...all.filter(x=>PS.mov.includes(x[0])), ...all.filter(x=>!PS.mov.includes(x[0]))].map(x=>box("mov",x)).join("")||`<p class="phint">${t("Nothing matches.")}</p>`; };
+  const paint=()=>{ psave();
+    for(const k in G){ const d=$("g-"+k), on=G[k][1].filter(x=>PS[k].includes(x[0])).map(x=>x[1]), any=k!=="show"&&k!=="say";
+      d.classList.toggle("some", !!on.length); d.querySelector(".pval").textContent = !on.length ? (any?t("Any"):k==="say"?t("title only"):t("Nothing")) : on.length>2 ? t("{n} chosen",{n:num(on.length)}) : on.join(", "); }
+    for(const el of set.querySelectorAll("[data-if]")) el.hidden=!(el.dataset.if===PS.pace || el.dataset.if===PS.layout);
+    const ws=playQueue(), b=$("pstart"); b.textContent="▶ "+t.n("Play {n} work","Play {n} works",ws.length); b.disabled=!ws.length;
+    const s=ws.length ? playSecs(ws) : null; $("ptime").textContent = s===null ? "" : t("about {time}",{time:span(s)});
+    if(PS.pace==="say" && DB.tl && !LEN && !paint.asked){ paint.asked=true; lens().then(()=>{ if(LEN && set.isConnected) paint(); }); } };
+  if($("g-mov").open) movs();
+  for(const d of set.querySelectorAll("details")) d.addEventListener("toggle",()=>{ PG[d.id.slice(2)]=d.open; if(d.id==="g-mov" && d.open && !d.querySelector(".pk")) movs(); });
+  $("pmq").oninput=movs;
   set.onchange = e=>{
-    const tk=e.target;
-    if(tk.dataset.k){ const a=new Set(PS[tk.dataset.k]); tk.checked?a.add(tk.value):a.delete(tk.value); PS[tk.dataset.k]=[...a]; }
-    else if(tk.id==="pmov"){ if(tk.value && !PS.mov.includes(tk.value)) PS.mov=[...PS.mov, tk.value]; tk.value=""; movs(); }
-    else if(tk.dataset.f) PS[tk.dataset.f]=tk.checked;
-    else if(tk.type==="radio") PS[tk.name]=tk.value;
-    count();
+    const k=e.target;
+    if(k.dataset.k){ const a=new Set(PS[k.dataset.k]); k.checked?a.add(k.value):a.delete(k.value); PS[k.dataset.k]=[...a]; }
+    else if(k.dataset.f) PS[k.dataset.f]=k.checked;
+    else if(k.type==="radio") PS[k.name]=k.value;
+    else if(k.id==="prate"){ try{ localStorage.setItem("lg-rate",k.value); }catch(e){} }
+    else return;
+    paint();
   };
-  const sl=document.getElementById("psecs"); sl.oninput=()=>{ PS.secs=+sl.value; document.getElementById("psv").textContent=sl.value; psave(); };
-  document.getElementById("pclear").onclick=()=>{ Object.assign(PS,{st:[],era:[],med:[],reg:[],mov:[],th:[],sig:"",useF:false}); psave(); playView(); };
-  document.getElementById("pstart").onclick=()=>startPlay(playQueue(), 0);
-  const r=document.getElementById("presume"); if(r) r.onclick=()=>{
+  const sl=$("psecs"); sl.oninput=()=>{ PS.secs=+sl.value; $("psv").textContent=sl.value; paint(); };
+  $("pclear").onclick=()=>{ Object.assign(PS,{st:[],era:[],med:[],reg:[],mov:[],th:[],sig:[],useF:false}); psave(); playView(); $("pclear").focus({preventScroll:true}); };
+  $("pstart").onclick=()=>startPlay(playQueue(), 0);
+  const r=$("presume"); if(r) r.onclick=()=>{
     const q=sq && sq.ids.includes(PS.last) ? sq.ws : playQueue(); startPlay(q, Math.max(0,q.findIndex(w=>w.id===PS.last))); };
+  paint();
   // this history entry is the player itself (Back from a work opened from it): open it again, paused, where it was
   if(HS("play") && sq && !document.getElementById("player")) startPlay(sq.ws, sq.i, true);
 }
@@ -2779,38 +2917,76 @@ function startPlay(Q, start, paused0){
   const saveQ=()=>{ try{ sessionStorage.setItem("lg-playq", JSON.stringify({ids:Q.map(w=>w.id), i})); }catch(e){} };
   const ss = "speechSynthesis" in window ? speechSynthesis : null;
   const free = CLOUD && CLOUD.hold ? CLOUD.hold("autoplay") : ()=>{};   // no background sync until the walk ends (reading aloud needs none: a sync never touches the voice)
-  const pl = document.createElement("div"); pl.id="player"; pl.className="pl-"+PS.layout;
+  const pl = document.createElement("div"); pl.id="player"; pl.className=`pl-${PS.layout} fit-${PS.fit}`;
   pl.innerHTML = `<div class="pstage"><img class="pimg" alt=""><div class="pcap"></div><div class="psub" hidden></div><div class="pbar"><i></i></div></div>
     <aside class="pside"></aside>
+    <div class="pmark" hidden role="group" aria-label="${t("My appreciation")}"><div class="seg">${STATUS.map((s,x)=>`<button data-s="${x}">${t(s)}</button>`).join("")}</div>
+      <textarea aria-label="${t("Notes")}" placeholder="${t("Your notes — what you saw, what stayed with you…")}"></textarea>
+      <div class="row"><div class="stars">${[1,2,3,4,5].map(n=>`<button data-r="${n}" aria-label="${t.n("{n} star","{n} stars",n)}">★</button>`).join("")}</div><button class="chip" data-a="mark">${t("Done")}</button></div></div>
     <div class="pctl"><button data-a="prev" aria-label="${t("Previous")}">⏮</button><button data-a="pause" aria-label="${t("Pause")}">❚❚</button><button data-a="next" aria-label="${t("Next")}">⏭</button>
-      <span class="pn"></span><button data-a="open" aria-label="${t("Open this work")}">${t("Open")} ↗</button><button data-a="stop" aria-label="${t("Stop")}">✕</button></div>`;
+      <span class="pn"></span><button data-a="mark" class="pmk" aria-expanded="false" aria-label="${t("My appreciation")}"></button><button data-a="zoom" aria-label="${t("Zoom")}">+<span class="w"> ${t("Zoom")}</span></button>
+      <button data-a="open" aria-label="${t("Open this work")}">↗<span class="w"> ${t("Open")}</span></button><button data-a="stop" aria-label="${t("Stop")}">✕</button></div>`;
   document.body.appendChild(pl);
   try{ pl.requestFullscreen && pl.requestFullscreen().catch(()=>{}); }catch(e){}
   const $=s=>pl.querySelector(s), im=$(".pimg"), sub=$(".psub"), bar=$(".pbar i");
-  let i=start, paused=!!paused0, timer=null, flip=null, left=0, t0=0, lock=null, gen=0;
+  let i=start, paused=!!paused0, timer=null, flip=null, left=0, t0=0, lock=null, gen=0, held=false, zoomed=false, due=false, anim=null, first=true, turn=0, pauses=0;
   const wake = async()=>{ try{ lock = navigator.wakeLock ? await navigator.wakeLock.request("screen") : null; }catch(e){ lock=null; } };
   wake();
   const say = w => { const t=[w.title+". "+artistName(w)+", "+w.year+"."];
-    if(PS.say!=="title" && w.voice) t.push(w.voice);
-    if(PS.say==="about"||PS.say==="all") t.push(w.about);
-    if(PS.say==="all") t.push(w.context, w.hidden, w.crit, w.enjoy);
+    for(const k of SAY) if(PS.say.includes(k)) t.push(w[k]);
     return sentences(t.filter(Boolean).join(" ")); };
   const clear = ()=>{ clearTimeout(timer); clearInterval(flip); timer=flip=null; Reader.stop(true); };
-  const pbtn = ()=>{ $('[data-a="pause"]').textContent=paused?"▶":"❚❚"; };
+  const pbtn = ()=>{ const b=$('[data-a="pause"]'); b.textContent=paused?"▶":"❚❚"; b.setAttribute("aria-label",paused?t("Resume"):t("Pause")); if(anim) paused?anim.pause():anim.play(); };
+  // ---- marking and notes: the same record as on the work's own page; the walk waits while the panel is open ----
+  const mk=$(".pmark"), note=mk.querySelector("textarea"), mb=$(".pmk");
+  const hold=()=>{ if(!paused){ held=true; pause(true); } }, letgo=()=>{ if(held){ held=false; pause(false); } };
+  const marks=()=>{ const r=rec(Q[i].id); mb.innerHTML=`${["○","✓","◆","♥"][r.s]}${r.r?" "+num(r.r)+"★":""}${r.n?" ✎":""}<span class="w"> ${t("Mark")}</span>`;
+    for(const b of mk.querySelectorAll("[data-s]")){ const on=+b.dataset.s===r.s; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }
+    for(const b of mk.querySelectorAll("[data-r]")){ b.classList.toggle("on",+b.dataset.r<=r.r); b.setAttribute("aria-pressed",+b.dataset.r===r.r); } };
+  let nt=0, noteId=""; const saveNote=()=>{ clearTimeout(nt); if(!noteId) return; const v=note.value.trim(), r=rec(noteId); if(v===(r.n||"")) return;
+    setRec(noteId, v && !r.s ? {n:v, s:1} : {n:v}); marks(); };
+  note.oninput=()=>{ clearTimeout(nt); nt=setTimeout(saveNote,600); }; noteFlush=saveNote;
+  const rate5=n=>{ const id=Q[i].id, r=rec(id); if(r.r===n) n=0; setRec(id, n && !r.s ? {r:n, s:1} : {r:n}); marks(); };   // a rating means it was seen
+  const mark=(on=mk.hidden, write)=>{ if(on===!mk.hidden){ if(on && write) note.focus(); return; } mk.hidden=!on; mb.setAttribute("aria-expanded",on);
+    if(on){ hold(); (write?note:mk.querySelector(".seg button.on")||note).focus({preventScroll:true}); } else { saveNote(); letgo(); mb.focus({preventScroll:true}); } };
+  mk.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.s){ setRec(Q[i].id,{s:+b.dataset.s}); marks(); } else if(b.dataset.r) rate5(+b.dataset.r); else mark(false); };
+  // ---- the picture: how it fills its space, a slow move into it, sharpening, and zooming by hand ----
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const frame=()=>{ if(!im.naturalWidth || !pl.isConnected) return; const ar=im.naturalWidth/im.naturalHeight;
+    // side by side, the picture takes the width its shape needs and the story gets the rest
+    pl.style.gridTemplateColumns = PS.layout==="split" && innerWidth>760 && PS.fit!=="fill" ? Math.round(Math.max(innerWidth*.34, Math.min(innerWidth*.62, $(".pstage").clientHeight*shape)))+"px minmax(0,1fr)" : "";
+    const st=$(".pstage"), k=Math[PS.fit==="fill"?"max":"min"](st.clientWidth/im.naturalWidth, st.clientHeight/im.naturalHeight);
+    if(PS.sharp && PS.fit!=="size") sharpen(im, k*(devicePixelRatio||1)); };
+  let shape=1;
+  im.onload=()=>{ if(first){ shape=im.naturalWidth/im.naturalHeight; first=false; } frame();
+    if(anim){ anim.cancel(); anim=null; }
+    if(PS.fit==="pan" && !still){ const at=[[-9,-7],[9,7],[9,-7],[-9,7],[0,-8]][turn++%5];
+      anim=im.animate([{transform:"none"},{transform:`scale(1.5) translate(${at[0]}%,${at[1]}%)`}],{duration:PS.pace==="timed"?Math.max(8000,PS.secs*1000):22000, iterations:Infinity, direction:"alternate", easing:"ease-in-out"}); if(paused) anim.pause(); } };
+  // zoomed in, a narration carries on (the next work waits until the viewer is closed); a timed walk stops its clock
+  const zoom=()=>{ if(zoomed || !im.naturalWidth) return; zoomed=true; if(PS.pace==="timed" || !ss) hold();
+    zoomView(im, ()=>{ zoomed=false; if(!pl.isConnected) return; letgo(); if(due){ due=false; done(); } }); };
+  $(".pstage").addEventListener("wheel", e=>{ if(e.deltaY<0) zoom(); }, {passive:true});
+  $(".pstage").addEventListener("touchstart", e=>{ if(e.touches.length===2) zoom(); }, {passive:true});
+  addEventListener("resize", frame);
   function show(){
     clear(); const my=++gen;
     const w=Q[i]; PS.last=w.id; psave(); saveQ(); pbtn();
     const keys=[w.id].concat(PS.extra?((DB.more&&DB.more[w.id])||[]):[]); let ki=0;
     const src=k=>(DB.hd&&DB.hd[k])||DB.imgs[k];
-    im.src=src(keys[0]); im.alt=w.title;
+    first=true; im.src=src(keys[0]); im.alt=w.title;
+    saveNote(); noteId=w.id; note.value=rec(w.id).n||""; marks();
     $(".pcap").innerHTML=`<b>${esc(w.title)}</b><span>${esc(artistName(w))} · ${esc(w.year)}</span>`;
-    $(".pn").textContent=`${i+1} / ${Q.length}`;
+    $(".pn").textContent=`${num(i+1)} / ${num(Q.length)}`;
     const side=()=>{ if(PS.layout!=="split") return;
       const P=w.artist&&(DB.portraits||{})[w.artist];
+      const has=k=>PS.show.includes(k), pl8=(w.places||[]).length;
+      const more=[pl8&&has("map")&&`<div id="pmapbox"></div>`, pl8&&has("world")&&`<div id="pworld"></div>`, has("near")&&`<div><div class="near"></div>${nearKey()}</div>`].filter(Boolean).join("");
+      const text=has("text") ? [[t("About this work"),w.about],[t("Look closer"),w.hidden],[t("The world it comes from"),w.context],[t("How to enjoy it"),w.enjoy]].filter(x=>x[1]).map(x=>`<h3>${x[0]}</h3><p>${esc(x[1])}</p>`).join("") : "";
       $(".pside").innerHTML=`<div class="pa">${P?`<img src="${P.src}" alt="">`:""}<div><b>${esc(artistName(w))}</b><span>${esc(w.artist&&artists[w.artist]?artists[w.artist].life:w.year)}</span></div></div>
-        <h2>${esc(w.title)}</h2><p class="lbl">${esc(w.year)} · ${esc(w.location||"")}</p>
-        ${w.voice?`<p class="pv">${esc(w.voice)}</p>`:""}${(w.places||[]).length?`<div id="pmapbox"></div>`:""}`;
-      if((w.places||[]).length) drawMap($("#pmapbox"), w.places);
+        <h2>${esc(w.title)}</h2><p class="lbl">${esc([w.year,w.dims,w.location].filter(Boolean).join(" · "))}</p>
+        ${w.voice?`<p class="pv">${esc(w.voice)}</p>`:""}${more?`<div class="pmore">${more}</div>`:""}${text?`<div class="ptext">${text}</div>`:""}`;
+      if(pl8 && has("map")) drawMap($("#pmapbox"), w.places); if(pl8 && has("world")) drawMap($("#pworld"), w.places, true);
+      if(has("near")) setTimeout(()=>{ if(my===gen && $(".near")) drawNear($(".near"), w.id); }, 60);
     };
     // its texts may still be on the way (offline and never fetched: the title alone is read)
     const ready=textOf(w).catch(()=>w);
@@ -2820,12 +2996,15 @@ function startPlay(Q, start, paused0){
     sub.hidden=true;
     if(paused){ left=PS.secs*1000; bar.style.transition="none"; bar.style.width="0"; return; }   // opened paused: wait for ▶
     if(PS.pace==="say" && ss){ bar.style.transition="none"; bar.style.width="0"; ready.then(()=>{ if(my!==gen || paused) return;
-      const parts=say(w);
+      const parts=say(w), began=performance.now(), g0=pauses;
       // Reader keeps talking with the phone locked; the lock screen's skip buttons move between works
       Reader.play({id:"play", parts, title:w.title, artist:artistName(w), art:DB.imgs[w.id], prev:()=>go(-1), next:()=>go(1),
         onSay:n=>{ if(my!==gen) return; if(PS.subs){ sub.textContent=parts[n].trim(); sub.hidden=false; } bar.style.width=((n+1)/parts.length*100)+"%"; },
         onState:on=>{ if(my===gen){ paused=!on; pbtn(); } },
-        onEnd:()=>{ if(my===gen) done(); }}); });
+        onEnd:()=>{ if(my!==gen) return;
+          // time this device's voice, for the estimate: only a reading that ran through without a stop
+          const n=parts.join("").length, c=n/((performance.now()-began)/1000)/rate(); if(g0===pauses && n>200 && c>5 && c<40){ PS.cps=+(PS.cps ? PS.cps*.7+c*.3 : c).toFixed(1); psave(); }
+          done(); }}); });
     } else { left=PS.secs*1000; run(); }
   }
   function run(){   // timed mode: (re)start the countdown from `left` ms, bar shows the time remaining
@@ -2836,18 +3015,20 @@ function startPlay(Q, start, paused0){
     timer=setTimeout(done, left);
   }
   function done(){
+    if(zoomed){ due=true; return; }
     const w=Q[i]; if(PS.mark && rec(w.id).s===0) setRec(w.id,{s:1});
     if(i<Q.length-1){ i++; show(); } else close();
   }
   function pause(p){
-    if(p===paused) return; paused=p; pbtn();
+    if(p===paused) return; paused=p; pauses++; pbtn();
     if(PS.pace==="say" && ss){ if(p) Reader.pause(); else if(Reader.job && Reader.job.id==="play") Reader.resume(); else show(); return; }
     if(p){ clearTimeout(timer); left=Math.max(0,left-(performance.now()-t0)); bar.style.transition="none"; bar.style.width=getComputedStyle(bar).width; }
     else run();
   }
-  const go = d => { const j=i+d; if(j<0||j>=Q.length) return; i=j; paused=false; pbtn(); show(); };
+  const go = d => { const j=i+d; if(j<0||j>=Q.length) return; saveNote(); i=j; held=paused=!mk.hidden; pbtn(); show(); };   // with the marking panel open the next one waits too
   // quiet: the page is changing anyway (route()), so no redraw of the settings here
   function stop(quiet){
+    saveNote(); if(noteFlush===saveNote) noteFlush=null; if(lbClose) lbClose(); if(anim) anim.cancel(); removeEventListener("resize", frame);
     clear(); gen++; free(); if(lock) lock.release().catch(()=>{});
     document.removeEventListener("keydown", key, true); document.removeEventListener("visibilitychange", vis);
     if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
@@ -2859,7 +3040,12 @@ function startPlay(Q, start, paused0){
   // Open: the work goes on top of the player's entry, so Back from it brings the player back, paused
   const open = ()=>{ const id=Q[i].id; saveQ(); openFrom({ids:Q.map(w=>w.id), label:t("Autoplay"), tab:"play", hash:"#/play", box:""}, id); location.hash="#/w/"+id; };
   const key = e=>{
-    const k=e.key; if(![" ","ArrowLeft","ArrowRight","Escape","Enter"].includes(k)) return;
+    const k=e.key; if(document.querySelector("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(!mk.hidden && k==="Escape"){ e.preventDefault(); e.stopPropagation(); mark(false); return; }
+    if(e.target===note) return;   // typing
+    const quick = k>="1" && k<="5" && k.length===1 ? ()=>rate5(+k) : {m:()=>mark(), n:()=>mark(true,true), z:zoom, "+":zoom, "=":zoom, "?":keysDialog}[k];
+    if(quick){ e.preventDefault(); e.stopPropagation(); quick(); return; }
+    if(![" ","ArrowLeft","ArrowRight","Escape","Enter"].includes(k)) return;
     if((k===" "||k==="Enter") && e.target.closest && e.target.closest("button,a,input,select,textarea")) return;   // a focused button does its own job
     e.preventDefault(); e.stopPropagation();
     if(k===" ") pause(!paused); else if(k==="ArrowLeft") go(-1); else if(k==="ArrowRight") go(1); else if(k==="Escape") close(); else open();
@@ -2867,8 +3053,8 @@ function startPlay(Q, start, paused0){
   const vis = ()=>{ if(!document.hidden) wake(); else if(PS.pace!=="say") pause(true); };   // narration carries on in the pocket
   document.addEventListener("keydown", key, true); document.addEventListener("visibilitychange", vis);
   pl.querySelector(".pctl").onclick=e=>{ const a=e.target.closest("button")?.dataset.a;
-    if(a==="prev") go(-1); else if(a==="next") go(1); else if(a==="pause") pause(!paused); else if(a==="open") open(); else if(a==="stop") close(); };
-  im.onclick=()=>pause(!paused);
+    if(a==="mark") mark(); else if(a==="zoom") zoom(); else if(a==="prev") go(-1); else if(a==="next") go(1); else if(a==="pause"){ if(!mk.hidden){ held=true; mark(false); } else { held=false; pause(!paused); } } else if(a==="open") open(); else if(a==="stop") close(); };
+  im.onclick=()=>{ held=false; pause(!paused); };
   viewTeardown = stop;
   // the page underneath is out of reach while the player is up; focus starts on its play/pause button
   app.inert=true; pl.querySelector('[data-a="pause"]').focus({preventScroll:true});
@@ -3023,7 +3209,7 @@ document.addEventListener("keydown", e=>{
 function keysDialog(){
   const d=document.createElement("dialog"); d.id="keysdlg"; d.className="ui"; d.setAttribute("aria-labelledby","kd-title");
   d.innerHTML=`<div class="sd-card"><h3 id="kd-title">${t("Keyboard")}</h3><dl class="keys">${[["/",t("Search")],[t("Space"),t("Start or pause reading aloud")],["← →",t("Previous or next work")],
-    ["+ −",t("Zoom the picture")],["Esc",t("Go back, or close")],["?",t("This list")]].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join("")}</dl><button class="chip">${t("Close")}</button></div>`;
+    ["+ −",t("Zoom the picture")],["Esc",t("Go back, or close")],["?",t("This list")], ["",t("In Autoplay")], [t("Space"),t("Pause or carry on")], ["1–5",t("Rate the work")], ["M",t("Mark it")], ["N",t("Write a note")], ["Z",t("Zoom")], ["Enter",t("Open this work")]].map(([k,v])=>k ? `<dt><kbd>${k}</kbd></dt><dd>${v}</dd>` : `<dt class="kh">${v}</dt><dd></dd>`).join("")}</dl><button class="chip">${t("Close")}</button></div>`;
   d.onclick=e=>{ if(e.target===d || e.target.closest("button")) d.close(); }; d.addEventListener("close",()=>d.remove());
   document.body.appendChild(d); d.showModal();
 }

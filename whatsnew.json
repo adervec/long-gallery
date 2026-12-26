@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-25",
+  "items": [
+   "Autoplay’s menu is new: every choice is a tile, significance and what is read aloud take several answers, and it shows how long the walk will take.",
+   "Rate a work, mark it or write a note without leaving Autoplay. It waits while the panel is open, then carries on. With a keyboard: 1 to 5, M and N.",
+   "Small pictures now fill the space in Autoplay. You can also have the picture fill the whole screen, zoom slowly, or never be enlarged, and Zoom lets you look closer by hand.",
+   "Autoplay shows more beside the picture: the story, a map, and the neighbourhood, meaning the works around it in the Constellation and the ones it is linked to. The neighbourhood is on every work’s page too.",
+   "A work’s map can show a second, world map, so you can see where on earth the place is.",
+   "The picture viewer can fill the screen and sharpen enlarged pictures.",
+   "On a large screen, pages use more of the width, and linked works stand beside the text."
+  ]
+ },
+ {
   "date": "2026-12-22",
   "items": [
    "Works opens on a start screen of tiles: carry on with the last work you opened, see how far you are, look at four unseen works picked at random (Shuffle for more), or go into an era. The full list is under All works.",
