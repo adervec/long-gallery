@@ -588,7 +588,7 @@ body.hasmini{padding-bottom:calc(3.7rem + env(safe-area-inset-bottom))}
 #ttip .ts{font-family:var(--app-font,Archivo,system-ui,sans-serif);font-size:.75rem;color:var(--mut);margin-top:.15rem}
 </style>
 <div id="app"><header class="top"><span class="brand">The Long Gallery</span></header><p class="boot ui"><i></i>Opening the gallery…</p></div>
-<script src="db-2f44ab6a7d.js"></script>
+<script src="db-c5a7b9469b.js"></script>
 <script id="st" type="application/json">{"v":1,"updated":0,"works":{}}</script>
 <script>
 "use strict";
@@ -3074,6 +3074,7 @@ function startPlay(Q, start, paused0){
     const w=Q[i]; PS.last=w.id; psave(); saveQ(); pbtn();
     const keys=[w.id].concat(PS.extra?((DB.more&&DB.more[w.id])||[]):[]); let ki=0;
     const src=k=>(DB.hd&&DB.hd[k])||DB.imgs[k];
+    im.onerror=()=>{ const s=DB.imgs[keys[ki]]; if(im.getAttribute("src")!==s) im.src=s; };   // the sharp copy did not load (offline, say): the usual one
     first=true; im.src=src(keys[0]); im.alt=w.title;
     saveNote(); noteId=w.id; note.value=rec(w.id).n||""; marks();
     $(".pcap").innerHTML=`<b>${esc(w.title)}</b><span>${esc(artistName(w))} · ${esc(w.year)}</span>`;
